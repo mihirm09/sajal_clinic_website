@@ -27,8 +27,8 @@ Separate from `../GST_Bill_Manager` (never touch that project from here).
 - Commit or push only when the user asks.
 
 ## Status (2026-11-29)
-- Site is LIVE and out of draft at https://drsajalkamat.com (GitHub Pages from `main` + `/docs`, DNS on Cloudflare). Condition pages signed off by the doctor on 2026-11-29 (`content_reviewed_on`); she will send edits later.
-- Children & Teens (`/paediatric-endocrinology/`) is a featured area of care. Never call her a "Paediatric Endocrinologist" (no formal paediatric training; this is settled, not an open question).
+- Site is LIVE and out of draft at https://drsajalkamat.com (GitHub Pages from `main` + `/docs`, DNS on Cloudflare). Condition pages signed off by the doctor on 2026-11-29 (`content_reviewed_on`); any edits will follow later.
+- Children & Teens (`/paediatric-endocrinology/`) is a featured area of care. Never call Dr Sajal a "Paediatric Endocrinologist" (no formal paediatric training; this is settled, not an open question).
 - `/gst-bill-manager/` is a hidden page (`"noindex": true`, not in the menu or sitemap) used as the GST app's OAuth home page; the Privacy page includes the GST section (`privacy_include_gst_app: true`).
 - About intro "Training includes… / Earlier roles include…" is generated from the structured `about.education` / `about.experience` entries in `site.json`.
 
