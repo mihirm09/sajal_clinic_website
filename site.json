@@ -1,0 +1,82 @@
+{
+  "_help": "All facts shown on the website live here. Anything in [[double brackets]] is a placeholder: it is shown highlighted on the page and keeps the site in DRAFT (noindex) mode. Items in 'to_confirm' also keep DRAFT mode on until removed. After editing, run: python3 tools/build.py",
+  "base_url": "https://drsajalkamat.com",
+  "brand": "Dr Sajal's Diabetes Thyroid and Hormone Care",
+  "brand_short": "Dr Sajal's",
+  "tagline": "Diagnose • Treat • Transform",
+  "doctor_name": "Dr Sajal Kamat",
+  "doctor_title": "Consultant Endocrinologist",
+  "qualifications": "MBBS, MD (Medicine), DM (Endocrinology)",
+  "registration_number": "2021/11/8115",
+  "registration_council": "Maharashtra Medical Council (MMC)",
+  "phone": "7249545606",
+  "whatsapp_number": "7249545606",
+  "whatsapp_message": "Hello Dr Sajal, I would like to enquire about a consultation.",
+  "email": "",
+  "google_reviews_url": "https://share.google/wWEkZt2rIR6ycDlGX",
+  "google_rating": "",
+  "google_review_count": "",
+  "gstin": "27CNMPK7282H1ZG",
+  "show_gstin": false,
+  "about": {
+    "experience_years": "[[YEARS OF EXPERIENCE]]",
+    "education": [
+      "[[DEGREE — INSTITUTION — YEAR]]",
+      "[[DEGREE — INSTITUTION — YEAR]]",
+      "[[DM / DNB ENDOCRINOLOGY — INSTITUTION — YEAR]]"
+    ],
+    "experience": [
+      "Consultant Endocrinologist, Sahyadri-Manipal Super Speciality Hospital, Deccan Gymkhana, Pune",
+      "[[PREVIOUS POSITION — INSTITUTION]]"
+    ],
+    "memberships": [
+      "[[e.g. Endocrine Society of India (ESI)]]",
+      "[[e.g. Research Society for the Study of Diabetes in India (RSSDI)]]"
+    ],
+    "languages": "[[LANGUAGES SPOKEN, e.g. English, Hindi, Marathi]]"
+  },
+  "locations": [
+    {
+      "id": "pimpri",
+      "name": "Dr Sajal's Clinic, Pimpri",
+      "kind": "Private clinic",
+      "street": "First Floor, Shop B-111, Gera's Imperium Oasis, Morewadi",
+      "locality": "Pimpri Colony",
+      "city": "Pune",
+      "postal_code": "411018",
+      "region": "Maharashtra",
+      "phone": "7249545606",
+      "hours": [],
+      "hours_note": "Please call or WhatsApp to confirm timings before visiting.",
+      "maps_query": "JRJ2+CR Pimpri Colony, Pune, Maharashtra 411018",
+      "maps_url": "",
+      "url": ""
+    },
+    {
+      "id": "deccan",
+      "name": "Sahyadri-Manipal Super Speciality Hospital, Deccan Gymkhana",
+      "kind": "Hospital consultations",
+      "street": "Plot No. 30-C, Karve Road, Kachare Colony",
+      "locality": "Deccan Gymkhana",
+      "city": "Pune",
+      "postal_code": "411004",
+      "region": "Maharashtra",
+      "phone": "",
+      "hours": [],
+      "hours_note": "OPD days and timings: please call the hospital reception to confirm.",
+      "maps_query": "Sahyadri Super Speciality Hospital, Plot No. 30-C, Karve Road, Deccan Gymkhana, Pune 411004",
+      "maps_url": "",
+      "url": "https://sahyadrihospital.com/doctors/dr-sajal-kamat/",
+      "reception_phone": "+91 20 4713 8766",
+      "show_whatsapp": false
+    }
+  ],
+  "_hours_format": "Each location's 'hours' is a list like {\"days\": [\"Mo\",\"Tu\",\"We\",\"Th\",\"Fr\",\"Sa\"], \"opens\": \"17:00\", \"closes\": \"20:00\"}. Leave the list empty to show only hours_note.",
+  "content_reviewed_on": "",
+  "privacy_include_gst_app": false,
+  "to_confirm": [
+    "Confirm the conditions list, especially 'Growth & Puberty' (do you see children/adolescents?).",
+    "Review all medical text on the condition pages, then set content_reviewed_on (YYYY-MM-DD).",
+    "Review the draft 'Approach to care' text on the About page (pages/about.html) and remove its draft note."
+  ]
+}
