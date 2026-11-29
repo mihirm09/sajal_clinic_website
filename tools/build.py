@@ -398,7 +398,7 @@ def physician_ld(site: Site) -> dict:
         "@id": site.abs("/#physician"),
         "name": d["doctor_name"],
         "alternateName": d["brand"],
-        "description": f"{d['doctor_name']}, {d['doctor_title']} in Pune. Diabetes, thyroid, PCOS, obesity, bone and hormone disorders in adults, and growth, puberty, diabetes and thyroid care for children and teenagers. Clinic at Pimpri; consultations at Sahyadri-Manipal Super Speciality Hospital, Deccan Gymkhana.",
+        "description": f"{d['doctor_name']}, {d['doctor_title']} in Pune. Diabetes, thyroid, PCOS, obesity, bone and hormone disorders in adults, and growth, puberty, diabetes and thyroid care for children and teenagers. Clinic at Pimpri; consultations at Sahyadri Super Speciality Hospital, Deccan Gymkhana.",
         "url": site.abs("/"),
         "image": site.abs("/assets/img/og-image.jpg"),
         "logo": site.abs("/assets/img/icon-512.png"),
@@ -528,7 +528,7 @@ def condition_footer(site: Site, page: dict) -> str:
   <div class="wrap narrow">
     <div class="cta-box">
       <h2>Questions about {esc(c["short"])}?</h2>
-      <p>For the Pimpri clinic, send a WhatsApp message or call <a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>. For Sahyadri-Manipal Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}. Please bring your previous reports and a list of current medicines.</p>
+      <p>For the Pimpri clinic, send a WhatsApp message or call <a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>.<br>For Sahyadri Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}.<br>Please bring your previous reports and a list of current medicines.</p>
       {cta_buttons(site)}
     </div>
     <p class="note med-note">{rev} This page is general information and not a substitute for individual medical advice.</p>

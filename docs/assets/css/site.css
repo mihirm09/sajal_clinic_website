@@ -234,6 +234,7 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 .profile { display: grid; gap: 28px; align-items: center; }
 .profile-photo { width: min(70vw, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; justify-self: center; background: var(--tint-2); border: 6px solid #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
 .profile-photo img { width: 72%; }
+.profile-photo img.photo { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 860px) { .profile { grid-template-columns: 300px 1fr; gap: 56px; } }
 .cred-grid { display: grid; gap: 18px; }
 @media (min-width: 800px) { .cred-grid { grid-template-columns: 1fr 1fr; } }
