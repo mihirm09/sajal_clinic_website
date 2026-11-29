@@ -71,7 +71,14 @@
       <h2>Medical information</h2>
       <p>Please do not send detailed medical information through WhatsApp unless the clinic asks for it. Information you share during consultations is kept confidential, in line with medical ethics and applicable Indian law, including the Digital Personal Data Protection Act, 2023.</p>
 
-      
+      <h2 id="gst-bill-manager">GST Bill Manager (clinic's internal billing tool)</h2>
+<p>The clinic uses a private, internal application called "GST Bill Manager" on its own computer to prepare GST invoices for its professional services. It is not available to the public (<a href="/gst-bill-manager/">about the application</a>). With the clinic owner's permission, the application uses Google's APIs to:</p>
+<ul>
+  <li>append invoice summary rows to the clinic's own Google Sheet (Google Sheets API), and</li>
+  <li>upload invoice documents to a folder in the clinic's own Google Drive (Google Drive API).</li>
+</ul>
+<p>The application accesses only the clinic owner's own Google account. It does not access any other user's data, and it does not share Google user data with third parties. Its use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Access can be revoked at any time from the Google Account's security settings.</p>
+
 
       <h2>Your rights and contact</h2>
       <p>To ask about any information the clinic holds about you, or to ask for it to be corrected or deleted, contact the clinic by phone (<a href="tel:+917249545606">+91 72495 45606</a>) or via WhatsApp or phone.</p>

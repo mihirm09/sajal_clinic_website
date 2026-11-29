@@ -77,7 +77,7 @@
   ],
   "_hours_format": "Each location's 'hours' is a list like {\"days\": [\"Mo\",\"Tu\",\"We\",\"Th\",\"Fr\",\"Sa\"], \"opens\": \"17:00\", \"closes\": \"20:00\"}. Leave the list empty to show only hours_note.",
   "content_reviewed_on": "",
-  "privacy_include_gst_app": false,
+  "privacy_include_gst_app": true,
   "to_confirm": [
     "Review all medical text on the condition pages and the new Children & Teens page (pages/paediatric-endocrinology.html), then set content_reviewed_on (YYYY-MM-DD)."
   ]

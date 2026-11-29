@@ -73,11 +73,24 @@ def resolve(href: str) -> Path | None:
     return target
 
 
+def hidden_paths() -> set:
+    """Pages whose <!--meta--> sets "noindex": true are deliberately left out of the sitemap."""
+    out = set()
+    for f in (ROOT / "pages").rglob("*.html"):
+        m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", f.read_text(encoding="utf-8"), re.S)
+        if m:
+            meta = json.loads(m.group(1))
+            if meta.get("noindex"):
+                out.add(meta["path"])
+    return out
+
+
 def main() -> int:
     errors, warnings = [], []
     pages = sorted(DOCS.rglob("*.html"))
     sitemap = (DOCS / "sitemap.xml").read_text()
     sm_paths = {urlparse(u).path for u in re.findall(r"<loc>(.*?)</loc>", sitemap)}
+    hidden = hidden_paths()
     titles, descs = {}, {}
     draft = None
     for f in pages:
@@ -104,7 +117,12 @@ def main() -> int:
         if not desc:
             errors.append(f"{url_path}: missing meta description")
         if url_path != "/404.html":
-            if url_path not in sm_paths:
+            if url_path in hidden:
+                if url_path in sm_paths:
+                    errors.append(f"{url_path}: marked noindex but listed in sitemap.xml")
+                if "noindex" not in p.meta.get("robots", ""):
+                    errors.append(f"{url_path}: marked noindex but has no robots noindex meta")
+            elif url_path not in sm_paths:
                 errors.append(f"{url_path}: not in sitemap.xml")
             if len(p.title) > 70:
                 warnings.append(f"{url_path}: title is {len(p.title)} chars (Google shows ~60)")
