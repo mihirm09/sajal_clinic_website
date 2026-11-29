@@ -283,3 +283,31 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 @media print {
   .site-header, .wa-float, .cta-box, .draft-banner, .map { display: none !important; }
 }
+
+/* ---------------------------------------------------------------- paediatric feature */
+.btn-light { background: #fff; color: var(--plum); }
+.btn-light:hover { background: var(--tint); color: var(--plum-dark); }
+.paeds-band { background: linear-gradient(135deg, var(--plum-dark), var(--plum)); color: #fff; position: relative; overflow: hidden; }
+.paeds-band::after { content: ""; position: absolute; right: -120px; top: -120px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(236,71,146,.35), rgba(236,71,146,0) 70%); pointer-events: none; }
+.paeds-band .eyebrow { color: #FFC9E2; }
+.paeds-band h2 { color: #fff; font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.paeds-band p { color: rgba(255,255,255,.9); }
+.paeds-grid { display: grid; gap: 32px; align-items: center; position: relative; z-index: 1; }
+@media (min-width: 900px) { .paeds-grid { grid-template-columns: 1fr 1.1fr; gap: 48px; } }
+.paeds-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 560px) { .paeds-list { grid-template-columns: 1fr 1fr; } }
+.paeds-list li { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: var(--radius); background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); font-size: .88rem; color: rgba(255,255,255,.85); }
+.paeds-list strong { display: block; color: #fff; font-size: .98rem; font-weight: 600; }
+.paeds-list .cond-ic { flex: none; width: 44px; height: 44px; background: #fff; border: 0; }
+.paeds-list .cond-ic svg, .paeds-areas .cond-ic svg { width: 26px; height: 26px; }
+.paeds-areas { margin-top: 8px; }
+@media (min-width: 700px) { .paeds-areas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .paeds-areas { grid-template-columns: repeat(4, 1fr); } }
+.paeds-areas h3 { font-size: 1.3rem; margin: 14px 0 6px; }
+.paeds-areas p { font-size: .92rem; color: var(--muted); margin: 0; }
+.paeds-hero { background: linear-gradient(180deg, var(--tint-2), #fff); }
+.cond-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.badge { white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--plum); color: #fff; font: 600 .68rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+@media (min-width: 960px) { .site-nav li a { white-space: nowrap; } }
+@media (min-width: 960px) and (max-width: 1099px) { .site-nav, .site-nav.open { gap: 12px; } .site-nav ul { gap: 0; } .site-nav li a { padding: 8px 9px; font-size: .9rem; } .brand img { height: 46px; } }
+.lead .hl { color: var(--pink-ink); font-weight: 600; }

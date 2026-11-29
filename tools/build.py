@@ -148,6 +148,7 @@ ICONS = {
     "c-bone": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 21 21 11m-10 10a3 3 0 1 1-4.2-1.2A3 3 0 1 1 11 21Zm10-10a3 3 0 1 1 4.2 1.2A3 3 0 1 1 21 11Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "c-pituitary": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0c0 3-2 4-4 5h-8c-2-1-4-2-4-5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 19v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="26" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
     "c-growth": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27h20M10 27V17M16 27V11M22 27V5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    "c-child": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5.5 27V17a5.5 5.5 0 0 1 11 0v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="13.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M19 27v-5.5a4 4 0 0 1 8 0V27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "c-hormones": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 13.5 26 4m0 0h-6m6 0v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 24v5M9.5 27h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
 }
 
@@ -298,9 +299,12 @@ def conditions_grid(site: Site, exclude: str = "", only: list = None) -> str:
         slug = p["path"].strip("/").split("/")[-1]
         if p["path"] == exclude or (only is not None and slug not in only):
             continue
+        feat = c.get("featured", "")
+        cls = "card cond-card featured" if feat else "card cond-card"
+        badge = f'<span class="badge">{esc(feat)}</span>' if feat else ""
         items += f"""
-<a class="card cond-card" href="{esc(p["path"])}">
-  <span class="cond-ic">{ICONS.get(c.get("icon", ""), "")}</span>
+<a class="{cls}" href="{esc(p["path"])}">
+  <span class="cond-head"><span class="cond-ic">{ICONS.get(c.get("icon", ""), "")}</span>{badge}</span>
   <h3>{esc(c["card_title"])}</h3>
   <p>{esc(c["card_text"])}</p>
   <span class="more">Learn more {ICONS["arrow"]}</span>
@@ -361,6 +365,7 @@ def build_tokens(site: Site, page: dict) -> dict:
         "hospital_reception": hospital_reception(site),
         "updated_date": site.today.strftime("%d %B %Y").lstrip("0"),
         "year": str(site.today.year),
+        **{"icon_" + k.replace("-", "_"): v for k, v in ICONS.items()},
         "email_line": (f'<a href="mailto:{esc(d["email"])}">{esc(d["email"])}</a>' if filled(d.get("email", "")) else "via WhatsApp or phone"),
     }
 
@@ -393,7 +398,7 @@ def physician_ld(site: Site) -> dict:
         "@id": site.abs("/#physician"),
         "name": d["doctor_name"],
         "alternateName": d["brand"],
-        "description": f"{d['doctor_name']}, {d['doctor_title']} in Pune. Diabetes, thyroid, PCOS, obesity, bone and hormone disorders. Clinic at Pimpri; consultations at Sahyadri-Manipal Super Speciality Hospital, Deccan Gymkhana.",
+        "description": f"{d['doctor_name']}, {d['doctor_title']} in Pune. Diabetes, thyroid, PCOS, obesity, bone and hormone disorders in adults, and growth, puberty, diabetes and thyroid care for children and teenagers. Clinic at Pimpri; consultations at Sahyadri-Manipal Super Speciality Hospital, Deccan Gymkhana.",
         "url": site.abs("/"),
         "image": site.abs("/assets/img/og-image.jpg"),
         "logo": site.abs("/assets/img/icon-512.png"),
@@ -456,7 +461,8 @@ def page_ld(site: Site, page: dict) -> list:
 
 
 # ---------------------------------------------------------------- layout
-NAV = [("Home", "/"), ("About", "/about/"), ("Conditions", "/conditions/"), ("Locations & Contact", "/contact/")]
+NAV = [("Home", "/"), ("About", "/about/"), ("Conditions", "/conditions/"), ("Children & Teens", "/paediatric-endocrinology/"),
+       ("Locations & Contact", "/contact/")]
 
 
 def nav_html(page: dict) -> str:

@@ -79,8 +79,6 @@
   "content_reviewed_on": "",
   "privacy_include_gst_app": false,
   "to_confirm": [
-    "Confirm the conditions list, especially 'Growth & Puberty' (do you see children/adolescents?).",
-    "Review all medical text on the condition pages, then set content_reviewed_on (YYYY-MM-DD).",
-    "Review the draft 'Approach to care' text on the About page (pages/about.html) and remove its draft note."
+    "Review all medical text on the condition pages and the new Children & Teens page (pages/paediatric-endocrinology.html), then set content_reviewed_on (YYYY-MM-DD)."
   ]
 }
