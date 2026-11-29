@@ -26,8 +26,13 @@ Separate from `../GST_Bill_Manager` (never touch that project from here).
 - Visual check: headless Chrome has a 500 px minimum window, so phone views are rendered inside a 390 px iframe.
 - Commit or push only when the user asks.
 
-## Pending (as of 2026-11-29)
-- The items listed by `python3 tools/build.py`: domain, qualifications, registration, WhatsApp number, reviews link, About details, hospital address, timings, and confirmations.
-- The Pimpri address and phone were taken from the GST invoice template; they are awaiting confirmation.
-- Privacy section for the GST Bill Manager's Google OAuth (`privacy_include_gst_app`, currently false), awaiting a decision.
-- Going live: create the GitHub repo, set Pages to `main` + `/docs`, buy the domain, set DNS, enforce HTTPS, then Google Search Console, the sitemap and the Google Business Profile website link.
+## Status (2026-11-29)
+- Site is LIVE and out of draft at https://drsajalkamat.com (GitHub Pages from `main` + `/docs`, DNS on Cloudflare). Condition pages signed off by the doctor on 2026-11-29 (`content_reviewed_on`); she will send edits later.
+- Children & Teens (`/paediatric-endocrinology/`) is a featured area of care. Never call her a "Paediatric Endocrinologist" (no formal paediatric training; this is settled, not an open question).
+- `/gst-bill-manager/` is a hidden page (`"noindex": true`, not in the menu or sitemap) used as the GST app's OAuth home page; the Privacy page includes the GST section (`privacy_include_gst_app: true`).
+- About intro "Training includes… / Earlier roles include…" is generated from the structured `about.education` / `about.experience` entries in `site.json`.
+
+## Still to do
+- Google Search Console: verify the domain, submit `/sitemap.xml`; add the website link to the Google Business Profile.
+- GitHub account-level verified domain (TXT record) if not yet done; Enforce HTTPS.
+- Optional: clinic timings, email, Pimpri address/phone confirmation, hair-clip-free profile photo.
