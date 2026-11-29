@@ -335,6 +335,44 @@ def ul(items: list) -> str:
     return "<ul class=\"ticks\">" + "".join(f"<li>{T(i)}</li>" for i in items) + "</ul>"
 
 
+def join_and(items: list) -> str:
+    """'A', 'A and B', 'A, B and C'."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def edu_line(e: dict) -> str:
+    """List form: 'MD (Medicine) — KLE's ..., Belagavi, Karnataka — 2016'."""
+    deg = f'{e["degree"]} ({e["subject"]})' if e.get("subject") else e["degree"]
+    place = ", ".join(x for x in (e["institution"], e.get("city", ""), e.get("state", "")) if x)
+    return " — ".join(x for x in (deg, place, str(e.get("year", ""))) if x)
+
+
+def exp_line(e: dict) -> str:
+    """List form: 'Consultant Physician, KLE Hospital, Yellur, Belagavi, Karnataka'."""
+    return ", ".join(x for x in (e["role"], e["institution"], e.get("area", ""), e.get("city", ""), e.get("state", "")) if x)
+
+
+def about_training(site: Site) -> str:
+    """About intro sentence(s) built from about.education and about.experience in site.json."""
+    a = site.d.get("about", {})
+    out = []
+    pg = [e for e in a.get("education", []) if isinstance(e, dict) and e.get("subject")]
+    if pg:
+        def deg(e):
+            art = "an" if e["degree"][:1].upper() in "AEFHILMNORSX" else "a"
+            return f'{art} {e["degree"]} in {e["subject"]} from {e["institution"]}, {e["city"]}'
+        out.append("Training includes " + ", and ".join(deg(e) for e in pg) + ".")
+    past = [e for e in a.get("experience", []) if isinstance(e, dict) and not e.get("current")]
+    if past:
+        groups: dict = {}
+        for e in past:  # group by role, keeping first-seen order
+            where = e.get("area") if e.get("city") == "Pune" and e.get("area") else e.get("city", "")
+            groups.setdefault(e["role"], []).append(f'{e["institution"]}, {where}' if where else e["institution"])
+        parts = [f"{role} at {join_and(places)}" for role, places in groups.items()]
+        out.append("Earlier roles include " + ", and ".join(parts) + ".")
+    return T(" ".join(out))
+
+
 def registration_line(site: Site, sep: str = ": ") -> str:
     return (f'{T(site.d["registration_council"])}{sep}Reg. No. {T(site.d["registration_number"])}')
 
@@ -356,7 +394,9 @@ def build_tokens(site: Site, page: dict) -> dict:
         "registration_line": registration_line(site), "registration_line_br": registration_line(site, "<br>"),
         "phone_display": esc(site.phone_disp), "phone_link": f'<a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>', "tel_href": esc(site.tel_href), "wa_href": esc(site.wa_href),
         "experience_years": T(a.get("experience_years", "")), "languages": T(a.get("languages", "")),
-        "about_education": ul(a.get("education", [])), "about_experience": ul(a.get("experience", [])),
+        "about_education": ul([edu_line(e) if isinstance(e, dict) else e for e in a.get("education", [])]),
+        "about_experience": ul([exp_line(e) if isinstance(e, dict) else e for e in a.get("experience", [])]),
+        "about_training": about_training(site),
         "about_memberships": ul(a.get("memberships", [])),
         "btn_whatsapp": btn_whatsapp(site), "btn_call": btn_call(site), "cta_buttons": cta_buttons(site),
         "conditions_grid": conditions_grid(site), "locations_cards": locations_cards(site),

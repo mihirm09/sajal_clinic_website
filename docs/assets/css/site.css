@@ -311,4 +311,4 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 .badge { white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--plum); color: #fff; font: 600 .68rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 @media (min-width: 960px) { .site-nav li a { white-space: nowrap; } }
 @media (min-width: 960px) and (max-width: 1099px) { .site-nav, .site-nav.open { gap: 12px; } .site-nav ul { gap: 0; } .site-nav li a { padding: 8px 9px; font-size: .9rem; } .brand img { height: 46px; } }
-.lead .hl { color: var(--pink-ink); font-weight: 600; }
+.lead .hl, .profile .hl { color: var(--pink-ink); font-weight: 600; }

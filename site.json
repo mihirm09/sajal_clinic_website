@@ -20,16 +20,67 @@
   "show_gstin": false,
   "about": {
     "experience_years": "13+ years",
+    "_education_format": "Each entry: degree, subject (leave \"\" for MBBS), institution, city, state (optional), year. Entries with a subject are named in the About intro.",
     "education": [
-      "MBBS — SDM Medical College, Dharwad, Karnataka — 2012",
-      "MD (Medicine) — KLE's Jawaharlal Nehru Medical College, Belagavi, Karnataka — 2016",
-      "DM (Endocrinology) — NRS Medical College, Kolkata — 2021"
+      {
+        "degree": "MBBS",
+        "subject": "",
+        "institution": "SDM Medical College",
+        "city": "Dharwad",
+        "state": "Karnataka",
+        "year": "2012"
+      },
+      {
+        "degree": "MD",
+        "subject": "Medicine",
+        "institution": "KLE's Jawaharlal Nehru Medical College",
+        "city": "Belagavi",
+        "state": "Karnataka",
+        "year": "2016"
+      },
+      {
+        "degree": "DM",
+        "subject": "Endocrinology",
+        "institution": "NRS Medical College",
+        "city": "Kolkata",
+        "state": "",
+        "year": "2021"
+      }
     ],
+    "_experience_format": "Each entry: role, institution, area (optional), city, state (optional), current (true for present roles). Past roles are named in the About intro, using the area for Pune and the city elsewhere.",
     "experience": [
-      "Consultant Endocrinologist, Sahyadri Super Speciality Hospital, Deccan Gymkhana, Pune",
-      "Consultant Endocrinologist, Aditya Birla Memorial Hospital, Chinchwad, Pune",
-      "Consultant Physician, KLE Hospital, Yellur, Belagavi, Karnataka",
-      "Consultant Physician, Apollo Hospitals, Bannerghatta Road, Bengaluru"
+      {
+        "role": "Consultant Endocrinologist",
+        "institution": "Sahyadri Super Speciality Hospital",
+        "area": "Deccan Gymkhana",
+        "city": "Pune",
+        "state": "",
+        "current": true
+      },
+      {
+        "role": "Consultant Endocrinologist",
+        "institution": "Aditya Birla Memorial Hospital",
+        "area": "Chinchwad",
+        "city": "Pune",
+        "state": "",
+        "current": false
+      },
+      {
+        "role": "Consultant Physician",
+        "institution": "KLE Hospital",
+        "area": "Yellur",
+        "city": "Belagavi",
+        "state": "Karnataka",
+        "current": false
+      },
+      {
+        "role": "Consultant Physician",
+        "institution": "Apollo Hospitals",
+        "area": "Bannerghatta Road",
+        "city": "Bengaluru",
+        "state": "",
+        "current": false
+      }
     ],
     "memberships": [
       "Endocrine Society of India (ESI)",
