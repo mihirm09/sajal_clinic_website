@@ -19,21 +19,25 @@
   "gstin": "27CNMPK7282H1ZG",
   "show_gstin": false,
   "about": {
-    "experience_years": "[[YEARS OF EXPERIENCE]]",
+    "experience_years": "13+ years",
     "education": [
-      "[[DEGREE — INSTITUTION — YEAR]]",
-      "[[DEGREE — INSTITUTION — YEAR]]",
-      "[[DM / DNB ENDOCRINOLOGY — INSTITUTION — YEAR]]"
+      "MBBS — SDM Medical College, Dharwad, Karnataka — 2012",
+      "MD (Medicine) — KLE's Jawaharlal Nehru Medical College, Belagavi, Karnataka — 2016",
+      "DM (Endocrinology) — NRS Medical College, Kolkata — 2021"
     ],
     "experience": [
       "Consultant Endocrinologist, Sahyadri-Manipal Super Speciality Hospital, Deccan Gymkhana, Pune",
-      "[[PREVIOUS POSITION — INSTITUTION]]"
+      "Consultant Endocrinologist, Aditya Birla Memorial Hospital, Chinchwad, Pune",
+      "Consultant Physician, KLE Hospital, Yellur, Belagavi, Karnataka",
+      "Consultant Physician, Apollo Hospitals, Bannerghatta Road, Bengaluru"
     ],
     "memberships": [
-      "[[e.g. Endocrine Society of India (ESI)]]",
-      "[[e.g. Research Society for the Study of Diabetes in India (RSSDI)]]"
+      "Endocrine Society of India (ESI)",
+      "Research Society for the Study of Diabetes in India (RSSDI)",
+      "Endocrine Society (ES)",
+      "American Association of Clinical Endocrinology (AACE)"
     ],
-    "languages": "[[LANGUAGES SPOKEN, e.g. English, Hindi, Marathi]]"
+    "languages": "English, Hindi, Marathi, Kannada, Bengali, Konkani"
   },
   "locations": [
     {

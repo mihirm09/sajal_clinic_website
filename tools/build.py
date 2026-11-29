@@ -331,8 +331,8 @@ def ul(items: list) -> str:
     return "<ul class=\"ticks\">" + "".join(f"<li>{T(i)}</li>" for i in items) + "</ul>"
 
 
-def registration_line(site: Site) -> str:
-    return (f'{T(site.d["registration_council"])} Reg. No. {T(site.d["registration_number"])}')
+def registration_line(site: Site, sep: str = ": ") -> str:
+    return (f'{T(site.d["registration_council"])}{sep}Reg. No. {T(site.d["registration_number"])}')
 
 
 def gst_app_privacy(site: Site) -> str:
@@ -349,8 +349,8 @@ def build_tokens(site: Site, page: dict) -> dict:
         "doctor_name": T(d["doctor_name"]), "doctor_title": T(d["doctor_title"]),
         "qualifications": T(d["qualifications"]),
         "registration_number": T(d["registration_number"]), "registration_council": T(d["registration_council"]),
-        "registration_line": registration_line(site),
-        "phone_display": esc(site.phone_disp), "tel_href": esc(site.tel_href), "wa_href": esc(site.wa_href),
+        "registration_line": registration_line(site), "registration_line_br": registration_line(site, "<br>"),
+        "phone_display": esc(site.phone_disp), "phone_link": f'<a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>', "tel_href": esc(site.tel_href), "wa_href": esc(site.wa_href),
         "experience_years": T(a.get("experience_years", "")), "languages": T(a.get("languages", "")),
         "about_education": ul(a.get("education", [])), "about_experience": ul(a.get("experience", [])),
         "about_memberships": ul(a.get("memberships", [])),
@@ -522,7 +522,7 @@ def condition_footer(site: Site, page: dict) -> str:
   <div class="wrap narrow">
     <div class="cta-box">
       <h2>Questions about {esc(c["short"])}?</h2>
-      <p>For the Pimpri clinic, send a WhatsApp message or call {esc(site.phone_disp)}. For Sahyadri-Manipal Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}. Please bring your previous reports and a list of current medicines.</p>
+      <p>For the Pimpri clinic, send a WhatsApp message or call <a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>. For Sahyadri-Manipal Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}. Please bring your previous reports and a list of current medicines.</p>
       {cta_buttons(site)}
     </div>
     <p class="note med-note">{rev} This page is general information and not a substitute for individual medical advice.</p>

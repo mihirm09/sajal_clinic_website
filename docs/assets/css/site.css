@@ -188,6 +188,8 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--plum); color: #fff; font-weight: 700; margin-bottom: 10px; }
 .steps h3 { font-size: 1.25rem; margin-bottom: 4px; }
 .steps p { font-size: .93rem; color: var(--muted); margin: 0; }
+.steps .hl { color: var(--plum); font-weight: 600; white-space: nowrap; }
+.steps .step-sub { display: block; margin-top: 8px; font-size: .86rem; }
 
 /* ---------------------------------------------------------------- long-form content (condition pages) */
 .prose { max-width: 760px; }
