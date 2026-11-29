@@ -450,7 +450,7 @@ def physician_ld(site: Site) -> dict:
         "hospitalAffiliation": ({"@type": "Hospital", "name": hosp["name"], "address": addr(hosp),
                                  "telephone": "+" + re.sub(r"[^0-9]", "", hosp.get("reception_phone", "")) if hosp.get("reception_phone") else ""} if hosp else None),
         "knowsAbout": [p["condition"]["name"] for p in condition_pages(site)],
-        "sameAs": [u for u in [d["google_reviews_url"]] + [l.get("url", "") for l in d["locations"]] if filled(u)],
+        "sameAs": [u for u in [d["google_reviews_url"]] + [l.get("url", "") for l in d["locations"]] + d.get("profiles", []) if filled(u)],
     })
 
 

@@ -16,6 +16,13 @@
   "google_reviews_url": "https://share.google/4gRotceiG1YarifUI",
   "google_rating": "",
   "google_review_count": "",
+  "_profiles_help": "Other public profiles of the doctor. Listed in the Physician JSON-LD 'sameAs' so Google links them to this site. Use full profile URLs, not share links.",
+  "profiles": [
+    "https://www.practo.com/pune/doctor/dr-sajal-kamat-endocrinologist",
+    "https://www.apollo247.com/doctors/dr-sajal-kamat-3a7ae829-3ee9-4b2c-b9d0-5b6a61c3965e",
+    "https://www.justdial.com/Pune/Dr-Sajal-Kamat-Pimpri/020PXX20-XX20-230819002730-W1H3_BZDET",
+    "https://diabetes.co.in/dr-sajal-kamat"
+  ],
   "gstin": "27CNMPK7282H1ZG",
   "show_gstin": false,
   "about": {
