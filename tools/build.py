@@ -495,7 +495,7 @@ def physician_ld(site: Site) -> dict:
         "@id": site.abs("/#physician"),
         "name": d["doctor_name"],
         "alternateName": d["brand"],
-        "description": f"{d['doctor_name']}, {d['doctor_title']} in Pune. Diabetes, thyroid, PCOS, obesity, bone and hormone disorders in adults, and growth, puberty, diabetes and thyroid care for children and teenagers. Clinic at Pimpri; consultations at Sahyadri Super Speciality Hospital, Deccan Gymkhana.",
+        "description": f"{d['doctor_name']}, {d['doctor_title']} in Pune. Diabetes, thyroid, PMOS (PCOS), obesity, bone and hormone disorders in adults, and growth, puberty, diabetes and thyroid care for children and teenagers. Clinic at Pimpri; consultations at Sahyadri Super Speciality Hospital, Deccan Gymkhana.",
         "url": site.abs("/"),
         "image": site.abs("/assets/img/og-image.jpg"),
         "logo": site.abs("/assets/img/icon-512.png"),
@@ -597,7 +597,7 @@ def footer_html(site: Site) -> str:
     <div>
       <p class="f-h">Areas of care</p>
       <ul class="f-links">{cond_links}</ul>
-      {f'<p class="f-h f-h2"><a href="/resources/">Patient resources</a></p>' if (page_by_path(site, "/resources/") or {}).get("noindex") is None and page_by_path(site, "/resources/") else ""}
+      {'<p class="f-h f-h2">Patient resources</p><ul class="f-links"><li><a href="/resources/">Health checks &amp; guides</a></li></ul>' if (page_by_path(site, "/resources/") and not page_by_path(site, "/resources/").get("noindex")) else ""}
     </div>
     <div>
       <p class="f-h">Contact</p>
@@ -638,7 +638,7 @@ def condition_footer(site: Site, page: dict) -> str:
             res_items += f'<li><a href="{rp["path"]}">{esc(rp.get("crumb") or rp["h1"])} {ICONS["arrow"]}</a></li>'
     res_box = (f'<div class="res-box"><h2>Helpful resources</h2><ul class="aside-links">{res_items}</ul></div>' if res_items else "")
     return f"""
-<section class="section">
+<section class="section section-follow">
   <div class="wrap narrow">
     {res_box}
     <div class="cta-box">
@@ -659,7 +659,7 @@ def resource_footer(site: Site, page: dict) -> str:
     rev = (f'Medically reviewed by {T(site.d["doctor_name"])} on {esc(dt.date.fromisoformat(reviewed).strftime("%d %B %Y").lstrip("0"))}.'
            if filled(reviewed) else '<mark class="ph">Medical review by the doctor pending</mark>')
     return f"""
-<section class="section">
+<section class="section section-follow">
   <div class="wrap narrow">
     <div class="cta-box">
       <h2>{esc(page.get("cta_heading", "Questions about your result?"))}</h2>

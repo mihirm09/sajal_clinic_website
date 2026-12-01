@@ -434,8 +434,6 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
 .res-box { background: var(--tint); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 28px; }
 .res-box h2 { font-size: 1.5rem; margin-bottom: 8px; }
 .f-h2 { margin-top: 18px; }
-.f-h2 a { color: inherit; text-decoration: none; }
-.f-h2 a:hover { text-decoration: underline; }
 
 /* ---------------------------------------------------------------- UX pass (Dec 2026) */
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -480,3 +478,35 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
   .cond-card:hover { transform: none; }
 }
 .today[hidden] { display: none; }
+/* About: qualifications line set apart from the introduction */
+.page-hero .lead.quals { font-weight: 600; color: var(--ink); margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+
+/* ---------------------------------------------------------------- consistency pass */
+/* One style for every urgent / emergency message */
+.alert > p:not(.alert-head) { margin: 0; padding: 14px 20px 0; }
+.alert > p:not(.alert-head):last-child { padding-bottom: 16px; }
+.alert-aside { margin: 0; align-self: start; }
+.alert-aside .alert-head { font-size: 1.05rem; }
+.alert a { color: var(--pink-ink); }
+/* Contact box follows the article without a double gap */
+.section-follow { padding-top: 0; }
+/* Review note: comfortable line length */
+.med-note { max-width: 680px; }
+/* Badges readable on all screens */
+.badge { font-size: .7rem; }
+/* Larger tap areas without changing the look */
+.crumbs a { display: inline-block; padding: 6px 0; }
+.card-links a { padding: 8px 0; }
+@media (max-width: 699px) {
+  .cond-card .badge { font-size: .66rem; }
+  .paeds-areas .card { row-gap: 4px; }
+  /* Footer: two columns of comfortably tappable links */
+  .site-footer .f-links:not(:has(.ic)) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .site-footer .f-links li { margin: 0; }
+  .site-footer .f-links a { padding: 9px 0; min-height: 40px; }
+}
+.crumbs ol { align-items: center; }
+@media (max-width: 699px) { .site-footer .f-links li:only-child { grid-column: 1 / -1; } }
+/* Name-change note under a page intro (e.g. PMOS, previously PCOS) */
+.page-hero .name-note { max-width: 760px; margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid var(--plum); background: #fff; border-radius: 0 8px 8px 0; font-size: .92rem; color: var(--ink); }
+.page-hero .name-note + .cta-row, .page-hero .lead + .name-note + .cta-row { margin-top: 20px; }
