@@ -149,6 +149,10 @@ ICONS = {
     "c-pituitary": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14a8 8 0 0 1 16 0c0 3-2 4-4 5h-8c-2-1-4-2-4-5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 19v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="26" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
     "c-growth": '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27h20M10 27V17M16 27V11M22 27V5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     "c-child": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5.5 27V17a5.5 5.5 0 0 1 11 0v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="13.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M19 27v-5.5a4 4 0 0 1 8 0V27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "c-gender": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="15" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 20.5V29M12.5 25.5h7M20 11l6-6m0 0h-4.5M26 5v4.5M12 11 6 5m0 0h4.5M6 5v4.5M7.8 9.8l2.4-2.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "c-pregnancy": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 11.5c-2 1.5-2.5 4-2 6.5l1 3.5V29M16 11.5c1 1.5 1.2 3 1.2 4.5 3.8.6 6 3 6 5.8 0 2.5-2.2 4.2-5.2 4.2H16V29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "c-menopause": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 4v3.5M16 24.5V28M4 16h3.5M24.5 16H28M7.5 7.5l2.5 2.5M22 22l2.5 2.5M7.5 24.5 10 22M22 10l2.5-2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    "c-sensor": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="18" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M21 6.5a6 6 0 0 1 4.5 4.5M21.5 2.5a10 10 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     "c-hormones": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 13.5 26 4m0 0h-6m6 0v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 24v5M9.5 27h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
 }
 
@@ -202,7 +206,13 @@ def page_by_path(site: Site, path: str):
 
 
 def condition_pages(site: Site) -> list:
-    return [p for p in site.pages if "condition" in p]
+    """Published condition pages. A page with "hidden": true is built but kept out of tiles, footer and JSON-LD."""
+    return [p for p in site.pages if "condition" in p and not p.get("hidden")]
+
+
+def reviewed_on(site: Site, page: dict) -> str:
+    """Per-page "reviewed_on" (may be "") overrides the site-wide content_reviewed_on."""
+    return page["reviewed_on"] if "reviewed_on" in page else site.d.get("content_reviewed_on", "")
 
 
 # ---------------------------------------------------------------- blocks
@@ -449,7 +459,7 @@ def physician_ld(site: Site) -> dict:
         "areaServed": [{"@type": "City", "name": "Pune"}, {"@type": "City", "name": "Pimpri-Chinchwad"}],
         "hospitalAffiliation": ({"@type": "Hospital", "name": hosp["name"], "address": addr(hosp),
                                  "telephone": "+" + re.sub(r"[^0-9]", "", hosp.get("reception_phone", "")) if hosp.get("reception_phone") else ""} if hosp else None),
-        "knowsAbout": [p["condition"]["name"] for p in condition_pages(site)],
+        "knowsAbout": list(dict.fromkeys(p["condition"]["name"] for p in condition_pages(site))),
         "sameAs": [u for u in [d["google_reviews_url"]] + [l.get("url", "") for l in d["locations"]] + d.get("profiles", []) if filled(u)],
     })
 
@@ -484,8 +494,8 @@ def page_ld(site: Site, page: dict) -> list:
               "audience": "https://schema.org/Patient",
               "about": {"@type": "MedicalCondition", "name": c["name"], "alternateName": c.get("alternate_names", [])},
               "publisher": {"@id": site.abs("/#physician")}}
-        if filled(site.d.get("content_reviewed_on", "")):
-            wp["lastReviewed"] = site.d["content_reviewed_on"]
+        if filled(reviewed_on(site, page)):
+            wp["lastReviewed"] = reviewed_on(site, page)
             wp["reviewedBy"] = {"@id": site.abs("/#physician")}
         out.append(clean(wp))
     if page.get("faq"):
@@ -556,7 +566,7 @@ def faq_html(page: dict) -> str:
 
 def condition_footer(site: Site, page: dict) -> str:
     c = page["condition"]
-    reviewed = site.d.get("content_reviewed_on", "")
+    reviewed = reviewed_on(site, page)
     rev = (f'Medically reviewed by {T(site.d["doctor_name"])} on {esc(dt.date.fromisoformat(reviewed).strftime("%d %B %Y").lstrip("0"))}.'
            if filled(reviewed) else '<mark class="ph">Medical review by the doctor pending</mark>')
     related = page.get("related", [])

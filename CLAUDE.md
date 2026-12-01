@@ -33,6 +33,8 @@ Separate from `../GST_Bill_Manager` (never touch that project from here).
 - About intro "Training includes… / Earlier roles include…" is generated from the structured `about.education` / `about.experience` entries in `site.json`.
 
 ## Still to do
-- Google Search Console: verify the domain, submit `/sitemap.xml`; add the website link to the Google Business Profile.
-- GitHub account-level verified domain (TXT record) if not yet done; Enforce HTTPS.
+- Done 2026-11-29: Search Console domain verified (TXT), verified Google Business Profile links to the site, GitHub Pages domain verified (TXT).
+- Done 2026-11-30: Cloudflare records switched to DNS only (grey cloud); GitHub issued its Let's Encrypt certificate; Enforce HTTPS ticked. Keep the Cloudflare records grey or GitHub cannot renew the certificate.
+- Sitemap processed successfully in Search Console on 2026-11-29 (14 pages discovered). Request indexing for /, /about/, /paediatric-endocrinology/; check `site:drsajalkamat.com` in 1–2 weeks.
+- Ask Sahyadri to add the website link to the doctor page; add the website on Practo and Justdial.
 - Optional: clinic timings, email, Pimpri address/phone confirmation, hair-clip-free profile photo.
