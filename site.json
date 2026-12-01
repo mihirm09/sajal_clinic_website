@@ -108,8 +108,41 @@
       "postal_code": "411018",
       "region": "Maharashtra",
       "phone": "7249545606",
-      "hours": [],
-      "hours_note": "Please call or WhatsApp to confirm timings before visiting.",
+      "hours": [
+        {
+          "days": [
+            "Mo",
+            "Tu",
+            "We"
+          ],
+          "opens": "17:30",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            "Th"
+          ],
+          "opens": "17:00",
+          "closes": "19:00",
+          "label": "Online appointments only",
+          "online": true
+        },
+        {
+          "days": [
+            "Fr"
+          ],
+          "opens": "17:30",
+          "closes": "19:00"
+        },
+        {
+          "days": [
+            "Sa"
+          ],
+          "opens": "16:30",
+          "closes": "19:00"
+        }
+      ],
+      "hours_note": "Please WhatsApp or call before visiting.",
       "maps_query": "JRJ2+CR Pimpri Colony, Pune, Maharashtra 411018",
       "maps_url": "",
       "url": ""
@@ -133,8 +166,10 @@
       "show_whatsapp": false
     }
   ],
-  "_hours_format": "Each location's 'hours' is a list like {\"days\": [\"Mo\",\"Tu\",\"We\",\"Th\",\"Fr\",\"Sa\"], \"opens\": \"17:00\", \"closes\": \"20:00\"}. Leave the list empty to show only hours_note.",
+  "_hours_format": "Each location's 'hours' is a list like {\"days\": [\"Mo\",\"Tu\"], \"opens\": \"17:30\", \"closes\": \"19:00\"}. Optional: \"label\" (shown before the times) and \"online\": true (shown on the site but not given to Google as clinic opening hours). Days not listed show as Closed. Leave the list empty to show only hours_note.",
   "content_reviewed_on": "2026-11-29",
   "privacy_include_gst_app": true,
-  "to_confirm": []
+  "to_confirm": [],
+  "whatsapp_message_topic": "Hello Dr Sajal, I would like to enquire about a consultation for {topic}.",
+  "_whatsapp_help": "whatsapp_message is the default pre-filled text. Pages with a \"wa_topic\" in their meta use whatsapp_message_topic instead, with {topic} filled in. Leave wa_topic out of sensitive pages."
 }

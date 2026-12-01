@@ -1,5 +1,11 @@
 /* Dr Sajal's Diabetes Thyroid and Hormone Care — site styles.
    Colours sampled from the logo: pink #EC4792 ("Dr"), plum #7D3082 ("Sajal's"), charcoal #272727. */
+/* Self-hosted fonts (SIL Open Font License 1.1; see /assets/fonts/LICENSE.txt). Latin subset, variable weight. */
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/assets/fonts/montserrat-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600 700; font-display: swap;
+  src: url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --pink: #EC4792;        /* logo pink: accents, large decorative use only (3.6:1 on white) */
   --pink-ink: #B8236A;    /* deeper pink for text/links (6:1 on white) */
@@ -312,3 +318,117 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 @media (min-width: 960px) { .site-nav li a { white-space: nowrap; } }
 @media (min-width: 960px) and (max-width: 1099px) { .site-nav, .site-nav.open { gap: 12px; } .site-nav ul { gap: 0; } .site-nav li a { padding: 8px 9px; font-size: .9rem; } .brand img { height: 46px; } }
 .lead .hl, .profile .hl { color: var(--pink-ink); font-weight: 600; }
+
+/* ---------------------------------------------------------------- hours extras */
+.hours li > span:last-child { text-align: right; }
+.hours em { display: block; font-style: normal; font-weight: 600; font-size: .82rem; color: var(--plum); }
+.hours li.closed span:last-child { color: var(--muted); }
+
+/* ---------------------------------------------------------------- phone action bar */
+.action-bar { display: none; }
+@media (max-width: 699px) {
+  .wa-float { display: none; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .action-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(90,31,95,.10);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .action-bar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 64px;
+    font: 600 .78rem/1.1 var(--sans); color: var(--plum); text-decoration: none;
+  }
+  .action-bar a + a { border-left: 1px solid var(--line); }
+  .action-bar .ic { width: 22px; height: 22px; }
+  .action-bar .ab-wa { background: var(--wa); color: #fff; }
+  .action-bar a:active { background: var(--tint); }
+  .action-bar .ab-wa:active { background: var(--wa-dark); }
+}
+@media print { .action-bar { display: none !important; } }
+
+/* ---------------------------------------------------------------- patient resources: tools */
+.res-grid { margin-top: 8px; }
+@media (min-width: 1000px) { .res-grid { grid-template-columns: repeat(3, 1fr); } }
+.tool { display: grid; gap: 22px; }
+.tool fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tool legend { font: 600 1rem/1.4 var(--sans); color: var(--ink); margin-bottom: 6px; padding: 0; }
+.tool fieldset > label { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: #fff; }
+.tool fieldset > label:hover { border-color: var(--pink); }
+.tool fieldset > label:has(input:checked) { border-color: var(--plum); background: var(--tint); }
+.tool input[type=radio] { accent-color: var(--plum); width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.tool .tool-row { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 560px) { .tool .tool-row { grid-template-columns: 1fr 1fr; } }
+.tool .field { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.tool .field input[type=number] { box-sizing: border-box; height: 48px; font: 400 1.05rem var(--sans); padding: 12px 14px; border: 1px solid #CDB8C8; border-radius: 10px; min-height: 48px; width: 100%; }
+.tool .field input:focus { outline: 3px solid var(--pink); outline-offset: 1px; border-color: var(--plum); }
+.tool label.inline { display: inline-flex; gap: 8px; align-items: center; margin-right: 18px; font-weight: 500; padding: 8px 0; border: 0; }
+.tool button { justify-self: start; }
+.tool-result { border-radius: 12px; padding: 18px 20px; border-left: 6px solid var(--plum); background: var(--tint); }
+.tool-result:focus { outline: none; }
+.tool-result p { margin: 0 0 8px; }
+.tool-result p:last-child { margin-bottom: 0; }
+.tool-result-title { font: 700 1.15rem/1.35 var(--sans); color: var(--ink); }
+.tool-result.level-low { border-left-color: #16803F; background: #EEF8F1; }
+.tool-result.level-medium { border-left-color: #B26A00; background: #FFF6E5; }
+.tool-result.level-high { border-left-color: #B8236A; background: #FDEFF5; }
+.tool-ref { margin-top: 36px; }
+.tool-ref table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: .95rem; }
+.tool-ref th, .tool-ref td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.tool-ref th { color: var(--plum); font-weight: 600; background: var(--tint); }
+/* Header: keep the logo at full size; on narrow desktops the floating WhatsApp button stands in for the header one. */
+.brand { flex: none; }
+@media (min-width: 960px) and (max-width: 1099px) { .site-nav .nav-wa { display: none; } }
+
+/* ---------------------------------------------------------------- patient resources: guides & printables */
+@media (min-width: 1000px) { .res-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 16px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { color: var(--plum); font-weight: 600; background: var(--tint); }
+.print-head { margin-bottom: 16px; }
+.print-brand { font-size: .85rem; color: var(--muted); margin: 0 0 4px; }
+.fill { font-size: .95rem; line-height: 2.2; }
+table.log { width: 100%; border-collapse: collapse; min-width: 760px; font-size: .85rem; }
+table.log th, table.log td { border: 1px solid #CDB8C8; padding: 8px 6px; text-align: center; vertical-align: middle; }
+table.log th { background: var(--tint); color: var(--plum); font-weight: 600; line-height: 1.25; }
+table.log td { height: 54px; }
+table.log td:first-child { font-weight: 600; width: 52px; }
+table.log td:last-child { width: 22%; }
+.print-notes { margin-top: 24px; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body.printable .site-header, body.printable .site-footer, body.printable .crumbs, body.printable .no-print,
+  body.printable .action-bar, body.printable .wa-float, body.printable .cta-box, body.printable .faq,
+  body.printable .med-note, body.printable .skip { display: none !important; }
+  body.printable { font-size: 11pt; padding: 0 !important; background: #fff; }
+  body.printable .section { padding: 0 !important; }
+  body.printable .wrap { max-width: none; padding: 0; }
+  body.printable .table-wrap { overflow: visible; }
+  body.printable table.log { min-width: 0; font-size: 9pt; }
+  body.printable table.log td { height: 15mm; }
+  body.printable h2 { font-size: 18pt; margin: 0 0 6pt; }
+  body.printable h3 { font-size: 12.5pt; margin: 10pt 0 4pt; }
+  body.printable .alert { break-inside: avoid; }
+  body.printable a { color: inherit; text-decoration: none; }
+}
+/* Headings: use lining (modern) numerals so "1" never reads as "I" (e.g. "type 1 diabetes"). */
+h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* Urgent-help box: solid header bar, body-font heading larger than the text */
+.alert { border: 2px solid var(--pink-ink); border-radius: 12px; margin: 24px 0; background: #FDEFF5; overflow: hidden; }
+.alert .alert-head { display: flex; gap: 12px; align-items: center; margin: 0; padding: 14px 20px;
+  background: var(--pink-ink); color: #fff; font: 700 1.15rem/1.4 var(--sans); }
+.alert .alert-head .ic { width: 28px; height: 28px; flex: none; }
+.alert ul { margin: 0; padding: 16px 20px 16px 40px; font-size: 1.02rem; }
+.alert li { margin-bottom: .45em; }
+.alert li:last-child { margin-bottom: 0; }
+@media print { .alert .alert-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.aside-card .aside-sub { margin-top: 1.4em; }
+.aside-links { list-style: none; margin: 0; padding: 0; }
+.aside-links li { border-top: 1px solid var(--line); }
+.aside-links a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; font-weight: 600; text-decoration: none; }
+.aside-links .ic { width: 16px; height: 16px; flex: none; }
+.aside-alert { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 16px; padding: 12px 14px; border-radius: 10px;
+  background: #fff; border: 2px solid var(--pink-ink); color: var(--pink-ink); font-weight: 700; line-height: 1.45; }
+.aside-alert .ic { width: 22px; height: 22px; flex: none; margin-top: 1px; }

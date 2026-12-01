@@ -1,0 +1,62 @@
+<!--meta
+{
+  "path": "/resources/bmi-waist-check/",
+  "order": 52,
+  "noindex": true,
+  "schema": "resource",
+  "script": "tools.js",
+  "reviewed_on": "",
+  "wa_topic": "my weight and metabolic health",
+  "crumb": "BMI & Waist Check",
+  "title": "BMI & Waist Calculator for Indians (Asian Cut-offs) | Dr Sajal Kamat",
+  "description": "Calculate your BMI and check your waist size using the cut-offs recommended for Asian Indians, which are lower than Western ones. Private and free.",
+  "h1": "BMI & Waist Check",
+  "faq": [
+    ["Why are the cut-offs lower for Indians?", "<p>At the same BMI, Asian Indians tend to have more body fat, especially around the abdomen, and a higher risk of diabetes and heart disease than people of European origin. Expert groups in India therefore recommend lower cut-offs: overweight from a BMI of 23 and obesity from 25.</p>"],
+    ["Why does waist size matter?", "<p>Fat around the abdomen is most closely linked to diabetes, high blood pressure and heart disease. A waist of 90 cm or more in men, or 80 cm or more in women, indicates excess abdominal fat for Asian Indians.</p>"],
+    ["Is BMI accurate for everyone?", "<p>No. BMI does not tell muscle from fat, and it is interpreted differently in children, during pregnancy and in older adults. It is a starting point for a conversation with your doctor, not a diagnosis.</p>"]
+  ]
+}
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Patient resources · Health check</p>
+    <h1>BMI &amp; Waist Check</h1>
+    <p class="lead">Check your body mass index (BMI) and waist size against the cut-offs recommended for Asian Indians. Your numbers stay on your device.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form id="bmi-form" class="tool card" novalidate>
+      <div class="tool-row">
+        <label class="field">Height (cm)<input id="bmi-height" type="number" inputmode="decimal" min="100" max="230" step="0.1" required></label>
+        <label class="field">Weight (kg)<input id="bmi-weight" type="number" inputmode="decimal" min="25" max="300" step="0.1" required></label>
+      </div>
+      <div class="tool-row">
+        <label class="field">Waist (cm), optional<input id="bmi-waist" type="number" inputmode="decimal" min="40" max="200" step="0.5"></label>
+        <fieldset class="field">
+          <legend>Sex (for the waist check)</legend>
+          <label class="inline"><input type="radio" name="sex" value="f"> Female</label>
+          <label class="inline"><input type="radio" name="sex" value="m"> Male</label>
+        </fieldset>
+      </div>
+      <button class="btn btn-primary" type="submit">Check</button>
+      <div id="bmi-result" class="tool-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </form>
+
+    <div class="prose tool-ref">
+      <h2>Cut-offs used for Asian Indian adults</h2>
+      <table>
+        <thead><tr><th>BMI</th><th>Category</th></tr></thead>
+        <tbody>
+          <tr><td>Below 18.5</td><td>Underweight</td></tr>
+          <tr><td>18.5 to 22.9</td><td>Healthy range</td></tr>
+          <tr><td>23 to 24.9</td><td>Overweight</td></tr>
+          <tr><td>25 or more</td><td>Obesity</td></tr>
+        </tbody>
+      </table>
+      <p>Waist size: 90 cm or more in men, or 80 cm or more in women, indicates excess abdominal fat.</p>
+    </div>
+  </div>
+</section>

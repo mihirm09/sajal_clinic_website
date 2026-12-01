@@ -30,4 +30,9 @@
       box.appendChild(f);
     });
   });
+
+  // "Print this page" buttons on printable sheets.
+  document.querySelectorAll("[data-print]").forEach(function (b) {
+    b.addEventListener("click", function () { window.print(); });
+  });
 })();

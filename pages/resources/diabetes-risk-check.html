@@ -1,0 +1,61 @@
+<!--meta
+{
+  "path": "/resources/diabetes-risk-check/",
+  "order": 51,
+  "noindex": true,
+  "schema": "resource",
+  "script": "tools.js",
+  "reviewed_on": "",
+  "wa_topic": "my diabetes risk",
+  "crumb": "Diabetes Risk Check",
+  "title": "Diabetes Risk Check (Indian Diabetes Risk Score) | Dr Sajal Kamat",
+  "description": "Check your risk of type 2 diabetes in two minutes with the Indian Diabetes Risk Score: age, waist, activity and family history. Private and free.",
+  "h1": "Diabetes Risk Check",
+  "faq": [
+    ["What is the Indian Diabetes Risk Score?", "<p>It is a simple score developed and tested in India by the Madras Diabetes Research Foundation. It uses four things that are easy to measure: age, waist size, physical activity and family history.</p>"],
+    ["Does a high score mean I have diabetes?", "<p>No. It means a higher chance of having or developing type 2 diabetes. Only a blood test, such as fasting sugar or HbA1c, can confirm diabetes.</p>"],
+    ["How do I measure my waist?", "<p>Stand straight and breathe out normally. Measure around your bare abdomen, midway between the lowest rib and the top of the hip bone, keeping the tape level and snug but not tight.</p>"]
+  ]
+}
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Patient resources · Health check</p>
+    <h1>Diabetes Risk Check</h1>
+    <p class="lead">Four quick questions, based on the Indian Diabetes Risk Score, estimate your risk of type 2 diabetes. Your answers stay on your device.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form id="idrs-form" class="tool card" novalidate>
+      <fieldset>
+        <legend>1. Your age</legend>
+        <label><input type="radio" name="age" value="0"> Under 35</label>
+        <label><input type="radio" name="age" value="20"> 35 to 49</label>
+        <label><input type="radio" name="age" value="30"> 50 or over</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. Your waist size</legend>
+        <label><input type="radio" name="waist" value="0"> Women: under 80 cm · Men: under 90 cm</label>
+        <label><input type="radio" name="waist" value="10"> Women: 80 to 89 cm · Men: 90 to 99 cm</label>
+        <label><input type="radio" name="waist" value="20"> Women: 90 cm or more · Men: 100 cm or more</label>
+      </fieldset>
+      <fieldset>
+        <legend>3. Your physical activity</legend>
+        <label><input type="radio" name="activity" value="0"> Regular vigorous exercise, or strenuous work</label>
+        <label><input type="radio" name="activity" value="10"> Regular moderate exercise, or moderately active work</label>
+        <label><input type="radio" name="activity" value="20"> Mild exercise or mildly active work only</label>
+        <label><input type="radio" name="activity" value="30"> No exercise, and sedentary work</label>
+      </fieldset>
+      <fieldset>
+        <legend>4. Diabetes in your parents</legend>
+        <label><input type="radio" name="family" value="0"> Neither parent</label>
+        <label><input type="radio" name="family" value="10"> One parent</label>
+        <label><input type="radio" name="family" value="20"> Both parents</label>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">See my score</button>
+      <div id="idrs-result" class="tool-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>

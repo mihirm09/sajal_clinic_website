@@ -36,8 +36,8 @@ DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
 DAY_NAMES = {"Mo": "Mon", "Tu": "Tue", "We": "Wed", "Th": "Thu", "Fr": "Fri", "Sa": "Sat", "Su": "Sun"}
 DAY_SCHEMA = {"Mo": "Monday", "Tu": "Tuesday", "We": "Wednesday", "Th": "Thursday",
               "Fr": "Friday", "Sa": "Saturday", "Su": "Sunday"}
-FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700"
-         "&family=Montserrat:wght@400;500;600;700&display=swap")
+# Fonts are self-hosted in docs/assets/fonts (Latin subset, variable weight; SIL Open Font License).
+FONT_FILES = ("montserrat-latin.woff2", "cormorant-garamond-latin.woff2")
 
 
 # ---------------------------------------------------------------- helpers
@@ -134,6 +134,7 @@ ICONS = {
     "whatsapp": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.22 8.22 0 1 1 6.87 3.74Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.07-.11-.23-.17-.47-.29Z"/></svg>',
     "phone": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    "alert": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     "clock": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     "star": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -221,6 +222,27 @@ def hospital_reception(site: "Site") -> str:
     rp = next((l.get("reception_phone", "") for l in site.d["locations"] if l.get("reception_phone")), "")
     return f'<a href="tel:+{re.sub(r"[^0-9]", "", rp)}">{esc(rp)}</a>' if filled(rp) else T("[[HOSPITAL RECEPTION NUMBER]]")
 
+def wa_link(site: Site, page: dict) -> str:
+    """wa.me link with a pre-filled message; pages with "wa_topic" get a topic-specific message."""
+    wa = digits10(site.d["whatsapp_number"])
+    if not wa:
+        return "#whatsapp-number-pending"
+    msg = site.d["whatsapp_message"]
+    if page.get("wa_topic") and site.d.get("whatsapp_message_topic"):
+        msg = site.d["whatsapp_message_topic"].replace("{topic}", page["wa_topic"])
+    return f"https://wa.me/91{wa}?text={quote(msg)}"
+
+
+def action_bar(site: Site) -> str:
+    """Phone-only bar fixed to the bottom of the screen: Call, WhatsApp, Directions (Pimpri clinic)."""
+    pim = site.d["locations"][0]
+    return f"""<nav class="action-bar" aria-label="Quick contact">
+  <a href="{esc(site.tel_href)}">{ICONS["phone"]}<span>Call</span></a>
+  <a class="ab-wa" href="{esc(site.wa_href)}" target="_blank" rel="noopener">{ICONS["whatsapp"]}<span>WhatsApp</span></a>
+  <a href="{esc(maps_link(pim))}" target="_blank" rel="noopener">{ICONS["pin"]}<span>Directions</span></a>
+</nav>"""
+
+
 def btn_whatsapp(site: Site, label="Chat on WhatsApp", extra="") -> str:
     return (f'<a class="btn btn-wa {extra}" href="{esc(site.wa_href)}" target="_blank" rel="noopener">'
             f'{ICONS["whatsapp"]}<span>{esc(label)}</span></a>')
@@ -236,9 +258,15 @@ def cta_buttons(site: Site) -> str:
 
 
 def hours_html(loc: dict) -> str:
-    rows = ""
+    rows, seen = "", set()
     for h in loc.get("hours", []):
-        rows += f'<li><span>{esc(fmt_days(h["days"]))}</span><span>{esc(fmt_time(h["opens"]))} – {esc(fmt_time(h["closes"]))}</span></li>'
+        seen.update(h["days"])
+        times = f'{fmt_time(h["opens"])} – {fmt_time(h["closes"])}'
+        label = f'<em>{T(h["label"])}</em>' if h.get("label") else ""
+        rows += f'<li><span>{esc(fmt_days(h["days"]))}</span><span>{esc(times)}{label}</span></li>'
+    closed = [d for d in DAYS if d not in seen]
+    if rows and closed:
+        rows += f'<li class="closed"><span>{esc(fmt_days(closed))}</span><span>Closed</span></li>'
     out = f'<ul class="hours">{rows}</ul>' if rows else ""
     if loc.get("hours_note"):
         out += f'<p class="note">{T(loc["hours_note"])}</p>'
@@ -440,7 +468,7 @@ def physician_ld(site: Site) -> dict:
                 "postalCode": loc["postal_code"], "addressRegion": loc["region"], "addressCountry": "IN"}
 
     hours = [{"@type": "OpeningHoursSpecification", "dayOfWeek": [DAY_SCHEMA[x] for x in h["days"]],
-              "opens": h["opens"], "closes": h["closes"]} for h in pim.get("hours", [])]
+              "opens": h["opens"], "closes": h["closes"]} for h in pim.get("hours", []) if not h.get("online")]
     tel = digits10(d["phone"])
     return clean({
         "@context": "https://schema.org",
@@ -487,6 +515,13 @@ def page_ld(site: Site, page: dict) -> list:
         out.append({"@context": "https://schema.org", "@type": "WebSite", "@id": site.abs("/#website"),
                     "name": site.d["brand"], "url": site.abs("/"), "inLanguage": "en-IN",
                     "publisher": {"@id": site.abs("/#physician")}})
+    if kind == "resource":
+        wp = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": page["title"], "url": site.abs(page["path"]),
+              "description": page["description"], "inLanguage": "en-IN", "audience": "https://schema.org/Patient"}
+        if filled(reviewed_on(site, page)):
+            wp["lastReviewed"] = reviewed_on(site, page)
+            wp["reviewedBy"] = {"@id": site.abs("/#physician")}
+        out.append(wp)
     if "condition" in page:
         c = page["condition"]
         wp = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": page["title"],
@@ -512,12 +547,15 @@ def page_ld(site: Site, page: dict) -> list:
 
 # ---------------------------------------------------------------- layout
 NAV = [("Home", "/"), ("About", "/about/"), ("Areas of Care", "/conditions/"), ("Children & Teens", "/paediatric-endocrinology/"),
-       ("Locations & Contact", "/contact/")]
+       ("Patient Resources", "/resources/"), ("Contact", "/contact/")]
 
 
-def nav_html(page: dict) -> str:
+def nav_html(site: Site, page: dict) -> str:
     items = ""
     for label, href in NAV:
+        target = page_by_path(site, href)
+        if target is None or target.get("noindex"):
+            continue  # never link the menu to a missing or unpublished page
         cur = page["path"] == href or (href != "/" and page["path"].startswith(href))
         attr = ' aria-current="page"' if cur else ""
         items += f'<li><a href="{href}"{attr}>{label}</a></li>'
@@ -588,6 +626,25 @@ def condition_footer(site: Site, page: dict) -> str:
 {rel}"""
 
 
+def resource_footer(site: Site, page: dict) -> str:
+    """Bottom of a Patient Resources page: contact box and the doctor's review line."""
+    reviewed = reviewed_on(site, page)
+    rev = (f'Medically reviewed by {T(site.d["doctor_name"])} on {esc(dt.date.fromisoformat(reviewed).strftime("%d %B %Y").lstrip("0"))}.'
+           if filled(reviewed) else '<mark class="ph">Medical review by the doctor pending</mark>')
+    return f"""
+<section class="section">
+  <div class="wrap narrow">
+    <div class="cta-box">
+      <h2>{esc(page.get("cta_heading", "Questions about your result?"))}</h2>
+      <p>For the Pimpri clinic, send a WhatsApp message or call <a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>.<br>For Sahyadri Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}.</p>
+      {cta_buttons(site)}
+    </div>
+    <p class="note med-note">{rev} This page is general information and not a substitute for individual medical advice.{" Nothing you enter on this page is stored or sent anywhere." if page.get("script") else ""}</p>
+  </div>
+</section>
+{faq_html(page)}"""
+
+
 def crumbs_html(site: Site, page: dict) -> str:
     bc = breadcrumbs(site, page)
     if len(bc) < 2:
@@ -604,6 +661,8 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
     body = render_tokens(page["_body"], tokens, page["_src"])
     if "condition" in page:
         body += condition_footer(site, page)
+    elif page.get("schema") == "resource":
+        body += resource_footer(site, page)
     elif page.get("faq"):
         body += faq_html(page)
     canonical = site.abs(page["path"])
@@ -621,7 +680,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className="js"</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(page["description"])}">
 {robots}
@@ -642,10 +701,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="/assets/css/site.css?v={css_v}">
+{"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' + chr(10) for f in FONT_FILES)}<link rel="stylesheet" href="/assets/css/site.css?v={css_v}">
 {ld}
 </head>
 <body class="{esc(page.get("body_class", ""))}">
@@ -656,7 +712,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
     <a class="brand" href="/" aria-label="{esc(d["brand"])}: home"><img src="/assets/img/logo-header.webp" width="259" height="56" alt="{esc(d["brand"])}"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">{ICONS["menu"]}<span>Menu</span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>{nav_html(page)}</ul>
+      <ul>{nav_html(site, page)}</ul>
       {btn_whatsapp(site, "WhatsApp", "btn-sm nav-wa")}
     </nav>
   </div>
@@ -667,7 +723,9 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 </main>
 {footer_html(site)}
 <a class="wa-float" href="{esc(site.wa_href)}" target="_blank" rel="noopener" aria-label="Chat with the clinic on WhatsApp">{ICONS["whatsapp"]}</a>
+{action_bar(site)}
 <script src="/assets/js/site.js?v={js_v}" defer></script>
+{f'<script src="/assets/js/{esc(page["script"])}?v={file_hash(DOCS / "assets/js" / page["script"])}" defer></script>' if page.get("script") else ""}
 </body>
 </html>
 """
@@ -696,6 +754,7 @@ def main() -> int:
     written: list = []
 
     for page in site.pages:
+        site.wa_href = wa_link(site, page)  # every WhatsApp link on this page uses its own message
         write(out_path(page), render_page(site, page, css_v, js_v), written)
 
     # sitemap + robots

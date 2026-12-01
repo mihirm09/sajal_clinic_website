@@ -1,0 +1,56 @@
+<!--meta
+{
+  "path": "/resources/hba1c-calculator/",
+  "order": 53,
+  "noindex": true,
+  "schema": "resource",
+  "script": "tools.js",
+  "reviewed_on": "",
+  "wa_topic": "my HbA1c result",
+  "crumb": "HbA1c Calculator",
+  "title": "HbA1c to Average Blood Sugar Calculator | Dr Sajal Kamat",
+  "description": "Convert your HbA1c (%) to estimated average blood glucose in mg/dL and mmol/L, or the other way round, and see what the range means. Private and free.",
+  "h1": "HbA1c Calculator",
+  "faq": [
+    ["What is HbA1c?", "<p>HbA1c is a blood test that reflects your average blood sugar over roughly the past two to three months. It is used to diagnose diabetes and prediabetes and to check how well diabetes is controlled.</p>"],
+    ["How is the average glucose calculated?", "<p>It uses the formula from the international ADAG study: average glucose (mg/dL) = 28.7 × HbA1c − 46.7. It is an estimate; your actual daily readings can vary.</p>"],
+    ["Can HbA1c be misleading?", "<p>Yes, in some situations, such as anaemia, recent blood loss or transfusion, some haemoglobin variants, kidney disease and pregnancy. Your doctor may then use other tests alongside it.</p>"]
+  ]
+}
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Patient resources · Health check</p>
+    <h1>HbA1c Calculator</h1>
+    <p class="lead">Convert an HbA1c result to the estimated average blood sugar it represents, or the other way round, and see which range it falls in.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form id="a1c-form" class="tool card" novalidate>
+      <div class="tool-row">
+        <label class="field">HbA1c (%)<input id="a1c-value" type="number" inputmode="decimal" min="4" max="18" step="0.1"></label>
+        <label class="field">Average glucose (mg/dL)<input id="a1c-glucose" type="number" inputmode="decimal" min="50" max="450" step="1"></label>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="submit">HbA1c → average glucose</button>
+        <button class="btn btn-outline" type="button" id="a1c-reverse">Average glucose → HbA1c</button>
+      </div>
+      <div id="a1c-result" class="tool-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </form>
+
+    <div class="prose tool-ref">
+      <h2>HbA1c ranges</h2>
+      <table>
+        <thead><tr><th>HbA1c</th><th>Range</th></tr></thead>
+        <tbody>
+          <tr><td>Below 5.7%</td><td>Normal</td></tr>
+          <tr><td>5.7% to 6.4%</td><td>Prediabetes</td></tr>
+          <tr><td>6.5% or more</td><td>Diabetes range (confirmed by a doctor)</td></tr>
+        </tbody>
+      </table>
+      <p>For people already treated for diabetes, the HbA1c target is set individually with the doctor.</p>
+    </div>
+  </div>
+</section>
