@@ -578,6 +578,7 @@ def footer_html(site: Site) -> str:
     <div>
       <p class="f-h">Areas of care</p>
       <ul class="f-links">{cond_links}</ul>
+      {f'<p class="f-h f-h2"><a href="/resources/">Patient resources</a></p>' if (page_by_path(site, "/resources/") or {}).get("noindex") is None and page_by_path(site, "/resources/") else ""}
     </div>
     <div>
       <p class="f-h">Contact</p>
@@ -611,9 +612,16 @@ def condition_footer(site: Site, page: dict) -> str:
     rel = ""
     if related:
         rel = f'<section class="section tint"><div class="wrap"><h2>Related areas of care</h2>{conditions_grid(site, exclude=page["path"], only=related)}</div></section>'
+    res_items = ""
+    for slug in page.get("resources", []):
+        rp = page_by_path(site, f"/resources/{slug}/")
+        if rp and not rp.get("noindex"):
+            res_items += f'<li><a href="{rp["path"]}">{esc(rp.get("crumb") or rp["h1"])} {ICONS["arrow"]}</a></li>'
+    res_box = (f'<div class="res-box"><h2>Helpful resources</h2><ul class="aside-links">{res_items}</ul></div>' if res_items else "")
     return f"""
 <section class="section">
   <div class="wrap narrow">
+    {res_box}
     <div class="cta-box">
       <h2>Questions about {esc(c["short"])}?</h2>
       <p>For the Pimpri clinic, send a WhatsApp message or call <a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>.<br>For Sahyadri Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}.<br>Please bring your previous reports and a list of current medicines.</p>
