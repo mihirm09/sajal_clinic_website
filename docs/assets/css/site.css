@@ -510,3 +510,14 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
 /* Name-change note under a page intro (e.g. PMOS, previously PCOS) */
 .page-hero .name-note { max-width: 760px; margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid var(--plum); background: #fff; border-radius: 0 8px 8px 0; font-size: .92rem; color: var(--ink); }
 .page-hero .name-note + .cta-row, .page-hero .lead + .name-note + .cta-row { margin-top: 20px; }
+
+/* Home band: each box opens the Children & Teens page */
+.paeds-list li { display: block; padding: 0; background: none; border: 0; }
+.paeds-list a { display: flex; gap: 12px; align-items: center; height: 100%; padding: 14px; border-radius: var(--radius);
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.85); text-decoration: none;
+  transition: background-color .15s, border-color .15s; }
+.paeds-list a:hover, .paeds-list a:focus-visible { background: rgba(255,255,255,.17); border-color: rgba(255,255,255,.45); color: #fff; }
+.paeds-list a:focus-visible { outline: 3px solid #FFC9E2; outline-offset: 2px; }
+#signs { scroll-margin-top: 100px; }
+.paeds-areas .cond-card p { margin-bottom: 14px; }
+@media (max-width: 699px) { .paeds-areas .cond-card p { margin-bottom: 0; } }

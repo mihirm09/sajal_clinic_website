@@ -44,13 +44,13 @@
       <p>Each child is assessed against growth charts and hormone ranges for their age and sex, which differ from adult values.</p>
     </div>
     <div class="grid paeds-areas">
-      <div class="card"><span class="cond-ic">{{icon_c_growth}}</span><h3>Growth &amp; height</h3><p>Short stature, slow growth, or a child falling across centile lines on the growth chart.</p></div>
-      <div class="card"><span class="cond-ic">{{icon_c_child}}</span><h3>Early or delayed puberty</h3><p>Breast development before 8 in girls or testicular enlargement before 9 in boys, or puberty that has not started by about 13 to 14.</p></div>
-      <div class="card"><span class="cond-ic">{{icon_c_drop}}</span><h3>Type 1 diabetes</h3><p>Insulin plans, glucose monitoring, sick-day rules, and support for school, sport and exams. Type 2 diabetes in teenagers is also assessed.</p></div>
-      <div class="card"><span class="cond-ic">{{icon_c_thyroid}}</span><h3>Thyroid in childhood</h3><p>Follow-up of congenital hypothyroidism, an underactive or overactive thyroid, and neck swelling (goitre).</p></div>
-      <div class="card"><span class="cond-ic">{{icon_c_scale}}</span><h3>Weight &amp; metabolic health</h3><p>Excess weight in children and teenagers, and checks for prediabetes and cholesterol where needed.</p></div>
-      <div class="card"><span class="cond-ic">{{icon_c_female}}</span><h3>Teenage girls</h3><p>Irregular periods, excess facial or body hair, and acne that may point to PMOS (PCOS) or another hormonal cause.</p></div>
-      <div class="card"><span class="cond-ic">{{icon_c_bone}}</span><h3>Bones &amp; vitamin D</h3><p>Low vitamin D or calcium, and fractures after minor injury.</p></div>
+      <a class="card cond-card" href="#signs"><span class="cond-head"><span class="cond-ic">{{icon_c_growth}}</span></span><h3>Growth &amp; height</h3><p>Short stature, slow growth, or a child falling across centile lines on the growth chart.</p><span class="more">See the signs {{icon_arrow}}</span></a>
+      <a class="card cond-card" href="#signs"><span class="cond-head"><span class="cond-ic">{{icon_c_child}}</span></span><h3>Early or delayed puberty</h3><p>Breast development before 8 in girls or testicular enlargement before 9 in boys, or puberty that has not started by about 13 to 14.</p><span class="more">See the signs {{icon_arrow}}</span></a>
+      <a class="card cond-card" href="/conditions/diabetes/"><span class="cond-head"><span class="cond-ic">{{icon_c_drop}}</span></span><h3>Type 1 diabetes</h3><p>Insulin plans, glucose monitoring, sick-day rules, and support for school, sport and exams. Type 2 diabetes in teenagers is also assessed.</p><span class="more">Learn more {{icon_arrow}}</span></a>
+      <a class="card cond-card" href="/conditions/thyroid/"><span class="cond-head"><span class="cond-ic">{{icon_c_thyroid}}</span></span><h3>Thyroid in childhood</h3><p>Follow-up of congenital hypothyroidism, an underactive or overactive thyroid, and neck swelling (goitre).</p><span class="more">Learn more {{icon_arrow}}</span></a>
+      <a class="card cond-card" href="/conditions/obesity-metabolic/"><span class="cond-head"><span class="cond-ic">{{icon_c_scale}}</span></span><h3>Weight &amp; metabolic health</h3><p>Excess weight in children and teenagers, and checks for prediabetes and cholesterol where needed.</p><span class="more">Learn more {{icon_arrow}}</span></a>
+      <a class="card cond-card" href="/conditions/pcos/"><span class="cond-head"><span class="cond-ic">{{icon_c_female}}</span></span><h3>Teenage girls</h3><p>Irregular periods, excess facial or body hair, and acne that may point to PMOS (PCOS) or another hormonal cause.</p><span class="more">Learn more {{icon_arrow}}</span></a>
+      <a class="card cond-card" href="/conditions/osteoporosis-bone/"><span class="cond-head"><span class="cond-ic">{{icon_c_bone}}</span></span><h3>Bones &amp; vitamin D</h3><p>Low vitamin D or calcium, and fractures after minor injury.</p><span class="more">Learn more {{icon_arrow}}</span></a>
     </div>
   </div>
 </section>
@@ -58,7 +58,7 @@
 <section class="section tint">
   <div class="wrap split">
     <article class="prose">
-      <h2>Signs that are worth a check-up</h2>
+      <h2 id="signs">Signs that are worth a check-up</h2>
       <ul>
         <li>Your child is noticeably shorter than classmates and the gap is widening</li>
         <li>Clothes and shoe sizes have not changed for a long time</li>
