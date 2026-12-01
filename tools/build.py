@@ -511,7 +511,7 @@ def page_ld(site: Site, page: dict) -> list:
 
 
 # ---------------------------------------------------------------- layout
-NAV = [("Home", "/"), ("About", "/about/"), ("Conditions", "/conditions/"), ("Children & Teens", "/paediatric-endocrinology/"),
+NAV = [("Home", "/"), ("About", "/about/"), ("Areas of Care", "/conditions/"), ("Children & Teens", "/paediatric-endocrinology/"),
        ("Locations & Contact", "/contact/")]
 
 
@@ -538,7 +538,7 @@ def footer_html(site: Site) -> str:
       <p class="reg">{ICONS["id"]}<span>{registration_line(site)}</span></p>
     </div>
     <div>
-      <p class="f-h">Conditions</p>
+      <p class="f-h">Areas of care</p>
       <ul class="f-links">{cond_links}</ul>
     </div>
     <div>
@@ -572,7 +572,7 @@ def condition_footer(site: Site, page: dict) -> str:
     related = page.get("related", [])
     rel = ""
     if related:
-        rel = f'<section class="section tint"><div class="wrap"><h2>Related conditions</h2>{conditions_grid(site, exclude=page["path"], only=related)}</div></section>'
+        rel = f'<section class="section tint"><div class="wrap"><h2>Related areas of care</h2>{conditions_grid(site, exclude=page["path"], only=related)}</div></section>'
     return f"""
 <section class="section">
   <div class="wrap narrow">
