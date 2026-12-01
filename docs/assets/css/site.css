@@ -312,7 +312,6 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 @media (min-width: 1000px) { .paeds-areas { grid-template-columns: repeat(4, 1fr); } }
 .paeds-areas h3 { font-size: 1.3rem; margin: 14px 0 6px; }
 .paeds-areas p { font-size: .92rem; color: var(--muted); margin: 0; }
-.paeds-hero { background: linear-gradient(180deg, var(--tint-2), #fff); }
 .cond-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .badge { white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--plum); color: #fff; font: 600 .68rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 @media (min-width: 960px) { .site-nav li a { white-space: nowrap; } }
@@ -437,3 +436,47 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
 .f-h2 { margin-top: 18px; }
 .f-h2 a { color: inherit; text-decoration: none; }
 .f-h2 a:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------- UX pass (Dec 2026) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mt-md { margin-top: 24px; }
+.mt-lg { margin-top: 36px; }
+.cta-center { justify-content: center; }
+.aside-white { background: #fff; }
+
+/* Today's timings line in the Home hero */
+.today { display: flex; gap: 8px; align-items: center; margin: 14px 0 0; font-weight: 600; font-size: .95rem; color: var(--plum); }
+.today .ic { width: 18px; height: 18px; flex: none; }
+
+/* Google reviews inside the trust strip */
+.trust li a { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; text-decoration: none; }
+.trust li a .ic { width: 14px; height: 14px; color: currentColor; }
+@media (min-width: 760px) { .trust ul { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .trust ul { grid-template-columns: repeat(4, 1fr); } }
+
+@media (max-width: 699px) {
+  /* 1. The header already shows the logo: put the headline and buttons first */
+  .hero-logo { display: none; }
+  /* 2. Let the header scroll away; the bottom action bar keeps Call/WhatsApp/Directions in reach */
+  .site-header { position: relative; }
+  /* 4. Smaller profile photo */
+  .profile-photo { width: 200px; }
+  /* 5. "See an endocrinologist if" right after the intro */
+  .is-condition .split > .aside-when { order: -1; }
+  .is-condition .split { display: flex; flex-direction: column; }
+  /* 3. Compact rows instead of tall cards */
+  .grid-cond { gap: 10px; }
+  .cond-card, .paeds-areas .card {
+    display: grid; grid-template-columns: 44px 1fr auto; column-gap: 14px; row-gap: 2px; align-items: center;
+    padding: 14px 16px; grid-template-areas: "ic title badge" "ic text text";
+  }
+  .cond-card .cond-head { display: contents; }
+  .cond-card .cond-ic, .paeds-areas .cond-ic { grid-area: ic; width: 44px; height: 44px; border-radius: 12px; align-self: start; }
+  .cond-card .cond-ic svg, .paeds-areas .cond-ic svg { width: 24px; height: 24px; }
+  .cond-card .badge { grid-area: badge; align-self: start; font-size: .6rem; padding: 3px 8px; }
+  .cond-card h3, .paeds-areas h3 { grid-area: title; font-size: 1.2rem; margin: 0; }
+  .cond-card p, .paeds-areas p { grid-area: text; font-size: .86rem; line-height: 1.5; margin: 0; }
+  .cond-card .more { display: none; }
+  .cond-card:hover { transform: none; }
+}
+.today[hidden] { display: none; }

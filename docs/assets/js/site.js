@@ -35,4 +35,30 @@
   document.querySelectorAll("[data-print]").forEach(function (b) {
     b.addEventListener("click", function () { window.print(); });
   });
+
+  // Home: "Pimpri clinic today" line, from the published timings, in India time.
+  var today = document.querySelector(".today[data-hours]");
+  if (today) {
+    try {
+      var hours = JSON.parse(today.getAttribute("data-hours"));
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      var get = function (t) { var p = parts.filter(function (x) { return x.type === t; })[0]; return p ? p.value : ""; };
+      var day = get("weekday").slice(0, 2);
+      var mins = parseInt(get("hour"), 10) % 24 * 60 + parseInt(get("minute"), 10);
+      var toMin = function (s) { var a = s.split(":"); return +a[0] * 60 + +a[1]; };
+      var fmt = function (s) { var a = s.split(":"), h = +a[0], m = +a[1], ap = h < 12 ? "am" : "pm"; h = h % 12 || 12; return h + (m ? ":" + (m < 10 ? "0" : "") + m : "") + " " + ap; };
+      var slot = hours.filter(function (h) { return h.days.indexOf(day) !== -1; })[0];
+      var text;
+      if (!slot) {
+        text = "Pimpri clinic is closed today. Send a WhatsApp message to arrange a visit.";
+      } else {
+        var range = fmt(slot.opens) + " – " + fmt(slot.closes);
+        var status = mins < toMin(slot.opens) ? "" : (mins < toMin(slot.closes) ? (slot.label ? " · available now" : " · open now") : " · closed for the day");
+        text = slot.label ? "Today: " + slot.label.toLowerCase() + ", " + range + status
+                          : "Pimpri clinic today: " + range + status;
+      }
+      today.querySelector("span").textContent = text;
+      today.hidden = false;
+    } catch (e) { /* leave the line hidden */ }
+  }
 })();

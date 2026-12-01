@@ -31,6 +31,9 @@ Separate from `../GST_Bill_Manager` (never touch that project from here).
 - Site is LIVE and out of draft at https://drsajalkamat.com (GitHub Pages from `main` + `/docs`, DNS on Cloudflare). Condition pages signed off by the doctor on 2026-11-29 (`content_reviewed_on`); any edits will follow later.
 - Children & Teens (`/paediatric-endocrinology/`) is a featured area of care. Never call Dr Sajal a "Paediatric Endocrinologist" (no formal paediatric training; this is settled, not an open question).
 - `/gst-bill-manager/` is a hidden page (`"noindex": true`, not in the menu or sitemap) used as the GST app's OAuth home page; the Privacy page includes the GST section (`privacy_include_gst_app: true`).
+- Patient Resources (`/resources/`, published 2026-12-01): 3 browser-only health checks (`docs/assets/js/tools.js`: IDRS, BMI/waist with Asian cut-offs, HbA1c↔eAG), 4 report guides, first visit, type 1 sick-day guide (not a printable, by the user's choice), 2 printables (sugar log, thyroid tablet). Resource pages use `"schema": "resource"` and their own `reviewed_on`; area-of-care pages list them via `"resources"`.
+- Hidden pages: `"noindex": true` (any page) or `"hidden": true` (condition pages) keep a page out of menu, tiles, footer and sitemap until the doctor approves it. Draft new medical pages this way.
+- WhatsApp links are pre-filled per page (`wa_topic`); sensitive pages (gender-affirming care) deliberately have none.
 - About intro "Training includes… / Earlier roles include…" is generated from the structured `about.education` / `about.experience` entries in `site.json`.
 
 ## Still to do

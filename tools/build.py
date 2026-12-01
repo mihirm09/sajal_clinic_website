@@ -243,6 +243,24 @@ def action_bar(site: Site) -> str:
 </nav>"""
 
 
+def today_hours(site: Site) -> str:
+    """Home hero line filled in by site.js with today's Pimpri timings (calculated in India time on the visitor's device)."""
+    pim = site.d["locations"][0]
+    hours = [{"days": h["days"], "opens": h["opens"], "closes": h["closes"], "label": h.get("label", "")} for h in pim.get("hours", [])]
+    if not hours:
+        return ""
+    return (f'<p class="today" data-hours="{esc(json.dumps(hours, separators=(",", ":")))}" hidden>'
+            f'{ICONS["clock"]}<span></span></p>')
+
+
+def trust_reviews(site: Site) -> str:
+    url = site.d["google_reviews_url"]
+    if not filled(url):
+        return ""
+    return (f'<li>{ICONS["star"]}<span><strong>Google reviews</strong>'
+            f'<a href="{esc(url)}" target="_blank" rel="noopener">Read what patients say {ICONS["arrow"]}</a></span></li>')
+
+
 def btn_whatsapp(site: Site, label="Chat on WhatsApp", extra="") -> str:
     return (f'<a class="btn btn-wa {extra}" href="{esc(site.wa_href)}" target="_blank" rel="noopener">'
             f'{ICONS["whatsapp"]}<span>{esc(label)}</span></a>')
@@ -440,6 +458,7 @@ def build_tokens(site: Site, page: dict) -> dict:
         "conditions_grid": conditions_grid(site), "locations_cards": locations_cards(site),
         "locations_full": locations_full(site), "reviews_block": reviews_block(site),
         "privacy_gst_app": gst_app_privacy(site),
+        "today_hours": today_hours(site), "trust_reviews": trust_reviews(site),
         "hospital_reception": hospital_reception(site),
         "updated_date": site.today.strftime("%d %B %Y").lstrip("0"),
         "year": str(site.today.year),
@@ -663,6 +682,19 @@ def crumbs_html(site: Site, page: dict) -> str:
     return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
 
 
+NEWTAB_RE = re.compile(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)(</a>)', re.S)
+
+
+def mark_new_tabs(html_text: str) -> str:
+    """Tell screen-reader users which links open a new tab (WhatsApp, Maps, Google, hospital site)."""
+    def sub(m):
+        open_tag, inner, close = m.groups()
+        if "aria-label=" in open_tag:
+            return re.sub(r'aria-label="([^"]*)"', lambda a: f'aria-label="{a.group(1)} (opens in a new tab)"', open_tag, count=1) + inner + close
+        return open_tag + inner + '<span class="sr-only"> (opens in a new tab)</span>' + close
+    return NEWTAB_RE.sub(sub, html_text)
+
+
 def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
     d = site.d
     tokens = build_tokens(site, page)
@@ -712,7 +744,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 {"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' + chr(10) for f in FONT_FILES)}<link rel="stylesheet" href="/assets/css/site.css?v={css_v}">
 {ld}
 </head>
-<body class="{esc(page.get("body_class", ""))}">
+<body class="{esc((page.get("body_class", "") + (" is-condition" if "condition" in page else "")).strip())}">
 <a class="skip" href="#main">Skip to content</a>
 {banner}
 <header class="site-header">
@@ -763,7 +795,7 @@ def main() -> int:
 
     for page in site.pages:
         site.wa_href = wa_link(site, page)  # every WhatsApp link on this page uses its own message
-        write(out_path(page), render_page(site, page, css_v, js_v), written)
+        write(out_path(page), mark_new_tabs(render_page(site, page, css_v, js_v)), written)
 
     # sitemap + robots
     urls = ""
