@@ -6,6 +6,16 @@ Takes about 5 minutes. Do it on the Monday in the schedule.
 1. Open this week's `post.md`. Check "Doctor reviewed" is ticked.
 2. The image is `card.png` in the same folder (1200 × 900 px). To post from a phone, first send it to yourself on WhatsApp or save it to Google Drive / Photos.
 
+## Schedule ahead (recommended)
+Google Business Profile can publish a post automatically on a set date.
+1. Follow the computer steps below up to the button link.
+2. Turn on **Schedule this post**, and set the Monday date from `post.md` and a time (for example 9:00 am).
+3. Click **Schedule**. Tick "Scheduled" in the notes section of `post.md`.
+4. Only schedule posts marked "Doctor reviewed". Weeks 6 and 10 wait until they are approved.
+5. Scheduled posts can be edited or deleted before they go live. Check one on its Monday to confirm it appeared.
+
+If you don't see **Schedule this post**, Google hasn't turned it on for this profile yet. Publish by hand each Monday instead.
+
 ## Publish (computer)
 1. Sign in to the Google account that manages the profile.
 2. Search **drsajalkamat** (or "Dr Sajal Kamat") on Google. The profile management panel appears at the top.
