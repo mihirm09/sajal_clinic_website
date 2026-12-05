@@ -426,7 +426,27 @@ def about_training(site: Site) -> str:
             groups.setdefault(e["role"], []).append(f'{e["institution"]}, {where}' if where else e["institution"])
         parts = [f"{role} at {join_and(places)}" for role, places in groups.items()]
         out.append("Earlier roles include " + ", and ".join(parts) + ".")
+    teaching = [t for t in a.get("teaching", []) if isinstance(t, dict)]
+    if teaching:
+        t = teaching[0]
+        extra = ", and has published research papers and book chapters" if a.get("publications") else ""
+        since = f', since {t["since"]}' if t.get("since") else ""
+        verb = "has also been" if t.get("since") else "is also"
+        out.append(f'{site.d["doctor_name"]} {verb} {t["role"]} in the Department of {t["department"]} at {t["institution"]}, {t["city"]}{since}{extra}.')
     return T(" ".join(out))
+
+
+def publications_html(site: Site) -> str:
+    """About page list of papers and book chapters from about.publications (newest first)."""
+    items = ""
+    for pub in sorted(site.d.get("about", {}).get("publications", []), key=lambda x: x.get("year", ""), reverse=True):
+        kind = "Book chapter" if pub.get("type") == "chapter" else "Journal article"
+        venue = f'<em>{T(pub["venue"])}</em>' + (" (book)" if pub.get("type") == "chapter" else "")
+        link = (f' <a href="https://doi.org/{esc(pub["doi"])}" target="_blank" rel="noopener">Read article {ICONS["arrow"]}</a>'
+                if pub.get("doi") else "")
+        items += (f'<li><span class="pub-kind">{kind} · {esc(pub.get("year", ""))}</span>'
+                  f'<span class="pub-title">{T(pub["title"])}</span><span class="pub-venue">{venue}{link}</span></li>')
+    return f'<ul class="pubs">{items}</ul>' if items else ""
 
 
 def registration_line(site: Site, sep: str = ": ") -> str:
@@ -453,6 +473,8 @@ def build_tokens(site: Site, page: dict) -> dict:
         "about_education": ul([edu_line(e) if isinstance(e, dict) else e for e in a.get("education", [])]),
         "about_experience": ul([exp_line(e) if isinstance(e, dict) else e for e in a.get("experience", [])]),
         "about_training": about_training(site),
+        "about_teaching": ul([f'{t["role"]}, Department of {t["department"]}, {t["institution"]}, {t["city"]}' + (f' (since {t["since"]})' if t.get("since") else "") if isinstance(t, dict) else t for t in a.get("teaching", [])]), "about_research": ul(a.get("research", [])),
+        "about_publications": publications_html(site),
         "about_memberships": ul(a.get("memberships", [])),
         "btn_whatsapp": btn_whatsapp(site), "btn_call": btn_call(site), "cta_buttons": cta_buttons(site),
         "conditions_grid": conditions_grid(site), "locations_cards": locations_cards(site),

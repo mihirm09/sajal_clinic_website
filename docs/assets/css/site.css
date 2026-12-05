@@ -521,3 +521,14 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
 #signs { scroll-margin-top: 100px; }
 .paeds-areas .cond-card p { margin-bottom: 14px; }
 @media (max-width: 699px) { .paeds-areas .cond-card p { margin-bottom: 0; } }
+/* About: publications list */
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.pubs li:first-child { border-top: 0; padding-top: 0; }
+.pub-kind { font: 600 .72rem/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pink-ink); }
+.pub-title { font-weight: 600; color: var(--ink); line-height: 1.45; }
+.pub-venue { font-size: .92rem; color: var(--muted); }
+.pub-venue a { display: inline-flex; gap: 4px; align-items: center; margin-left: 6px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.pub-venue a .ic { width: 14px; height: 14px; }
+.card-sub { font: 600 .78rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--pink-ink); margin: 14px 0 8px; }
+.card h2 + .card-sub { margin-top: 4px; }

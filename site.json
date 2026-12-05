@@ -89,11 +89,55 @@
         "current": false
       }
     ],
+    "teaching": [
+      {
+        "role": "DrNB faculty",
+        "department": "Endocrinology",
+        "institution": "Sahyadri Super Speciality Hospital",
+        "city": "Pune",
+        "since": "2024"
+      }
+    ],
     "memberships": [
       "Endocrine Society of India (ESI)",
       "Research Society for the Study of Diabetes in India (RSSDI)",
       "Endocrine Society (ES)",
       "American Association of Clinical Endocrinology (AACE)"
+    ],
+    "_publications_format": "Each entry: type (journal or chapter), title, venue (journal or book), year, doi (optional, without https://doi.org/). Shown on the About page, newest first.",
+    "publications": [
+      {
+        "type": "chapter",
+        "title": "Iatrogenic Cushing syndrome",
+        "venue": "India Point of Care",
+        "year": "2021",
+        "doi": ""
+      },
+      {
+        "type": "chapter",
+        "title": "Non-alcoholic fatty liver disease in a patient with diabetes",
+        "venue": "Update on Type 1 and Type 2 Diabetes Mellitus",
+        "year": "2019",
+        "doi": ""
+      },
+      {
+        "type": "journal",
+        "title": "Clinical profile of patients admitted with hyponatremia in the medical intensive care unit",
+        "venue": "Indian Journal of Critical Care Medicine",
+        "year": "2017",
+        "doi": "10.4103/ijccm.IJCCM_257_17"
+      },
+      {
+        "type": "journal",
+        "title": "Serum magnesium levels in type 2 diabetes mellitus and its association with the microvascular complications",
+        "venue": "Journal of Medical Science and Clinical Research",
+        "year": "2017",
+        "doi": "10.18535/jmscr/v5i2.137"
+      }
+    ],
+    "research": [
+      "Sub-investigator, COMBINE 3 trial: a 52-week study of once-weekly IcoSema compared with daily insulin glargine plus insulin aspart in type 2 diabetes",
+      "Sub-investigator, REDEFINE trial: once-weekly cagrilintide with semaglutide (CagriSema) in people with overweight or obesity"
     ],
     "languages": "English, Hindi, Marathi, Kannada, Bengali, Konkani"
   },
