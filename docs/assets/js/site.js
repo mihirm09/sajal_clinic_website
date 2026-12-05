@@ -47,15 +47,28 @@
       var mins = parseInt(get("hour"), 10) % 24 * 60 + parseInt(get("minute"), 10);
       var toMin = function (s) { var a = s.split(":"); return +a[0] * 60 + +a[1]; };
       var fmt = function (s) { var a = s.split(":"), h = +a[0], m = +a[1], ap = h < 12 ? "am" : "pm"; h = h % 12 || 12; return h + (m ? ":" + (m < 10 ? "0" : "") + m : "") + " " + ap; };
+      var mr = (document.documentElement.lang || "").indexOf("mr") === 0;
+      if (mr) {
+        fmt = function (s) { var a = s.split(":"), h = +a[0], m = +a[1]; return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m; };
+        var period = function (s) { var h = +s.split(":")[0]; return h < 12 ? "सकाळी" : h < 16 ? "दुपारी" : h < 20 ? "संध्याकाळी" : "रात्री"; };
+      }
       var slot = hours.filter(function (h) { return h.days.indexOf(day) !== -1; })[0];
       var text;
       if (!slot) {
-        text = "Pimpri clinic is closed today. Send a WhatsApp message to arrange a visit.";
+        text = mr ? "पिंपरी क्लिनिक आज बंद आहे. भेटीसाठी WhatsApp वर संदेश पाठवा."
+                  : "Pimpri clinic is closed today. Send a WhatsApp message to arrange a visit.";
       } else {
-        var range = fmt(slot.opens) + " – " + fmt(slot.closes);
-        var status = mins < toMin(slot.opens) ? "" : (mins < toMin(slot.closes) ? (slot.label ? " · available now" : " · open now") : " · closed for the day");
-        text = slot.label ? "Today: " + slot.label.toLowerCase() + ", " + range + status
-                          : "Pimpri clinic today: " + range + status;
+        var range = mr ? period(slot.opens) + " " + fmt(slot.opens) + " – " + fmt(slot.closes)
+                       : fmt(slot.opens) + " – " + fmt(slot.closes);
+        var st = mins < toMin(slot.opens) ? 0 : (mins < toMin(slot.closes) ? (slot.label ? 1 : 2) : 3);
+        var status = mr ? ["", " · आता उपलब्ध", " · आता सुरू आहे", " · आजची वेळ संपली"][st]
+                        : ["", " · available now", " · open now", " · closed for the day"][st];
+        if (mr) {
+          text = slot.label ? "आज: " + slot.label + ", " + range + status : "पिंपरी क्लिनिक आज: " + range + status;
+        } else {
+          text = slot.label ? "Today: " + slot.label.toLowerCase() + ", " + range + status
+                            : "Pimpri clinic today: " + range + status;
+        }
       }
       today.querySelector("span").textContent = text;
       today.hidden = false;

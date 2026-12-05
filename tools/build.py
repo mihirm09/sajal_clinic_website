@@ -5,6 +5,7 @@
 Standard library only. Reads:
   site.json         all facts (phone, WhatsApp, addresses, registration, ...)
   pages/**/*.html   page bodies, each starting with  <!--meta { JSON } -->
+  i18n/mr.json      Marathi interface text and translated facts (pages/mr/** is the Marathi site at /mr/)
 Writes (generated, committed):
   docs/**/index.html, docs/404.html, docs/sitemap.xml, docs/robots.txt,
   docs/site.webmanifest, docs/CNAME (when the domain is known), docs/.nojekyll
@@ -19,6 +20,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -26,7 +28,12 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
-DOCS = ROOT / "docs"
+# BUILD_OUT lets a preview build write somewhere other than docs/ (never point it at docs/ with PREVIEW_MR set).
+DOCS = Path(os.environ["BUILD_OUT"]).resolve() if os.environ.get("BUILD_OUT") else ROOT / "docs"
+# PREVIEW_MR=1 shows the English <-> Marathi switch even for draft pages. Only allowed outside docs/.
+PREVIEW_MR = os.environ.get("PREVIEW_MR") == "1"
+if PREVIEW_MR and DOCS == ROOT / "docs":
+    sys.exit("PREVIEW_MR=1 needs BUILD_OUT set to a folder outside docs/ (preview builds must never be published).")
 MANIFEST = DOCS / ".build-manifest"
 PH_RE = re.compile(r"\[\[(.+?)\]\]")
 META_RE = re.compile(r"\A\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
@@ -38,6 +45,48 @@ DAY_SCHEMA = {"Mo": "Monday", "Tu": "Tuesday", "We": "Wednesday", "Th": "Thursda
               "Fr": "Friday", "Sa": "Saturday", "Su": "Sunday"}
 # Fonts are self-hosted in docs/assets/fonts (Latin subset, variable weight; SIL Open Font License).
 FONT_FILES = ("montserrat-latin.woff2", "cormorant-garamond-latin.woff2")
+
+# ---------------------------------------------------------------- languages
+# English pages live at /, Marathi pages at /mr/ (source: pages/mr/). Every generated piece of text comes from
+# UI_EN or i18n/mr.json "ui"; translated facts (doctor title, locations, About lists...) from i18n/mr.json "facts".
+LANGS = {"en": {"prefix": "", "html": "en-IN", "og": "en_IN"},
+         "mr": {"prefix": "/mr", "html": "mr-IN", "og": "mr_IN"}}
+DAY_NAMES_MR = {"Mo": "सोम", "Tu": "मंगळ", "We": "बुध", "Th": "गुरु", "Fr": "शुक्र", "Sa": "शनि", "Su": "रवि"}
+MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
+UI_EN = {
+    "skip": "Skip to content", "menu": "Menu", "nav_aria": "Main", "home_aria": "home",
+    "wa_float_aria": "Chat with the clinic on WhatsApp", "quick_contact": "Quick contact",
+    "call": "Call", "whatsapp": "WhatsApp", "directions": "Directions", "chat_on_whatsapp": "Chat on WhatsApp",
+    "call_phone": "Call {phone}", "google_reviews": "Google reviews", "read_patients_say": "Read what patients say",
+    "closed": "Closed", "get_directions": "Get directions", "hospital_reception": "Hospital reception:",
+    "view_hospital_profile": "View profile on the hospital website", "call_confirm": "Please call to confirm timings.",
+    "map_title": "Map: {name}", "map_of": "Map of {place}", "show_map": "Show map", "loads_maps": "Loads Google Maps.",
+    "learn_more": "Learn more", "pub_chapter": "Book chapter", "pub_journal": "Journal article", "pub_book": " (book)",
+    "read_article": "Read article", "reg_no": "Reg. No.", "email_fallback": "via WhatsApp or phone",
+    "nav_home": "Home", "nav_about": "About", "nav_areas": "Areas of Care", "nav_children": "Children & Teens",
+    "nav_resources": "Patient Resources", "nav_contact": "Contact", "crumb_home": "Home", "crumb_aria": "Breadcrumb",
+    "f_areas": "Areas of care", "f_resources": "Patient resources", "f_res_link": "Health checks &amp; guides",
+    "f_contact": "Contact",
+    "f_disclaimer": 'This website provides general health information and is not a substitute for a consultation. In an emergency, call <a href="tel:112">112</a> or go to the nearest hospital.',
+    "privacy": "Privacy", "disclaimer": "Disclaimer", "faq": "Frequently asked questions",
+    "related": "Related areas of care", "helpful_resources": "Helpful resources", "questions_about": "Questions about {topic}?",
+    "contact_para": "For the Pimpri clinic, send a WhatsApp message or call {phone}.<br>For Sahyadri Hospital, Deccan Gymkhana, please call the hospital reception on {reception}.",
+    "bring_reports": "<br>Please bring your previous reports and a list of current medicines.",
+    "reviewed_by": "Medically reviewed by {doctor} on {date}.", "review_pending": "Medical review by the doctor pending",
+    "general_info": "This page is general information and not a substitute for individual medical advice.",
+    "nothing_stored": " Nothing you enter on this page is stored or sent anywhere.",
+    "cta_result": "Questions about your result?", "new_tab": " (opens in a new tab)",
+    "switch_label": "मराठी", "switch_aria": "हे पान मराठीत वाचा (Read this page in Marathi)",
+}
+
+
+def page_lang(page: dict) -> str:
+    return "mr" if page["path"].startswith("/mr/") else "en"
+
+
+def counterpart(path: str) -> str:
+    """The same page in the other language: /x/ <-> /mr/x/."""
+    return path[3:] if path.startswith("/mr/") else "/mr" + path
 
 
 # ---------------------------------------------------------------- helpers
@@ -174,12 +223,53 @@ class Site:
         self.tel_href = f"tel:+91{ph}" if ph else "#phone-pending"
         self.phone_disp = phone_display(data["phone"])
         self.pages: list = []
+        self.lang = "en"  # set per page while rendering
+        mr = ROOT / "i18n" / "mr.json"
+        self.mr = json.loads(mr.read_text(encoding="utf-8")) if mr.exists() else {"ui": {}, "facts": {}}
 
     def abs(self, path: str) -> str:
         return self.base + path
 
     def g(self, key):
         return self.d.get(key, "")
+
+    def t(self, key: str, **kw) -> str:
+        """Interface text in the current page's language (raw: callers escape where needed)."""
+        if self.lang == "en":
+            s = UI_EN[key]
+        else:
+            s = self.mr["ui"].get(key)
+            if s is None:
+                sys.exit(f"ERROR: i18n/mr.json ui is missing '{key}'")
+        return s.format(**kw) if kw else s
+
+    def f(self, key: str):
+        """A site fact, translated for Marathi pages when i18n/mr.json has it."""
+        if self.lang == "mr" and key in self.mr["facts"]:
+            return self.mr["facts"][key]
+        return self.d.get(key, "")
+
+    def about(self, key: str):
+        if self.lang == "mr" and key in self.mr["facts"].get("about", {}):
+            return self.mr["facts"]["about"][key]
+        return self.d.get("about", {}).get(key, "")
+
+    def loc(self, loc: dict, key: str):
+        if self.lang == "mr":
+            tr = self.mr["facts"].get("locations", {}).get(loc["id"], {})
+            if key in tr:
+                return tr[key]
+        return loc.get(key, "")
+
+    def link(self, path: str) -> str:
+        """An internal link in the current language."""
+        return LANGS[self.lang]["prefix"] + path
+
+    def date(self, iso: str) -> str:
+        d = dt.date.fromisoformat(iso)
+        if self.lang == "mr":
+            return f"{d.day} {MONTHS_MR[d.month - 1]} {d.year}"
+        return d.strftime("%d %B %Y").lstrip("0")
 
 
 def load_pages(site: Site) -> list:
@@ -206,9 +296,16 @@ def page_by_path(site: Site, path: str):
     return next((p for p in site.pages if p["path"] == path), None)
 
 
-def condition_pages(site: Site) -> list:
-    """Published condition pages. A page with "hidden": true is built but kept out of tiles, footer and JSON-LD."""
-    return [p for p in site.pages if "condition" in p and not p.get("hidden")]
+def condition_pages(site: Site, lang: str = None) -> list:
+    """Published condition pages in one language (default: the page being rendered).
+    A page with "hidden": true is built but kept out of tiles, footer and JSON-LD."""
+    lang = lang or site.lang
+    return [p for p in site.pages if "condition" in p and not p.get("hidden") and page_lang(p) == lang]
+
+
+def linkable(site: Site, target, page: dict) -> bool:
+    """Never link a published page to a missing or unpublished (noindex) page. Unpublished pages may link to each other."""
+    return target is not None and (not target.get("noindex") or bool(page.get("noindex")))
 
 
 def reviewed_on(site: Site, page: dict) -> str:
@@ -227,26 +324,26 @@ def wa_link(site: Site, page: dict) -> str:
     wa = digits10(site.d["whatsapp_number"])
     if not wa:
         return "#whatsapp-number-pending"
-    msg = site.d["whatsapp_message"]
-    if page.get("wa_topic") and site.d.get("whatsapp_message_topic"):
-        msg = site.d["whatsapp_message_topic"].replace("{topic}", page["wa_topic"])
+    msg = site.f("whatsapp_message")
+    if page.get("wa_topic") and site.f("whatsapp_message_topic"):
+        msg = site.f("whatsapp_message_topic").replace("{topic}", page["wa_topic"])
     return f"https://wa.me/91{wa}?text={quote(msg)}"
 
 
 def action_bar(site: Site) -> str:
     """Phone-only bar fixed to the bottom of the screen: Call, WhatsApp, Directions (Pimpri clinic)."""
     pim = site.d["locations"][0]
-    return f"""<nav class="action-bar" aria-label="Quick contact">
-  <a href="{esc(site.tel_href)}">{ICONS["phone"]}<span>Call</span></a>
-  <a class="ab-wa" href="{esc(site.wa_href)}" target="_blank" rel="noopener">{ICONS["whatsapp"]}<span>WhatsApp</span></a>
-  <a href="{esc(maps_link(pim))}" target="_blank" rel="noopener">{ICONS["pin"]}<span>Directions</span></a>
+    return f"""<nav class="action-bar" aria-label="{esc(site.t("quick_contact"))}">
+  <a href="{esc(site.tel_href)}">{ICONS["phone"]}<span>{esc(site.t("call"))}</span></a>
+  <a class="ab-wa" href="{esc(site.wa_href)}" target="_blank" rel="noopener">{ICONS["whatsapp"]}<span>{esc(site.t("whatsapp"))}</span></a>
+  <a href="{esc(maps_link(pim))}" target="_blank" rel="noopener">{ICONS["pin"]}<span>{esc(site.t("directions"))}</span></a>
 </nav>"""
 
 
 def today_hours(site: Site) -> str:
     """Home hero line filled in by site.js with today's Pimpri timings (calculated in India time on the visitor's device)."""
     pim = site.d["locations"][0]
-    hours = [{"days": h["days"], "opens": h["opens"], "closes": h["closes"], "label": h.get("label", "")} for h in pim.get("hours", [])]
+    hours = [{"days": h["days"], "opens": h["opens"], "closes": h["closes"], "label": hours_label(site, h)} for h in pim.get("hours", [])]
     if not hours:
         return ""
     return (f'<p class="today" data-hours="{esc(json.dumps(hours, separators=(",", ":")))}" hidden>'
@@ -257,17 +354,18 @@ def trust_reviews(site: Site) -> str:
     url = site.d["google_reviews_url"]
     if not filled(url):
         return ""
-    return (f'<li>{ICONS["star"]}<span><strong>Google reviews</strong>'
-            f'<a href="{esc(url)}" target="_blank" rel="noopener">Read what patients say {ICONS["arrow"]}</a></span></li>')
+    return (f'<li>{ICONS["star"]}<span><strong>{esc(site.t("google_reviews"))}</strong>'
+            f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(site.t("read_patients_say"))} {ICONS["arrow"]}</a></span></li>')
 
 
-def btn_whatsapp(site: Site, label="Chat on WhatsApp", extra="") -> str:
+def btn_whatsapp(site: Site, label=None, extra="") -> str:
+    label = label or site.t("chat_on_whatsapp")
     return (f'<a class="btn btn-wa {extra}" href="{esc(site.wa_href)}" target="_blank" rel="noopener">'
             f'{ICONS["whatsapp"]}<span>{esc(label)}</span></a>')
 
 
 def btn_call(site: Site, label=None, extra="") -> str:
-    label = label or f"Call {site.phone_disp}"
+    label = label or site.t("call_phone", phone=site.phone_disp)
     return f'<a class="btn btn-outline {extra}" href="{esc(site.tel_href)}">{ICONS["phone"]}<span>{T(label)}</span></a>'
 
 
@@ -275,19 +373,46 @@ def cta_buttons(site: Site) -> str:
     return f'<div class="cta-row">{btn_whatsapp(site)}{btn_call(site)}</div>'
 
 
-def hours_html(loc: dict) -> str:
+def hours_label(site: Site, h: dict) -> str:
+    lab = h.get("label", "")
+    if lab and site.lang == "mr":
+        lab = site.mr["facts"].get("hours_labels", {}).get(lab, lab)
+    return lab
+
+
+def time_range(site: Site, opens: str, closes: str) -> str:
+    if site.lang != "mr":
+        return f"{fmt_time(opens)} – {fmt_time(closes)}"
+
+    def part(t):
+        h, m = (int(x) for x in t.split(":"))
+        period = "सकाळी" if h < 12 else "दुपारी" if h < 16 else "संध्याकाळी" if h < 20 else "रात्री"
+        return period, f"{h % 12 or 12}:{m:02d}"
+    (p1, t1), (p2, t2) = part(opens), part(closes)
+    return f"{p1} {t1} – {t2}" if p1 == p2 else f"{p1} {t1} – {p2} {t2}"
+
+
+def days_text(site: Site, days: list) -> str:
+    out = fmt_days(days)
+    if site.lang == "mr":
+        for k, v in DAY_NAMES.items():
+            out = out.replace(v, DAY_NAMES_MR[k])
+    return out
+
+
+def hours_html(site: Site, loc: dict) -> str:
     rows, seen = "", set()
     for h in loc.get("hours", []):
         seen.update(h["days"])
-        times = f'{fmt_time(h["opens"])} – {fmt_time(h["closes"])}'
-        label = f'<em>{T(h["label"])}</em>' if h.get("label") else ""
-        rows += f'<li><span>{esc(fmt_days(h["days"]))}</span><span>{esc(times)}{label}</span></li>'
+        times = time_range(site, h["opens"], h["closes"])
+        label = f'<em>{T(hours_label(site, h))}</em>' if h.get("label") else ""
+        rows += f'<li><span>{esc(days_text(site, h["days"]))}</span><span>{esc(times)}{label}</span></li>'
     closed = [d for d in DAYS if d not in seen]
     if rows and closed:
-        rows += f'<li class="closed"><span>{esc(fmt_days(closed))}</span><span>Closed</span></li>'
+        rows += f'<li class="closed"><span>{esc(days_text(site, closed))}</span><span>{esc(site.t("closed"))}</span></li>'
     out = f'<ul class="hours">{rows}</ul>' if rows else ""
-    if loc.get("hours_note"):
-        out += f'<p class="note">{T(loc["hours_note"])}</p>'
+    if site.loc(loc, "hours_note"):
+        out += f'<p class="note">{T(site.loc(loc, "hours_note"))}</p>'
     return out
 
 
@@ -307,11 +432,11 @@ def locations_cards(site: Site) -> str:
         icon = ICONS["hospital"] if loc["id"] != "pimpri" else ICONS["pin"]
         cards += f"""
 <article class="card loc-card">
-  <p class="eyebrow">{icon}{T(loc["kind"])}</p>
-  <h3>{T(loc["name"])}</h3>
+  <p class="eyebrow">{icon}{T(site.loc(loc, "kind"))}</p>
+  <h3>{T(site.loc(loc, "name"))}</h3>
   <p class="addr">{address_lines(loc)}</p>
-  {hours_html(loc)}
-  <p class="card-links"><a href="{esc(maps_link(loc))}" target="_blank" rel="noopener">Get directions {ICONS["arrow"]}</a></p>
+  {hours_html(site, loc)}
+  <p class="card-links"><a href="{esc(maps_link(loc))}" target="_blank" rel="noopener">{esc(site.t("get_directions"))} {ICONS["arrow"]}</a></p>
 </article>"""
     return f'<div class="grid grid-2">{cards}</div>'
 
@@ -322,26 +447,26 @@ def locations_full(site: Site) -> str:
         phone = loc.get("phone") or site.d["phone"]
         tel = digits10(phone)
         rp = loc.get("reception_phone", "")
-        reception = (f'Hospital reception: <a href="tel:+{re.sub(r"[^0-9]", "", rp)}">{esc(rp)}</a>' if filled(rp) else "")
+        reception = (f'{esc(site.t("hospital_reception"))} <a href="tel:+{re.sub(r"[^0-9]", "", rp)}">{esc(rp)}</a>' if filled(rp) else "")
         embed = "https://www.google.com/maps?q=" + quote(loc["maps_query"]) + "&output=embed"
-        site_link = (f'<p><a href="{esc(loc["url"])}" target="_blank" rel="noopener">View profile on the hospital website {ICONS["arrow"]}</a></p>'
+        site_link = (f'<p><a href="{esc(loc["url"])}" target="_blank" rel="noopener">{esc(site.t("view_hospital_profile"))} {ICONS["arrow"]}</a></p>'
                      if filled(loc.get("url", "")) else (f'<p class="note">{T(loc["url"])}</p>' if is_ph(loc.get("url", "")) else ""))
         out += f"""
 <section class="loc-full" id="{esc(loc["id"])}" aria-labelledby="h-{esc(loc["id"])}">
   <div class="loc-info">
-    <p class="eyebrow">{T(loc["kind"])}</p>
-    <h2 id="h-{esc(loc["id"])}">{T(loc["name"])}</h2>
+    <p class="eyebrow">{T(site.loc(loc, "kind"))}</p>
+    <h2 id="h-{esc(loc["id"])}">{T(site.loc(loc, "name"))}</h2>
     <p class="addr">{ICONS["pin"]}<span>{address_lines(loc)}</span></p>
     <p class="addr">{ICONS["phone"]}<span>{reception or f'<a href="tel:+91{tel}">{esc(phone_display(phone))}</a>'}</span></p>
-    <div class="addr">{ICONS["clock"]}<div>{hours_html(loc) or '<p class="note">Please call to confirm timings.</p>'}</div></div>
+    <div class="addr">{ICONS["clock"]}<div>{hours_html(site, loc) or f'<p class="note">{esc(site.t("call_confirm"))}</p>'}</div></div>
     {site_link}
-    <div class="cta-row">{btn_whatsapp(site, "WhatsApp") if loc.get("show_whatsapp", True) else ""}<a class="btn btn-outline" href="{esc(maps_link(loc))}" target="_blank" rel="noopener">{ICONS["pin"]}<span>Directions</span></a></div>
+    <div class="cta-row">{btn_whatsapp(site, site.t("whatsapp")) if loc.get("show_whatsapp", True) else ""}<a class="btn btn-outline" href="{esc(maps_link(loc))}" target="_blank" rel="noopener">{ICONS["pin"]}<span>{esc(site.t("directions"))}</span></a></div>
   </div>
-  <div class="map" data-map-src="{esc(embed)}" data-map-title="Map: {esc(loc["name"])}">
+  <div class="map" data-map-src="{esc(embed)}" data-map-title="{esc(site.t("map_title", name=site.loc(loc, "name")))}">
     <div class="map-ph">
-      <p>{ICONS["pin"]} Map of {T(loc["locality"])}, {T(loc["city"])}</p>
-      <button type="button" class="btn btn-outline btn-sm map-load">Show map</button>
-      <p class="note">Loads Google Maps.</p>
+      <p>{ICONS["pin"]} {T(site.t("map_of", place=site.loc(loc, "locality") + ", " + site.loc(loc, "city")))}</p>
+      <button type="button" class="btn btn-outline btn-sm map-load">{esc(site.t("show_map"))}</button>
+      <p class="note">{esc(site.t("loads_maps"))}</p>
     </div>
   </div>
 </section>"""
@@ -353,6 +478,8 @@ def conditions_grid(site: Site, exclude: str = "", only: list = None) -> str:
     for p in condition_pages(site):
         c = p["condition"]
         slug = p["path"].strip("/").split("/")[-1]
+        if slug == "mr":
+            slug = ""
         if p["path"] == exclude or (only is not None and slug not in only):
             continue
         feat = c.get("featured", "")
@@ -363,7 +490,7 @@ def conditions_grid(site: Site, exclude: str = "", only: list = None) -> str:
   <span class="cond-head"><span class="cond-ic">{ICONS.get(c.get("icon", ""), "")}</span>{badge}</span>
   <h3>{esc(c["card_title"])}</h3>
   <p>{esc(c["card_text"])}</p>
-  <span class="more">Learn more {ICONS["arrow"]}</span>
+  <span class="more">{esc(site.t("learn_more"))} {ICONS["arrow"]}</span>
 </a>"""
     return f'<div class="grid grid-cond">{items}</div>'
 
@@ -410,6 +537,8 @@ def exp_line(e: dict) -> str:
 
 def about_training(site: Site) -> str:
     """About intro sentence(s) built from about.education and about.experience in site.json."""
+    if site.lang == "mr":
+        return T(site.about("training"))
     a = site.d.get("about", {})
     out = []
     pg = [e for e in a.get("education", []) if isinstance(e, dict) and e.get("subject")]
@@ -440,9 +569,9 @@ def publications_html(site: Site) -> str:
     """About page list of papers and book chapters from about.publications (newest first)."""
     items = ""
     for pub in sorted(site.d.get("about", {}).get("publications", []), key=lambda x: x.get("year", ""), reverse=True):
-        kind = "Book chapter" if pub.get("type") == "chapter" else "Journal article"
-        venue = f'<em>{T(pub["venue"])}</em>' + (" (book)" if pub.get("type") == "chapter" else "")
-        link = (f' <a href="https://doi.org/{esc(pub["doi"])}" target="_blank" rel="noopener">Read article {ICONS["arrow"]}</a>'
+        kind = site.t("pub_chapter") if pub.get("type") == "chapter" else site.t("pub_journal")
+        venue = f'<em>{T(pub["venue"])}</em>' + (esc(site.t("pub_book")) if pub.get("type") == "chapter" else "")
+        link = (f' <a href="https://doi.org/{esc(pub["doi"])}" target="_blank" rel="noopener">{esc(site.t("read_article"))} {ICONS["arrow"]}</a>'
                 if pub.get("doi") else "")
         items += (f'<li><span class="pub-kind">{kind} · {esc(pub.get("year", ""))}</span>'
                   f'<span class="pub-title">{T(pub["title"])}</span><span class="pub-venue">{venue}{link}</span></li>')
@@ -450,7 +579,7 @@ def publications_html(site: Site) -> str:
 
 
 def registration_line(site: Site, sep: str = ": ") -> str:
-    return (f'{T(site.d["registration_council"])}{sep}Reg. No. {T(site.d["registration_number"])}')
+    return (f'{T(site.f("registration_council"))}{sep}{esc(site.t("reg_no"))} {T(site.d["registration_number"])}')
 
 
 def gst_app_privacy(site: Site) -> str:
@@ -464,28 +593,28 @@ def build_tokens(site: Site, page: dict) -> dict:
     d, a = site.d, site.d.get("about", {})
     return {
         "brand": T(d["brand"]), "brand_short": T(d["brand_short"]), "tagline": T(d["tagline"]),
-        "doctor_name": T(d["doctor_name"]), "doctor_title": T(d["doctor_title"]),
-        "qualifications": T(d["qualifications"]),
-        "registration_number": T(d["registration_number"]), "registration_council": T(d["registration_council"]),
+        "doctor_name": T(site.f("doctor_name")), "doctor_title": T(site.f("doctor_title")),
+        "qualifications": T(site.f("qualifications")),
+        "registration_number": T(d["registration_number"]), "registration_council": T(site.f("registration_council")),
         "registration_line": registration_line(site), "registration_line_br": registration_line(site, "<br>"),
         "phone_display": esc(site.phone_disp), "phone_link": f'<a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>', "tel_href": esc(site.tel_href), "wa_href": esc(site.wa_href),
-        "experience_years": T(a.get("experience_years", "")), "languages": T(a.get("languages", "")),
-        "about_education": ul([edu_line(e) if isinstance(e, dict) else e for e in a.get("education", [])]),
-        "about_experience": ul([exp_line(e) if isinstance(e, dict) else e for e in a.get("experience", [])]),
+        "experience_years": T(site.about("experience_years")), "languages": T(site.about("languages")),
+        "about_education": ul([edu_line(e) if isinstance(e, dict) else e for e in site.about("education")]),
+        "about_experience": ul([exp_line(e) if isinstance(e, dict) else e for e in site.about("experience")]),
         "about_training": about_training(site),
-        "about_teaching": ul([f'{t["role"]}, Department of {t["department"]}, {t["institution"]}, {t["city"]}' + (f' (since {t["since"]})' if t.get("since") else "") if isinstance(t, dict) else t for t in a.get("teaching", [])]), "about_research": ul(a.get("research", [])),
+        "about_teaching": ul([f'{t["role"]}, Department of {t["department"]}, {t["institution"]}, {t["city"]}' + (f' (since {t["since"]})' if t.get("since") else "") if isinstance(t, dict) else t for t in site.about("teaching")]), "about_research": ul(site.about("research")),
         "about_publications": publications_html(site),
-        "about_memberships": ul(a.get("memberships", [])),
+        "about_memberships": ul(site.about("memberships")),
         "btn_whatsapp": btn_whatsapp(site), "btn_call": btn_call(site), "cta_buttons": cta_buttons(site),
         "conditions_grid": conditions_grid(site), "locations_cards": locations_cards(site),
         "locations_full": locations_full(site), "reviews_block": reviews_block(site),
         "privacy_gst_app": gst_app_privacy(site),
         "today_hours": today_hours(site), "trust_reviews": trust_reviews(site),
         "hospital_reception": hospital_reception(site),
-        "updated_date": site.today.strftime("%d %B %Y").lstrip("0"),
+        "updated_date": site.date(site.today.isoformat()),
         "year": str(site.today.year),
         **{"icon_" + k.replace("-", "_"): v for k, v in ICONS.items()},
-        "email_line": (f'<a href="mailto:{esc(d["email"])}">{esc(d["email"])}</a>' if filled(d.get("email", "")) else "via WhatsApp or phone"),
+        "email_line": (f'<a href="mailto:{esc(d["email"])}">{esc(d["email"])}</a>' if filled(d.get("email", "")) else esc(site.t("email_fallback"))),
     }
 
 
@@ -528,19 +657,20 @@ def physician_ld(site: Site) -> dict:
         "areaServed": [{"@type": "City", "name": "Pune"}, {"@type": "City", "name": "Pimpri-Chinchwad"}],
         "hospitalAffiliation": ({"@type": "Hospital", "name": hosp["name"], "address": addr(hosp),
                                  "telephone": "+" + re.sub(r"[^0-9]", "", hosp.get("reception_phone", "")) if hosp.get("reception_phone") else ""} if hosp else None),
-        "knowsAbout": list(dict.fromkeys(p["condition"]["name"] for p in condition_pages(site))),
+        "knowsAbout": list(dict.fromkeys(p["condition"]["name"] for p in condition_pages(site, "en"))),
         "sameAs": [u for u in [d["google_reviews_url"]] + [l.get("url", "") for l in d["locations"]] + d.get("profiles", []) if filled(u)],
     })
 
 
 def breadcrumbs(site: Site, page: dict) -> list:
     path = page["path"]
-    if path in ("/", "/404.html"):
+    pre = LANGS[page_lang(page)]["prefix"]
+    if path in ("/", "/404.html", pre + "/"):
         return []
-    crumbs = [("Home", "/")]
-    parts = [p for p in path.strip("/").split("/") if p]
+    crumbs = [(site.t("crumb_home"), pre + "/")]
+    parts = [p for p in path[len(pre):].strip("/").split("/") if p]
     for i in range(1, len(parts) + 1):
-        sub = "/" + "/".join(parts[:i]) + "/"
+        sub = pre + "/" + "/".join(parts[:i]) + "/"
         pg = page_by_path(site, sub)
         if pg:
             crumbs.append((pg.get("crumb") or pg.get("nav_label") or pg["h1"], sub))
@@ -550,15 +680,16 @@ def breadcrumbs(site: Site, page: dict) -> list:
 def page_ld(site: Site, page: dict) -> list:
     out = []
     kind = page.get("schema")
+    lang_tag = LANGS[page_lang(page)]["html"]
     if kind in ("home", "about", "contact"):
         out.append(physician_ld(site))
-    if kind == "home":
+    if kind == "home" and page_lang(page) == "en":
         out.append({"@context": "https://schema.org", "@type": "WebSite", "@id": site.abs("/#website"),
                     "name": site.d["brand"], "url": site.abs("/"), "inLanguage": "en-IN",
                     "publisher": {"@id": site.abs("/#physician")}})
     if kind == "resource":
         wp = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": page["title"], "url": site.abs(page["path"]),
-              "description": page["description"], "inLanguage": "en-IN", "audience": "https://schema.org/Patient"}
+              "description": page["description"], "inLanguage": lang_tag, "audience": "https://schema.org/Patient"}
         if filled(reviewed_on(site, page)):
             wp["lastReviewed"] = reviewed_on(site, page)
             wp["reviewedBy"] = {"@id": site.abs("/#physician")}
@@ -566,7 +697,7 @@ def page_ld(site: Site, page: dict) -> list:
     if "condition" in page:
         c = page["condition"]
         wp = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": page["title"],
-              "url": site.abs(page["path"]), "description": page["description"], "inLanguage": "en-IN",
+              "url": site.abs(page["path"]), "description": page["description"], "inLanguage": lang_tag,
               "audience": "https://schema.org/Patient",
               "about": {"@type": "MedicalCondition", "name": c["name"], "alternateName": c.get("alternate_names", [])},
               "publisher": {"@id": site.abs("/#physician")}}
@@ -587,111 +718,128 @@ def page_ld(site: Site, page: dict) -> list:
 
 
 # ---------------------------------------------------------------- layout
-NAV = [("Home", "/"), ("About", "/about/"), ("Areas of Care", "/conditions/"), ("Children & Teens", "/paediatric-endocrinology/"),
-       ("Patient Resources", "/resources/"), ("Contact", "/contact/")]
+NAV = [("nav_home", "/"), ("nav_about", "/about/"), ("nav_areas", "/conditions/"), ("nav_children", "/paediatric-endocrinology/"),
+       ("nav_resources", "/resources/"), ("nav_contact", "/contact/")]
 
 
 def nav_html(site: Site, page: dict) -> str:
     items = ""
-    for label, href in NAV:
+    home = site.link("/")
+    for key, href in NAV:
+        href = site.link(href)
         target = page_by_path(site, href)
-        if target is None or target.get("noindex"):
+        if not linkable(site, target, page):
             continue  # never link the menu to a missing or unpublished page
-        cur = page["path"] == href or (href != "/" and page["path"].startswith(href))
+        cur = page["path"] == href or (href != home and page["path"].startswith(href))
         attr = ' aria-current="page"' if cur else ""
-        items += f'<li><a href="{href}"{attr}>{label}</a></li>'
+        items += f'<li><a href="{href}"{attr}>{esc(site.t(key))}</a></li>'
     return items
 
 
-def footer_html(site: Site) -> str:
+def footer_html(site: Site, page: dict) -> str:
     d = site.d
-    cond_links = "".join(f'<li><a href="{p["path"]}">{esc(p["condition"]["card_title"])}</a></li>' for p in condition_pages(site))
-    locs = "".join(f'<li><strong>{T(l["name"])}</strong><br>{address_lines(l)}</li>' for l in d["locations"])
+    cond_links = "".join(f'<li><a href="{p["path"]}">{esc(p["condition"]["card_title"])}</a></li>' for p in condition_pages(site)
+                         if linkable(site, p, page))
+    locs = "".join(f'<li><strong>{T(site.loc(l, "name"))}</strong><br>{address_lines(l)}</li>' for l in d["locations"])
+    res = page_by_path(site, site.link("/resources/"))
+    res_html = (f'<p class="f-h f-h2">{esc(site.t("f_resources"))}</p><ul class="f-links"><li><a href="{site.link("/resources/")}">{site.t("f_res_link")}</a></li></ul>'
+                if linkable(site, res, page) else "")
+    legal = "".join(f'<a href="{site.link(u) if linkable(site, page_by_path(site, site.link(u)), page) else u}">{esc(site.t(k))}</a>'
+                    for k, u in (("privacy", "/privacy/"), ("disclaimer", "/disclaimer/")))
     gst = f'<span>GSTIN {esc(d["gstin"])}</span>' if d.get("show_gstin") else ""
     return f"""
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
       <p class="f-brand">{T(d["brand"])}</p>
-      <p>{T(d["doctor_name"])}, {T(d["doctor_title"])}<br>{T(d["qualifications"])}</p>
+      <p>{T(site.f("doctor_name"))}, {T(site.f("doctor_title"))}<br>{T(site.f("qualifications"))}</p>
       <p class="reg">{ICONS["id"]}<span>{registration_line(site)}</span></p>
     </div>
     <div>
-      <p class="f-h">Areas of care</p>
+      <p class="f-h">{esc(site.t("f_areas"))}</p>
       <ul class="f-links">{cond_links}</ul>
-      {'<p class="f-h f-h2">Patient resources</p><ul class="f-links"><li><a href="/resources/">Health checks &amp; guides</a></li></ul>' if (page_by_path(site, "/resources/") and not page_by_path(site, "/resources/").get("noindex")) else ""}
+      {res_html}
     </div>
     <div>
-      <p class="f-h">Contact</p>
+      <p class="f-h">{esc(site.t("f_contact"))}</p>
       <ul class="f-links">
         <li><a href="{esc(site.tel_href)}">{ICONS["phone"]} {esc(site.phone_disp)}</a></li>
-        <li><a href="{esc(site.wa_href)}" target="_blank" rel="noopener">{ICONS["whatsapp"]} WhatsApp</a></li>
+        <li><a href="{esc(site.wa_href)}" target="_blank" rel="noopener">{ICONS["whatsapp"]} {esc(site.t("whatsapp"))}</a></li>
       </ul>
       <ul class="f-locs">{locs}</ul>
     </div>
   </div>
   <div class="wrap f-bottom">
-    <p>This website provides general health information and is not a substitute for a consultation. In an emergency, call <a href="tel:112">112</a> or go to the nearest hospital.</p>
-    <p class="f-meta"><span>© {site.today.year} {T(d["brand"])}</span>{gst}<a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a></p>
+    <p>{site.t("f_disclaimer")}</p>
+    <p class="f-meta"><span>© {site.today.year} {T(d["brand"])}</span>{gst}{legal}</p>
   </div>
 </footer>"""
 
 
-def faq_html(page: dict) -> str:
+def faq_html(site: Site, page: dict) -> str:
     if not page.get("faq"):
         return ""
     items = "".join(f'<details class="faq"><summary>{esc(q)}</summary><div>{a}</div></details>' for q, a in page["faq"])
-    return f'<section class="section faq-sec" aria-labelledby="faq-h"><div class="wrap narrow"><h2 id="faq-h">Frequently asked questions</h2>{items}</div></section>'
+    return f'<section class="section faq-sec" aria-labelledby="faq-h"><div class="wrap narrow"><h2 id="faq-h">{esc(site.t("faq"))}</h2>{items}</div></section>'
+
+
+def review_line(site: Site, reviewed: str) -> str:
+    if filled(reviewed):
+        return esc(site.t("reviewed_by", doctor=site.f("doctor_name"), date=site.date(reviewed)))
+    return f'<mark class="ph">{esc(site.t("review_pending"))}</mark>'
+
+
+def contact_para(site: Site) -> str:
+    phone = f'<a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>'
+    return site.t("contact_para", phone=phone, reception=hospital_reception(site))
 
 
 def condition_footer(site: Site, page: dict) -> str:
     c = page["condition"]
     reviewed = reviewed_on(site, page)
-    rev = (f'Medically reviewed by {T(site.d["doctor_name"])} on {esc(dt.date.fromisoformat(reviewed).strftime("%d %B %Y").lstrip("0"))}.'
-           if filled(reviewed) else '<mark class="ph">Medical review by the doctor pending</mark>')
+    rev = review_line(site, reviewed)
     related = page.get("related", [])
     rel = ""
     if related:
-        rel = f'<section class="section tint"><div class="wrap"><h2>Related areas of care</h2>{conditions_grid(site, exclude=page["path"], only=related)}</div></section>'
+        rel = f'<section class="section tint"><div class="wrap"><h2>{esc(site.t("related"))}</h2>{conditions_grid(site, exclude=page["path"], only=related)}</div></section>'
     res_items = ""
     for slug in page.get("resources", []):
-        rp = page_by_path(site, f"/resources/{slug}/")
-        if rp and not rp.get("noindex"):
+        rp = page_by_path(site, site.link(f"/resources/{slug}/"))
+        if linkable(site, rp, page):
             res_items += f'<li><a href="{rp["path"]}">{esc(rp.get("crumb") or rp["h1"])} {ICONS["arrow"]}</a></li>'
-    res_box = (f'<div class="res-box"><h2>Helpful resources</h2><ul class="aside-links">{res_items}</ul></div>' if res_items else "")
+    res_box = (f'<div class="res-box"><h2>{esc(site.t("helpful_resources"))}</h2><ul class="aside-links">{res_items}</ul></div>' if res_items else "")
     return f"""
 <section class="section section-follow">
   <div class="wrap narrow">
     {res_box}
     <div class="cta-box">
-      <h2>Questions about {esc(c["short"])}?</h2>
-      <p>For the Pimpri clinic, send a WhatsApp message or call <a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>.<br>For Sahyadri Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}.<br>Please bring your previous reports and a list of current medicines.</p>
+      <h2>{esc(site.t("questions_about", topic=c["short"]))}</h2>
+      <p>{contact_para(site)}{site.t("bring_reports")}</p>
       {cta_buttons(site)}
     </div>
-    <p class="note med-note">{rev} This page is general information and not a substitute for individual medical advice.</p>
+    <p class="note med-note">{rev} {esc(site.t("general_info"))}</p>
   </div>
 </section>
-{faq_html(page)}
+{faq_html(site, page)}
 {rel}"""
 
 
 def resource_footer(site: Site, page: dict) -> str:
     """Bottom of a Patient Resources page: contact box and the doctor's review line."""
     reviewed = reviewed_on(site, page)
-    rev = (f'Medically reviewed by {T(site.d["doctor_name"])} on {esc(dt.date.fromisoformat(reviewed).strftime("%d %B %Y").lstrip("0"))}.'
-           if filled(reviewed) else '<mark class="ph">Medical review by the doctor pending</mark>')
+    rev = review_line(site, reviewed)
     return f"""
 <section class="section section-follow">
   <div class="wrap narrow">
     <div class="cta-box">
-      <h2>{esc(page.get("cta_heading", "Questions about your result?"))}</h2>
-      <p>For the Pimpri clinic, send a WhatsApp message or call <a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>.<br>For Sahyadri Hospital, Deccan Gymkhana, please call the hospital reception on {hospital_reception(site)}.</p>
+      <h2>{esc(page.get("cta_heading") or site.t("cta_result"))}</h2>
+      <p>{contact_para(site)}</p>
       {cta_buttons(site)}
     </div>
-    <p class="note med-note">{rev} This page is general information and not a substitute for individual medical advice.{" Nothing you enter on this page is stored or sent anywhere." if page.get("script") else ""}</p>
+    <p class="note med-note">{rev} {esc(site.t("general_info"))}{esc(site.t("nothing_stored")) if page.get("script") else ""}</p>
   </div>
 </section>
-{faq_html(page)}"""
+{faq_html(site, page)}"""
 
 
 def crumbs_html(site: Site, page: dict) -> str:
@@ -701,19 +849,38 @@ def crumbs_html(site: Site, page: dict) -> str:
     parts = []
     for i, (n, u) in enumerate(bc):
         parts.append(f'<li><a href="{u}">{esc(n)}</a></li>' if i < len(bc) - 1 else f'<li aria-current="page">{esc(n)}</li>')
-    return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{"".join(parts)}</ol></nav>'
+    return f'<nav class="crumbs wrap" aria-label="{esc(site.t("crumb_aria"))}"><ol>{"".join(parts)}</ol></nav>'
+
+
+HREF_RE = re.compile(r'(<a\b[^>]*?)href="(/[^"#?]*)([^"]*)"([^>]*>)')
+
+
+def localise_links(site: Site, page: dict, html_text: str) -> str:
+    """Marathi page bodies use the English paths (href="/about/"); point each one at its Marathi page when that exists.
+    A link marked hreflang="en-IN" deliberately stays on the English page."""
+    if page_lang(page) == "en":
+        return html_text
+
+    def sub(m):
+        pre, path, rest, post = m.groups()
+        if path.startswith(("/mr/", "/assets/")) or "hreflang=" in pre + post:
+            return m.group(0)
+        if linkable(site, page_by_path(site, "/mr" + path), page):
+            return f'{pre}href="/mr{path}{rest}"{post}'
+        return m.group(0)
+    return HREF_RE.sub(sub, html_text)
 
 
 NEWTAB_RE = re.compile(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)(</a>)', re.S)
 
 
-def mark_new_tabs(html_text: str) -> str:
+def mark_new_tabs(html_text: str, note: str = " (opens in a new tab)") -> str:
     """Tell screen-reader users which links open a new tab (WhatsApp, Maps, Google, hospital site)."""
     def sub(m):
         open_tag, inner, close = m.groups()
         if "aria-label=" in open_tag:
-            return re.sub(r'aria-label="([^"]*)"', lambda a: f'aria-label="{a.group(1)} (opens in a new tab)"', open_tag, count=1) + inner + close
-        return open_tag + inner + '<span class="sr-only"> (opens in a new tab)</span>' + close
+            return re.sub(r'aria-label="([^"]*)"', lambda a: f'aria-label="{a.group(1)}{note}"', open_tag, count=1) + inner + close
+        return open_tag + inner + f'<span class="sr-only">{note}</span>' + close
     return NEWTAB_RE.sub(sub, html_text)
 
 
@@ -726,7 +893,8 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
     elif page.get("schema") == "resource":
         body += resource_footer(site, page)
     elif page.get("faq"):
-        body += faq_html(page)
+        body += faq_html(site, page)
+    body = localise_links(site, page, body)
     canonical = site.abs(page["path"])
     robots = '<meta name="robots" content="noindex, nofollow">' if (site.draft or page.get("noindex")) else ""
     canon = f'<link rel="canonical" href="{esc(canonical)}">' if site.domain_known and page["path"] != "/404.html" else ""
@@ -737,8 +905,20 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
     banner = (f'<div class="draft-banner" role="note">Draft preview: {n_missing} item{"s" if n_missing != 1 else ""} still to fill in or confirm. '
               f'Hidden from Google until complete.</div>') if site.draft else ""
     title = page["title"]
+    lang = page_lang(page)
+    alt = page_by_path(site, counterpart(page["path"]))
+    alt_ok = linkable(site, alt, page) or (PREVIEW_MR and alt is not None)
+    hreflang = ""
+    if alt and not alt.get("noindex") and not page.get("noindex") and site.domain_known:
+        en_p, mr_p = (page["path"], alt["path"]) if lang == "en" else (alt["path"], page["path"])
+        hreflang = (f'<link rel="alternate" hreflang="en-IN" href="{esc(site.abs(en_p))}">\n'
+                    f'<link rel="alternate" hreflang="mr-IN" href="{esc(site.abs(mr_p))}">\n'
+                    f'<link rel="alternate" hreflang="x-default" href="{esc(site.abs(en_p))}">')
+    other = "en" if lang == "mr" else "mr"
+    switch = (f'<a class="lang-switch" href="{alt["path"]}" lang="{LANGS[other]["html"]}" hreflang="{LANGS[other]["html"]}" '
+              f'aria-label="{esc(site.t("switch_aria"))}">{esc(site.t("switch_label"))}</a>') if alt_ok else ""
     return f"""<!doctype html>
-<html lang="en-IN" class="no-js">
+<html lang="{LANGS[lang]["html"]}" class="no-js">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className="js"</script>
@@ -747,11 +927,12 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 <meta name="description" content="{esc(page["description"])}">
 {robots}
 {canon}
+{hreflang}
 <meta name="theme-color" content="#7D3082">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(d["brand"])}">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="{LANGS[lang]["og"]}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(page["description"])}">
 {og_url}
@@ -767,15 +948,16 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 {ld}
 </head>
 <body class="{esc((page.get("body_class", "") + (" is-condition" if "condition" in page else "")).strip())}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{esc(site.t("skip"))}</a>
 {banner}
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="/" aria-label="{esc(d["brand"])}: home"><img src="/assets/img/logo-header.webp" width="259" height="56" alt="{esc(d["brand"])}"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">{ICONS["menu"]}<span>Menu</span></button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
+    <a class="brand" href="{site.link("/")}" aria-label="{esc(d["brand"])}: {esc(site.t("home_aria"))}"><img src="/assets/img/logo-header.webp" width="259" height="56" alt="{esc(d["brand"])}"></a>
+    {switch}
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">{ICONS["menu"]}<span>{esc(site.t("menu"))}</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="{esc(site.t("nav_aria"))}">
       <ul>{nav_html(site, page)}</ul>
-      {btn_whatsapp(site, "WhatsApp", "btn-sm nav-wa")}
+      {btn_whatsapp(site, site.t("whatsapp"), "btn-sm nav-wa")}
     </nav>
   </div>
 </header>
@@ -783,8 +965,8 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 {crumbs_html(site, page)}
 {body}
 </main>
-{footer_html(site)}
-<a class="wa-float" href="{esc(site.wa_href)}" target="_blank" rel="noopener" aria-label="Chat with the clinic on WhatsApp">{ICONS["whatsapp"]}</a>
+{footer_html(site, page)}
+<a class="wa-float" href="{esc(site.wa_href)}" target="_blank" rel="noopener" aria-label="{esc(site.t("wa_float_aria"))}">{ICONS["whatsapp"]}</a>
 {action_bar(site)}
 <script src="/assets/js/site.js?v={js_v}" defer></script>
 {f'<script src="/assets/js/{esc(page["script"])}?v={file_hash(DOCS / "assets/js" / page["script"])}" defer></script>' if page.get("script") else ""}
@@ -816,8 +998,9 @@ def main() -> int:
     written: list = []
 
     for page in site.pages:
+        site.lang = page_lang(page)  # all generated text, links and facts follow the page's language
         site.wa_href = wa_link(site, page)  # every WhatsApp link on this page uses its own message
-        write(out_path(page), mark_new_tabs(render_page(site, page, css_v, js_v)), written)
+        write(out_path(page), mark_new_tabs(render_page(site, page, css_v, js_v), site.t("new_tab")), written)
 
     # sitemap + robots
     urls = ""

@@ -1,0 +1,119 @@
+{
+  "_help": "Marathi text used by tools/build.py for pages under pages/mr/ (published at /mr/). 'ui' is every piece of text the build generates (menu, footer, buttons, hours, review lines). 'facts' overrides site.json facts on Marathi pages; anything not listed here is taken from site.json unchanged. Style: everyday Marathi, with the English medical term in brackets on first use, e.g. मधुमेह (Diabetes).",
+  "ui": {
+    "skip": "मुख्य मजकुराकडे जा",
+    "menu": "मेनू",
+    "nav_aria": "मुख्य मेनू",
+    "home_aria": "मुख्यपृष्ठ",
+    "wa_float_aria": "क्लिनिकला WhatsApp वर संदेश पाठवा",
+    "quick_contact": "त्वरित संपर्क",
+    "call": "कॉल",
+    "whatsapp": "WhatsApp",
+    "directions": "मार्ग",
+    "chat_on_whatsapp": "WhatsApp वर संदेश पाठवा",
+    "call_phone": "कॉल करा: {phone}",
+    "google_reviews": "Google वरील अभिप्राय",
+    "read_patients_say": "रुग्णांचे अनुभव वाचा",
+    "closed": "बंद",
+    "get_directions": "मार्ग पहा",
+    "hospital_reception": "हॉस्पिटल रिसेप्शन:",
+    "view_hospital_profile": "हॉस्पिटलच्या वेबसाइटवरील प्रोफाइल पहा",
+    "call_confirm": "वेळ निश्चित करण्यासाठी कृपया फोन करा.",
+    "map_title": "नकाशा: {name}",
+    "map_of": "{place} चा नकाशा",
+    "show_map": "नकाशा दाखवा",
+    "loads_maps": "Google Maps उघडेल.",
+    "learn_more": "अधिक माहिती",
+    "pub_chapter": "पुस्तकातील प्रकरण",
+    "pub_journal": "शोधनिबंध",
+    "pub_book": " (पुस्तक)",
+    "read_article": "लेख वाचा",
+    "reg_no": "नोंदणी क्र.",
+    "email_fallback": "WhatsApp किंवा फोनद्वारे",
+    "nav_home": "मुख्यपृष्ठ",
+    "nav_about": "डॉक्टरांविषयी",
+    "nav_areas": "उपचार क्षेत्रे",
+    "nav_children": "मुले व किशोरवयीन",
+    "nav_resources": "रुग्णांसाठी माहिती",
+    "nav_contact": "संपर्क",
+    "crumb_home": "मुख्यपृष्ठ",
+    "crumb_aria": "पानाचा मार्ग",
+    "f_areas": "उपचार क्षेत्रे",
+    "f_resources": "रुग्णांसाठी माहिती",
+    "f_res_link": "आरोग्य तपासण्या व मार्गदर्शक",
+    "f_contact": "संपर्क",
+    "f_disclaimer": "ही वेबसाइट आरोग्याविषयी सर्वसाधारण माहिती देते; ती डॉक्टरांच्या प्रत्यक्ष सल्ल्याला पर्याय नाही. आपत्कालीन परिस्थितीत <a href=\"tel:112\">112</a> वर कॉल करा किंवा जवळच्या हॉस्पिटलमध्ये जा.",
+    "privacy": "गोपनीयता",
+    "disclaimer": "अस्वीकरण",
+    "faq": "नेहमी विचारले जाणारे प्रश्न",
+    "related": "संबंधित उपचार क्षेत्रे",
+    "helpful_resources": "उपयुक्त माहिती",
+    "questions_about": "{topic} प्रश्न आहेत?",
+    "contact_para": "पिंपरी क्लिनिकसाठी WhatsApp वर संदेश पाठवा किंवा {phone} वर कॉल करा.<br>सह्याद्री हॉस्पिटल, डेक्कन जिमखाना येथे भेटण्यासाठी कृपया हॉस्पिटल रिसेप्शनला {reception} वर कॉल करा.",
+    "bring_reports": "<br>भेटीला येताना कृपया तुमचे जुने रिपोर्ट्स आणि सध्या घेत असलेल्या औषधांची यादी सोबत आणा.",
+    "reviewed_by": "वैद्यकीय पडताळणी: {doctor}, {date}.",
+    "review_pending": "डॉक्टरांची वैद्यकीय पडताळणी बाकी आहे",
+    "general_info": "हे पान सर्वसाधारण माहितीसाठी आहे; ते वैयक्तिक वैद्यकीय सल्ल्याला पर्याय नाही.",
+    "nothing_stored": " या पानावर तुम्ही भरलेली कोणतीही माहिती साठवली जात नाही किंवा कुठेही पाठवली जात नाही.",
+    "cta_result": "तुमच्या रिपोर्टबद्दल प्रश्न आहेत?",
+    "new_tab": " (नवीन टॅबमध्ये उघडते)",
+    "switch_label": "English",
+    "switch_aria": "Read this page in English (हे पान इंग्रजीत वाचा)"
+  },
+  "facts": {
+    "doctor_name": "डॉ. सजल कामत",
+    "doctor_title": "अंतःस्रावी ग्रंथी तज्ज्ञ (Consultant Endocrinologist)",
+    "registration_council": "महाराष्ट्र मेडिकल कौन्सिल (MMC)",
+    "whatsapp_message": "नमस्कार डॉ. सजल, मला सल्ल्यासाठी भेट घेण्याबद्दल माहिती हवी आहे.",
+    "whatsapp_message_topic": "नमस्कार डॉ. सजल, मला {topic} या विषयी सल्ल्यासाठी भेट घेण्याबद्दल माहिती हवी आहे.",
+    "hours_labels": {
+      "Online appointments only": "फक्त ऑनलाइन अपॉइंटमेंट"
+    },
+    "locations": {
+      "pimpri": {
+        "kind": "खाजगी क्लिनिक",
+        "name": "डॉ. सजल यांचे क्लिनिक, पिंपरी",
+        "locality": "पिंपरी कॉलनी",
+        "city": "पुणे",
+        "hours_note": "भेटीला येण्यापूर्वी कृपया WhatsApp वर संदेश पाठवा किंवा फोन करा."
+      },
+      "deccan": {
+        "kind": "हॉस्पिटलमध्ये सल्ला",
+        "name": "सह्याद्री सुपर स्पेशालिटी हॉस्पिटल, डेक्कन जिमखाना",
+        "locality": "डेक्कन जिमखाना",
+        "city": "पुणे",
+        "hours_note": "OPD चे दिवस व वेळ: कृपया हॉस्पिटल रिसेप्शनला फोन करून निश्चित करा."
+      }
+    },
+    "about": {
+      "experience_years": "13+ वर्षे",
+      "languages": "इंग्रजी, हिंदी, मराठी, कन्नड, बंगाली, कोंकणी",
+      "education": [
+        "MBBS — एस.डी.एम. मेडिकल कॉलेज, धारवाड, कर्नाटक — 2012",
+        "MD (Medicine) — के.एल.ई.चे जवाहरलाल नेहरू मेडिकल कॉलेज, बेळगावी, कर्नाटक — 2016",
+        "DM (Endocrinology) — एन.आर.एस. मेडिकल कॉलेज, कोलकाता — 2021"
+      ],
+      "experience": [
+        "कन्सल्टंट एंडोक्रिनोलॉजिस्ट, सह्याद्री सुपर स्पेशालिटी हॉस्पिटल, डेक्कन जिमखाना, पुणे",
+        "कन्सल्टंट एंडोक्रिनोलॉजिस्ट, आदित्य बिर्ला मेमोरियल हॉस्पिटल, चिंचवड, पुणे",
+        "कन्सल्टंट फिजिशियन, के.एल.ई. हॉस्पिटल, येळ्ळूर, बेळगावी, कर्नाटक",
+        "कन्सल्टंट फिजिशियन, अपोलो हॉस्पिटल्स, बन्नेरघट्टा रोड, बेंगळुरू"
+      ],
+      "teaching": [
+        "DrNB फॅकल्टी, एंडोक्रिनोलॉजी विभाग, सह्याद्री सुपर स्पेशालिटी हॉस्पिटल, पुणे (2024 पासून)"
+      ],
+      "research": [
+        "सब-इन्व्हेस्टिगेटर, COMBINE 3 ट्रायल: टाइप 2 मधुमेहात (Type 2 Diabetes) आठवड्यातून एकदा घ्यायचे IcoSema आणि रोज घ्यायचे insulin glargine व insulin aspart यांची तुलना करणारा 52 आठवड्यांचा अभ्यास",
+        "सब-इन्व्हेस्टिगेटर, REDEFINE ट्रायल: जास्त वजन किंवा स्थूलता (Obesity) असलेल्या व्यक्तींमध्ये आठवड्यातून एकदा घ्यायचे cagrilintide व semaglutide (CagriSema)"
+      ],
+      "memberships": [
+        "आजीव सदस्य – Endocrine Society of India (ESI)",
+        "आजीव सदस्य – Maharashtra Endocrine Society",
+        "आजीव सदस्य – Research Society for the Study of Diabetes in India (RSSDI)",
+        "सदस्य – Endocrine Society (endocrine.org)",
+        "American Association of Clinical Endocrinology (AACE)"
+      ],
+      "training": "त्यांनी के.एल.ई.चे जवाहरलाल नेहरू मेडिकल कॉलेज, बेळगावी येथून MD (Medicine) आणि एन.आर.एस. मेडिकल कॉलेज, कोलकाता येथून DM (Endocrinology) हे शिक्षण घेतले आहे. यापूर्वी त्यांनी आदित्य बिर्ला मेमोरियल हॉस्पिटल, चिंचवड येथे कन्सल्टंट एंडोक्रिनोलॉजिस्ट म्हणून, तसेच के.एल.ई. हॉस्पिटल, बेळगावी आणि अपोलो हॉस्पिटल्स, बेंगळुरू येथे कन्सल्टंट फिजिशियन म्हणून काम केले आहे. 2024 पासून डॉ. सजल कामत सह्याद्री सुपर स्पेशालिटी हॉस्पिटल, पुणे येथील एंडोक्रिनोलॉजी विभागात DrNB फॅकल्टी आहेत. त्यांचे शोधनिबंध आणि पुस्तकांतील प्रकरणेही प्रकाशित झाली आहेत."
+    }
+  }
+}

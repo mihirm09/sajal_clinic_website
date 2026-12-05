@@ -4,7 +4,7 @@
 
 Standard library only. Fails (exit 1) on: broken internal links or images, pages missing from the
 sitemap, invalid JSON-LD, missing/duplicate <title>/description, not exactly one <h1>,
-images without alt, and WhatsApp/phone links that are still pending while the site claims to be READY.
+images without alt, published pages linking to unpublished Marathi drafts, and WhatsApp/phone links that are still pending while the site claims to be READY.
 Warns on long titles/descriptions.
 """
 from __future__ import annotations
@@ -106,6 +106,8 @@ def main() -> int:
             t = resolve(href)
             if t is not None and not t.exists():
                 errors.append(f"{url_path}: broken link {href}")
+            if not is_draft and t is not None and urlparse(href).path.startswith("/mr/") and urlparse(href).path in hidden:
+                errors.append(f"{url_path}: published page links to an unpublished Marathi draft {href}")
         for img in p.imgs:
             if "alt" not in img:
                 errors.append(f"{url_path}: <img src={img.get('src')}> has no alt attribute")

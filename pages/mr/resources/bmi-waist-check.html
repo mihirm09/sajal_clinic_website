@@ -1,0 +1,62 @@
+<!--meta
+{
+  "path": "/mr/resources/bmi-waist-check/",
+  "order": 52,
+  "schema": "resource",
+  "script": "tools.js",
+  "noindex": true,
+  "reviewed_on": "",
+  "wa_topic": "माझे वजन व चयापचयाचे आरोग्य",
+  "crumb": "BMI व कंबरेचा घेर",
+  "title": "भारतीयांसाठी BMI व कंबरेचा घेर कॅल्क्युलेटर | डॉ. सजल कामत",
+  "description": "भारतीयांसाठी शिफारस केलेल्या, पाश्चिमात्य मर्यादांपेक्षा कमी असलेल्या मर्यादांनुसार तुमचा BMI काढा व कंबरेचा घेर तपासा. खाजगी व मोफत.",
+  "h1": "BMI व कंबरेचा घेर तपासा",
+  "faq": [
+    ["भारतीयांसाठी मर्यादा कमी का आहेत?", "<p>त्याच BMI मध्ये भारतीयांच्या शरीरात, विशेषतः पोटाभोवती, जास्त चरबी असते आणि युरोपीय वंशाच्या लोकांपेक्षा मधुमेह व हृदयविकाराचा धोका जास्त असतो. म्हणून भारतातील तज्ज्ञ गट कमी मर्यादा सुचवतात: 23 BMI पासून जास्त वजन आणि 25 पासून स्थूलता.</p>"],
+    ["कंबरेचा घेर का महत्त्वाचा आहे?", "<p>पोटाभोवतीची चरबी मधुमेह, उच्च रक्तदाब आणि हृदयविकाराशी सर्वात जवळून संबंधित आहे. भारतीयांमध्ये पुरुषांचा 90 सेमी किंवा अधिक, किंवा स्त्रियांचा 80 सेमी किंवा अधिक कंबरेचा घेर पोटावर जास्त चरबी असल्याचे दर्शवतो.</p>"],
+    ["BMI प्रत्येकासाठी अचूक असतो का?", "<p>नाही. BMI स्नायू व चरबी यांतील फरक सांगत नाही, आणि मुले, गर्भावस्था व वयस्कर व्यक्तींमध्ये त्याचा अर्थ वेगळ्या प्रकारे लावला जातो. तो डॉक्टरांशी चर्चेची सुरुवात आहे, निदान नव्हे.</p>"]
+  ]
+}
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">रुग्णांसाठी माहिती · आरोग्य तपासणी</p>
+    <h1>BMI व कंबरेचा घेर तपासा</h1>
+    <p class="lead">तुमचा बॉडी मास इंडेक्स (BMI) आणि कंबरेचा घेर भारतीयांसाठी शिफारस केलेल्या मर्यादांनुसार तपासा. तुमचे आकडे तुमच्याच उपकरणावर राहतात.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form id="bmi-form" class="tool card" novalidate>
+      <div class="tool-row">
+        <label class="field">उंची (सेमी)<input id="bmi-height" type="number" inputmode="decimal" min="100" max="230" step="0.1" required></label>
+        <label class="field">वजन (किलो)<input id="bmi-weight" type="number" inputmode="decimal" min="25" max="300" step="0.1" required></label>
+      </div>
+      <div class="tool-row">
+        <label class="field">कंबरेचा घेर (सेमी), ऐच्छिक<input id="bmi-waist" type="number" inputmode="decimal" min="40" max="200" step="0.5"></label>
+        <fieldset class="field">
+          <legend>लिंग (कंबरेच्या तपासणीसाठी)</legend>
+          <label class="inline"><input type="radio" name="sex" value="f"> स्त्री</label>
+          <label class="inline"><input type="radio" name="sex" value="m"> पुरुष</label>
+        </fieldset>
+      </div>
+      <button class="btn btn-primary" type="submit">तपासा</button>
+      <div id="bmi-result" class="tool-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </form>
+
+    <div class="prose tool-ref">
+      <h2>भारतीय प्रौढांसाठी वापरलेल्या मर्यादा</h2>
+      <table>
+        <thead><tr><th>BMI</th><th>गट</th></tr></thead>
+        <tbody>
+          <tr><td>18.5 पेक्षा कमी</td><td>कमी वजन</td></tr>
+          <tr><td>18.5 ते 22.9</td><td>निरोगी मर्यादा</td></tr>
+          <tr><td>23 ते 24.9</td><td>जास्त वजन</td></tr>
+          <tr><td>25 किंवा अधिक</td><td>स्थूलता</td></tr>
+        </tbody>
+      </table>
+      <p>कंबरेचा घेर: पुरुषांमध्ये 90 सेमी किंवा अधिक, किंवा स्त्रियांमध्ये 80 सेमी किंवा अधिक, पोटावर जास्त चरबी असल्याचे दर्शवतो.</p>
+    </div>
+  </div>
+</section>

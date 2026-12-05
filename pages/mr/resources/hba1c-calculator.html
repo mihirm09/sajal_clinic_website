@@ -1,0 +1,56 @@
+<!--meta
+{
+  "path": "/mr/resources/hba1c-calculator/",
+  "order": 53,
+  "schema": "resource",
+  "script": "tools.js",
+  "noindex": true,
+  "reviewed_on": "",
+  "wa_topic": "माझा HbA1c निकाल",
+  "crumb": "HbA1c कॅल्क्युलेटर",
+  "title": "HbA1c वरून सरासरी रक्तशर्करा कॅल्क्युलेटर | डॉ. सजल कामत",
+  "description": "तुमच्या HbA1c (%) चे mg/dL व mmol/L मधील अंदाजे सरासरी रक्तशर्करेत रूपांतर करा, किंवा उलट, आणि त्या मर्यादेचा अर्थ पहा. खाजगी व मोफत.",
+  "h1": "HbA1c कॅल्क्युलेटर",
+  "faq": [
+    ["HbA1c म्हणजे काय?", "<p>HbA1c ही रक्त तपासणी साधारण मागील दोन ते तीन महिन्यांतील तुमची सरासरी रक्तशर्करा दाखवते. मधुमेह व प्रीडायबेटीसचे निदान करण्यासाठी आणि मधुमेह किती नियंत्रणात आहे हे पाहण्यासाठी तिचा वापर होतो.</p>"],
+    ["सरासरी साखर कशी काढली जाते?", "<p>आंतरराष्ट्रीय ADAG अभ्यासातील सूत्र वापरले जाते: सरासरी साखर (mg/dL) = 28.7 × HbA1c − 46.7. हा अंदाज आहे; तुमच्या रोजच्या प्रत्यक्ष नोंदी वेगळ्या असू शकतात.</p>"],
+    ["HbA1c दिशाभूल करू शकते का?", "<p>होय, काही परिस्थितीत, जसे रक्तक्षय (ॲनिमिया), अलीकडचा रक्तस्राव किंवा रक्त चढवणे, हिमोग्लोबिनचे काही प्रकार, किडनीचा आजार आणि गर्भावस्था. अशा वेळी तुमचे डॉक्टर त्यासोबत इतर तपासण्याही वापरू शकतात.</p>"]
+  ]
+}
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">रुग्णांसाठी माहिती · आरोग्य तपासणी</p>
+    <h1>HbA1c कॅल्क्युलेटर</h1>
+    <p class="lead">HbA1c च्या निकालाचे तो दर्शवत असलेल्या अंदाजे सरासरी रक्तशर्करेत रूपांतर करा, किंवा उलट, आणि तो कोणत्या मर्यादेत येतो ते पहा.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form id="a1c-form" class="tool card" novalidate>
+      <div class="tool-row">
+        <label class="field">HbA1c (%)<input id="a1c-value" type="number" inputmode="decimal" min="4" max="18" step="0.1"></label>
+        <label class="field">सरासरी साखर (mg/dL)<input id="a1c-glucose" type="number" inputmode="decimal" min="50" max="450" step="1"></label>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="submit">HbA1c → सरासरी साखर</button>
+        <button class="btn btn-outline" type="button" id="a1c-reverse">सरासरी साखर → HbA1c</button>
+      </div>
+      <div id="a1c-result" class="tool-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </form>
+
+    <div class="prose tool-ref">
+      <h2>HbA1c च्या मर्यादा</h2>
+      <table>
+        <thead><tr><th>HbA1c</th><th>मर्यादा</th></tr></thead>
+        <tbody>
+          <tr><td>5.7% पेक्षा कमी</td><td>सामान्य</td></tr>
+          <tr><td>5.7% ते 6.4%</td><td>प्रीडायबेटीस</td></tr>
+          <tr><td>6.5% किंवा अधिक</td><td>मधुमेहाची पातळी (डॉक्टरांकडून निश्चित)</td></tr>
+        </tbody>
+      </table>
+      <p>आधीच मधुमेहावर उपचार घेणाऱ्यांसाठी HbA1c चे उद्दिष्ट डॉक्टरांसोबत वैयक्तिकरीत्या ठरवले जाते.</p>
+    </div>
+  </div>
+</section>

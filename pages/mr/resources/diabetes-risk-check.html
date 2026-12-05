@@ -1,0 +1,61 @@
+<!--meta
+{
+  "path": "/mr/resources/diabetes-risk-check/",
+  "order": 51,
+  "schema": "resource",
+  "script": "tools.js",
+  "noindex": true,
+  "reviewed_on": "",
+  "wa_topic": "माझा मधुमेहाचा धोका",
+  "crumb": "मधुमेहाचा धोका तपासा",
+  "title": "मधुमेहाचा धोका तपासा (इंडियन डायबेटीस रिस्क स्कोअर) | डॉ. सजल कामत",
+  "description": "इंडियन डायबेटीस रिस्क स्कोअरने दोन मिनिटांत टाइप 2 मधुमेहाचा धोका तपासा: वय, कंबरेचा घेर, व्यायाम व कौटुंबिक इतिहास. खाजगी व मोफत.",
+  "h1": "मधुमेहाचा धोका तपासा",
+  "faq": [
+    ["इंडियन डायबेटीस रिस्क स्कोअर म्हणजे काय?", "<p>मद्रास डायबेटीस रिसर्च फाउंडेशनने भारतात तयार करून तपासलेला हा एक सोपा स्कोअर आहे. तो मोजायला सोप्या चार गोष्टी वापरतो: वय, कंबरेचा घेर, शारीरिक हालचाल आणि कौटुंबिक इतिहास.</p>"],
+    ["जास्त स्कोअर म्हणजे मला मधुमेह आहे का?", "<p>नाही. याचा अर्थ टाइप 2 मधुमेह असण्याची किंवा होण्याची शक्यता जास्त आहे. फक्त उपाशीपोटीची साखर किंवा HbA1c सारखी रक्त तपासणीच मधुमेह निश्चित करू शकते.</p>"],
+    ["कंबरेचा घेर कसा मोजावा?", "<p>सरळ उभे राहा आणि नेहमीसारखा श्वास सोडा. उघड्या पोटाभोवती, सर्वात खालच्या बरगडीच्या आणि कंबरेच्या हाडाच्या वरच्या टोकाच्या मध्यावर मोजा. टेप सरळ आडवी, घट्ट पण न दाबता ठेवा.</p>"]
+  ]
+}
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">रुग्णांसाठी माहिती · आरोग्य तपासणी</p>
+    <h1>मधुमेहाचा धोका तपासा</h1>
+    <p class="lead">इंडियन डायबेटीस रिस्क स्कोअरवर आधारित चार झटपट प्रश्न तुमचा टाइप 2 मधुमेहाचा (Type 2 Diabetes) धोका अंदाजे सांगतात. तुमची उत्तरे तुमच्याच उपकरणावर राहतात.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form id="idrs-form" class="tool card" novalidate>
+      <fieldset>
+        <legend>1. तुमचे वय</legend>
+        <label><input type="radio" name="age" value="0"> 35 पेक्षा कमी</label>
+        <label><input type="radio" name="age" value="20"> 35 ते 49</label>
+        <label><input type="radio" name="age" value="30"> 50 किंवा अधिक</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. तुमच्या कंबरेचा घेर</legend>
+        <label><input type="radio" name="waist" value="0"> स्त्रिया: 80 सेमी पेक्षा कमी · पुरुष: 90 सेमी पेक्षा कमी</label>
+        <label><input type="radio" name="waist" value="10"> स्त्रिया: 80 ते 89 सेमी · पुरुष: 90 ते 99 सेमी</label>
+        <label><input type="radio" name="waist" value="20"> स्त्रिया: 90 सेमी किंवा अधिक · पुरुष: 100 सेमी किंवा अधिक</label>
+      </fieldset>
+      <fieldset>
+        <legend>3. तुमची शारीरिक हालचाल</legend>
+        <label><input type="radio" name="activity" value="0"> नियमित जोरदार व्यायाम, किंवा अंगमेहनतीचे काम</label>
+        <label><input type="radio" name="activity" value="10"> नियमित मध्यम व्यायाम, किंवा मध्यम हालचालीचे काम</label>
+        <label><input type="radio" name="activity" value="20"> फक्त हलका व्यायाम किंवा हलक्या हालचालीचे काम</label>
+        <label><input type="radio" name="activity" value="30"> व्यायाम नाही, आणि बैठे काम</label>
+      </fieldset>
+      <fieldset>
+        <legend>4. आई-वडिलांना मधुमेह</legend>
+        <label><input type="radio" name="family" value="0"> दोघांनाही नाही</label>
+        <label><input type="radio" name="family" value="10"> एकाला</label>
+        <label><input type="radio" name="family" value="20"> दोघांनाही</label>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">माझा स्कोअर पहा</button>
+      <div id="idrs-result" class="tool-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
