@@ -994,6 +994,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 {canon}
 {hreflang}
 <meta name="theme-color" content="#7D3082">
+<meta name="color-scheme" content="only light">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(d["brand"])}">
