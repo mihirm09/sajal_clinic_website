@@ -809,6 +809,9 @@ def footer_html(site: Site, page: dict) -> str:
     res = page_by_path(site, site.link("/resources/"))
     res_html = (f'<p class="f-h f-h2">{esc(site.t("f_resources"))}</p><ul class="f-links"><li><a href="{site.link("/resources/")}">{site.t("f_res_link")}</a></li></ul>'
                 if linkable(site, res, page) else "")
+    docs_pg = page_by_path(site, "/for-doctors/")  # English-only page: footer link on English pages only
+    if site.lang == "en" and linkable(site, docs_pg, page):
+        res_html += '<p class="f-h f-h2">For doctors</p><ul class="f-links"><li><a href="/for-doctors/">Referring a patient</a></li></ul>'
     legal = "".join(f'<a href="{site.link(u) if linkable(site, page_by_path(site, site.link(u)), page) else u}">{esc(site.t(k))}</a>'
                     for k, u in (("privacy", "/privacy/"), ("disclaimer", "/disclaimer/")))
     gst = f'<span>GSTIN {esc(d["gstin"])}</span>' if d.get("show_gstin") else ""
