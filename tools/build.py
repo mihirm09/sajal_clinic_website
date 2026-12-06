@@ -320,12 +320,14 @@ def hospital_reception(site: "Site") -> str:
     return f'<a href="tel:+{re.sub(r"[^0-9]", "", rp)}">{esc(rp)}</a>' if filled(rp) else T("[[HOSPITAL RECEPTION NUMBER]]")
 
 def wa_link(site: Site, page: dict) -> str:
-    """wa.me link with a pre-filled message; pages with "wa_topic" get a topic-specific message."""
+    """wa.me link with a pre-filled message; pages with "wa_topic" get a topic-specific message, "wa_message" replaces it entirely."""
     wa = digits10(site.d["whatsapp_number"])
     if not wa:
         return "#whatsapp-number-pending"
     msg = site.f("whatsapp_message")
-    if page.get("wa_topic") and site.f("whatsapp_message_topic"):
+    if page.get("wa_message"):  # a page's own full message, when "consultation for {topic}" would read badly
+        msg = page["wa_message"]
+    elif page.get("wa_topic") and site.f("whatsapp_message_topic"):
         msg = site.f("whatsapp_message_topic").replace("{topic}", page["wa_topic"])
     return f"https://wa.me/91{wa}?text={quote(msg)}"
 
@@ -658,8 +660,69 @@ def physician_ld(site: Site) -> dict:
         "hospitalAffiliation": ({"@type": "Hospital", "name": hosp["name"], "address": addr(hosp),
                                  "telephone": "+" + re.sub(r"[^0-9]", "", hosp.get("reception_phone", "")) if hosp.get("reception_phone") else ""} if hosp else None),
         "knowsAbout": list(dict.fromkeys(p["condition"]["name"] for p in condition_pages(site, "en"))),
+        "employee": {"@id": site.abs("/#person")},
         "sameAs": [u for u in [d["google_reviews_url"]] + [l.get("url", "") for l in d["locations"]] + d.get("profiles", []) if filled(u)],
     })
+
+
+def person_ld(site: Site, page: dict) -> list:
+    """About page: a ProfilePage whose main entity is Dr Sajal as a Person, plus the publications.
+    Facts come only from site.json (always English, so the same Person is described on both language versions)."""
+    d, a = site.d, site.d.get("about", {})
+    pid = site.abs("/#person")
+
+    def place(city, state=""):
+        return {"@type": "PostalAddress", "addressLocality": city, "addressRegion": state, "addressCountry": "IN"}
+
+    def org_name(m):  # "Life member – Endocrine Society of India (ESI)" -> "Endocrine Society of India (ESI)"
+        return re.split(r"\s+[–-]\s+", m, maxsplit=1)[-1]
+
+    creds = [{"@type": "EducationalOccupationalCredential", "credentialCategory": "degree",
+              "name": f'{e["degree"]} ({e["subject"]})' if e.get("subject") else e["degree"],
+              "dateCreated": e.get("year", ""),
+              "recognizedBy": {"@type": "CollegeOrUniversity", "name": e["institution"], "address": place(e["city"], e.get("state", ""))}}
+             for e in a.get("education", [])]
+    if filled(d.get("registration_number", "")):
+        creds.append({"@type": "EducationalOccupationalCredential", "credentialCategory": "license",
+                      "name": f'Medical registration {d["registration_number"]}',
+                      "recognizedBy": {"@type": "Organization", "name": d.get("registration_council", "")}})
+    current = [e for e in a.get("experience", []) if e.get("current")]
+    person = {
+        "@type": "Person",
+        "@id": pid,
+        "name": re.sub(r"^Dr\.?\s+", "", d["doctor_name"]),
+        "honorificPrefix": "Dr",
+        "honorificSuffix": d.get("qualifications", ""),
+        "jobTitle": d["doctor_title"],
+        "description": f'{d["doctor_name"]} is a {d["doctor_title"]} in Pune with {a.get("experience_years", "")} of experience in diabetes, thyroid and hormone care for adults, children and teenagers.',  # noqa: E501
+        "image": site.abs("/assets/img/dr-sajal-kamat-900.webp"),
+        "url": site.abs("/about/"),
+        "worksFor": [{"@id": site.abs("/#physician")}] + [{"@type": "Hospital", "name": e["institution"],
+                     "address": place(e.get("area", "") + ", " + e["city"] if e.get("area") else e["city"], e.get("state", ""))} for e in current],
+        "hasOccupation": [{"@type": "Occupation", "name": d["doctor_title"]}] +
+                         [{"@type": "Occupation", "name": f'{t["role"]}, Department of {t["department"]}, {t["institution"]}, {t["city"]}' +
+                           (f' (since {t["since"]})' if t.get("since") else "")} for t in a.get("teaching", [])],
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": e["institution"], "address": place(e["city"], e.get("state", ""))}
+                     for e in a.get("education", [])],
+        "hasCredential": creds,
+        "memberOf": [{"@type": "Organization", "name": org_name(m)} for m in a.get("memberships", [])],
+        "knowsLanguage": [x.strip() for x in a.get("languages", "").split(",") if x.strip()],
+        "knowsAbout": list(dict.fromkeys(p["condition"]["name"] for p in condition_pages(site, "en"))),
+        "sameAs": [u for u in d.get("profiles", []) if filled(u)],
+    }
+    out = [clean({"@context": "https://schema.org", "@type": "ProfilePage", "url": site.abs(page["path"]),
+                  "inLanguage": LANGS[page_lang(page)]["html"], "mainEntity": person})]
+    for pub in a.get("publications", []):
+        doi = f'https://doi.org/{pub["doi"]}' if pub.get("doi") else ""
+        if pub.get("type") == "chapter":
+            item = {"@type": "Chapter", "name": pub["title"], "isPartOf": {"@type": "Book", "name": pub["venue"]}}
+        else:
+            item = {"@type": "ScholarlyArticle", "headline": pub["title"], "name": pub["title"],
+                    "isPartOf": {"@type": "Periodical", "name": pub["venue"]}}
+        item.update({"@context": "https://schema.org", "author": {"@id": pid}, "datePublished": pub.get("year", ""),
+                     "url": doi, "sameAs": doi})
+        out.append(clean(item))
+    return out
 
 
 def breadcrumbs(site: Site, page: dict) -> list:
@@ -683,6 +746,8 @@ def page_ld(site: Site, page: dict) -> list:
     lang_tag = LANGS[page_lang(page)]["html"]
     if kind in ("home", "about", "contact"):
         out.append(physician_ld(site))
+    if kind == "about":
+        out.extend(person_ld(site, page))
     if kind == "home" and page_lang(page) == "en":
         out.append({"@context": "https://schema.org", "@type": "WebSite", "@id": site.abs("/#website"),
                     "name": site.d["brand"], "url": site.abs("/"), "inLanguage": "en-IN",
