@@ -65,7 +65,7 @@ UI_EN = {
     "read_article": "Read article", "reg_no": "Reg. No.", "email_fallback": "via WhatsApp or phone",
     "nav_home": "Home", "nav_about": "About", "nav_areas": "Areas of Care", "nav_children": "Children & Teens",
     "nav_resources": "Patient Resources", "nav_contact": "Contact", "crumb_home": "Home", "crumb_aria": "Breadcrumb",
-    "f_areas": "Areas of care", "f_resources": "Patient resources", "f_res_link": "Health checks &amp; guides",
+    "f_online": "Online consultation", "f_areas": "Areas of care", "f_resources": "Patient resources", "f_res_link": "Health checks &amp; guides",
     "f_contact": "Contact",
     "f_disclaimer": 'This website provides general health information and is not a substitute for a consultation. In an emergency, call <a href="tel:112">112</a> or go to the nearest hospital.',
     "privacy": "Privacy", "disclaimer": "Disclaimer", "faq": "Frequently asked questions",
@@ -184,6 +184,7 @@ ICONS = {
     "phone": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     "alert": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    "video": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><rect x="2" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10 6-3.5v11L16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     "clock": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     "star": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -814,6 +815,9 @@ def footer_html(site: Site, page: dict) -> str:
         res_html += '<p class="f-h f-h2">For doctors</p><ul class="f-links"><li><a href="/for-doctors/">Referring a patient</a></li></ul>'
     legal = "".join(f'<a href="{site.link(u) if linkable(site, page_by_path(site, site.link(u)), page) else u}">{esc(site.t(k))}</a>'
                     for k, u in (("privacy", "/privacy/"), ("disclaimer", "/disclaimer/")))
+    online = page_by_path(site, site.link("/online-consultation/"))
+    online_li = (f'<li><a href="{site.link("/online-consultation/")}">{ICONS["video"]} {esc(site.t("f_online"))}</a></li>'
+                 if linkable(site, online, page) else "")
     gst = f'<span>GSTIN {esc(d["gstin"])}</span>' if d.get("show_gstin") else ""
     return f"""
 <footer class="site-footer">
@@ -833,6 +837,7 @@ def footer_html(site: Site, page: dict) -> str:
       <ul class="f-links">
         <li><a href="{esc(site.tel_href)}">{ICONS["phone"]} {esc(site.phone_disp)}</a></li>
         <li><a href="{esc(site.wa_href)}" target="_blank" rel="noopener">{ICONS["whatsapp"]} {esc(site.t("whatsapp"))}</a></li>
+        {online_li}
       </ul>
       <ul class="f-locs">{locs}</ul>
     </div>
