@@ -4,7 +4,7 @@
 
 Standard library only. Fails (exit 1) on: broken internal links or images, pages missing from the
 sitemap, invalid JSON-LD, missing/duplicate <title>/description, not exactly one <h1>,
-images without alt, published pages linking to unpublished drafts (except HIDDEN_LINK_OK), and WhatsApp/phone links that are still pending while the site claims to be READY.
+images without alt, missing or out-of-date link-preview cards, published pages linking to unpublished drafts (except HIDDEN_LINK_OK), and WhatsApp/phone links that are still pending while the site claims to be READY.
 Warns on long titles/descriptions.
 """
 from __future__ import annotations
@@ -26,6 +26,7 @@ class P(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links, self.imgs, self.h1, self.ld, self.meta = [], [], 0, [], {}
+        self.og_image = ""
         self.title, self._in_title, self._in_ld, self._buf = "", False, False, ""
 
     def handle_starttag(self, tag, attrs):
@@ -43,6 +44,8 @@ class P(HTMLParser):
             self.h1 += 1
         if tag == "title":
             self._in_title = True
+        if tag == "meta" and a.get("property") == "og:image":
+            self.og_image = a.get("content", "")
         if tag == "meta" and a.get("name"):
             self.meta[a["name"]] = a.get("content", "")
         if tag == "script" and a.get("type") == "application/ld+json":
@@ -75,16 +78,35 @@ def resolve(href: str) -> Path | None:
     return target
 
 
-def hidden_paths() -> set:
-    """Pages whose <!--meta--> sets "noindex": true are deliberately left out of the sitemap."""
-    out = set()
+def share_card_errors(url_path: str, og_image: str, metas: dict, cards: dict) -> list:
+    """The preview picture must exist; published English pages need an up-to-date card of their own."""
+    img = urlparse(og_image).path
+    if not img or not (DOCS / img.lstrip("/")).exists():
+        return [f"{url_path}: link-preview image missing ({og_image or 'none'})"]
+    meta = metas.get(url_path, {})
+    if url_path.startswith("/mr/") or url_path == "/404.html" or meta.get("noindex") or meta.get("hidden"):
+        return []
+    own = img.startswith("/assets/img/share/")
+    if meta.get("share_card") is False:
+        return [f"{url_path}: share_card is false but the page uses {img}"] if own else []
+    if not own or cards.get(url_path) != meta.get("h1"):
+        return [f"{url_path}: link-preview card missing or out of date (run tools/make_share_cards.py, then build)"]
+    return []
+
+
+def page_metas() -> dict:
+    out = {}
     for f in (ROOT / "pages").rglob("*.html"):
         m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", f.read_text(encoding="utf-8"), re.S)
         if m:
             meta = json.loads(m.group(1))
-            if meta.get("noindex"):
-                out.add(meta["path"])
+            out[meta["path"]] = meta
     return out
+
+
+def hidden_paths() -> set:
+    """Pages whose <!--meta--> sets "noindex": true are deliberately left out of the sitemap."""
+    return {path for path, meta in page_metas().items() if meta.get("noindex")}
 
 
 def main() -> int:
@@ -93,6 +115,8 @@ def main() -> int:
     sitemap = (DOCS / "sitemap.xml").read_text()
     sm_paths = {urlparse(u).path for u in re.findall(r"<loc>(.*?)</loc>", sitemap)}
     hidden = hidden_paths()
+    metas = page_metas()
+    cards = json.loads((ROOT / "tools" / "share_cards.json").read_text(encoding="utf-8"))
     titles, descs = {}, {}
     draft = None
     for f in pages:
@@ -111,6 +135,7 @@ def main() -> int:
             hp = urlparse(href).path
             if not is_draft and t is not None and hp in hidden and hp not in HIDDEN_LINK_OK:
                 errors.append(f"{url_path}: published page links to an unpublished draft {href}")
+        errors += share_card_errors(url_path, p.og_image, metas, cards)
         for img in p.imgs:
             if "alt" not in img:
                 errors.append(f"{url_path}: <img src={img.get('src')}> has no alt attribute")

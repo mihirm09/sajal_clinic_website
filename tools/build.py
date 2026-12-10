@@ -178,6 +178,15 @@ def file_hash(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:10]
 
 
+def share_image(page: dict) -> str:
+    """Link-preview picture: the page's own card (tools/make_share_cards.py), otherwise the logo."""
+    name = (page["path"].strip("/").replace("/", "-") or "home") + ".jpg"
+    card = DOCS / "assets/img/share" / name
+    if page.get("share_card") is False or page.get("noindex") or not card.exists():
+        return "/assets/img/og-image.jpg"
+    return f"/assets/img/share/{name}?v={file_hash(card)}"  # new picture = new address, so apps fetch it again
+
+
 # ---------------------------------------------------------------- icons
 ICONS = {
     "whatsapp": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.22 8.22 0 1 1 6.87 3.74Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.07-.11-.23-.17-.47-.29Z"/></svg>',
@@ -1010,7 +1019,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(page["description"])}">
 {og_url}
-<meta property="og:image" content="{esc(site.abs("/assets/img/og-image.jpg"))}">
+<meta property="og:image" content="{esc(site.abs(share_image(page)))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
