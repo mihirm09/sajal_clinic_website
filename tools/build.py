@@ -1010,8 +1010,9 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 {robots}
 {canon}
 {hreflang}
-<meta name="theme-color" content="#7D3082">
-<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#7D3082" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B141F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(d["brand"])}">
@@ -1035,7 +1036,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 {banner}
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="{site.link("/")}" aria-label="{esc(d["brand"])}: {esc(site.t("home_aria"))}"><img src="/assets/img/logo-header.webp" width="259" height="56" alt="{esc(d["brand"])}"></a>
+    <a class="brand" href="{site.link("/")}" aria-label="{esc(d["brand"])}: {esc(site.t("home_aria"))}"><picture><source srcset="/assets/img/logo-header-dark.webp" media="screen and (prefers-color-scheme: dark)"><img src="/assets/img/logo-header.webp" width="259" height="56" alt="{esc(d["brand"])}"></picture></a>
     {switch}
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">{ICONS["menu"]}<span>{esc(site.t("menu"))}</span></button>
     <nav id="site-nav" class="site-nav" aria-label="{esc(site.t("nav_aria"))}">
