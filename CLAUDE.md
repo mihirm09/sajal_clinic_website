@@ -23,6 +23,7 @@ Separate from `../GST_Bill_Manager` (never touch that project from here).
 ## Marathi site (`/mr/`)
 - Sources in `pages/mr/**`, same file names as English. Generated text (menu, footer, buttons, hours, review lines) and translated facts live in `i18n/mr.json`; `tools/build.py` picks the language from the path.
 - Marathi bodies keep English hrefs (`/about/`); the build points each at its `/mr/` page when that page exists and is publishable. A link with `hreflang="en-IN"` stays English.
+- **Live since 2026-12-11:** all 31 Marathi pages signed off by Dr Sajal and published (Online Consultation `reviewed_on` 2026-12-06, the rest 2026-12-11). Marathi share cards are not made yet; those pages use the logo card.
 - Every Marathi page starts as `"noindex": true` and `"reviewed_on": ""` until the doctor approves it. To publish a page: set `reviewed_on` to the approval date and remove `noindex`. The मराठी/English switch, hreflang tags and sitemap entry then appear automatically; published English pages never link to Marathi drafts (`tools/check.py` enforces this).
 - Style: everyday Marathi with the English medical term in brackets on first use, e.g. मधुमेह (Diabetes). Never use gendered verb forms or pronouns for the doctor (Marathi verbs carry gender): use honorific plural forms such as आहेत / त्यांनी / त्यांना.
 - Fonts: Noto Sans / Noto Serif Devanagari (self-hosted, `unicode-range`, so English pages never download them). Health-check results in `tools.js` and the "Today" line in `site.js` switch to Marathi from `<html lang>`.
