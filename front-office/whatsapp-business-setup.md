@@ -21,7 +21,7 @@ The timings, links and emergency wording match the website. If clinic timings ch
 | Business hours | Mon, Tue, Wed, Fri 5:30 pm – 7 pm · Thu 5 pm – 7 pm · Sat 4:30 pm – 7 pm · Sun closed |
 | Website | https://drsajalkamat.com |
 | Email | Leave blank (none published yet) |
-| Profile photo | [whatsapp-profile-photo-name.png](whatsapp-profile-photo-name.png): the logo emblem with "Dr Sajal Kamat" below it, 640 × 640, sized to fit inside the round crop. The name can be read when the photo is opened full size. ([whatsapp-profile-photo.png](whatsapp-profile-photo.png) is the same without the name.) Not the full logo: the circle cuts off its text |
+| Profile photo | [whatsapp-profile-photo.png](whatsapp-profile-photo.png): the logo emblem, 640 × 640, with a margin for the round crop. The business name already shows beside it, and the emblem matches the website icon. (Not the full logo: the circle cuts off its text. [whatsapp-profile-photo-name.png](whatsapp-profile-photo-name.png), with the name below, was considered and not chosen.) |
 
 ---
 
