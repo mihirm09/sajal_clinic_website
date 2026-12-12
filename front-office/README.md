@@ -3,6 +3,8 @@
 | File | What it is |
 |---|---|
 | [whatsapp-review-request.md](whatsapp-review-request.md) | The WhatsApp message asking for a Google review, staff rules, and replies to reviews |
+| [whatsapp-business-setup.md](whatsapp-business-setup.md) | WhatsApp Business setup: profile, greeting, Sunday away message, quick replies, labels |
+| [whatsapp-profile-photo-name.png](whatsapp-profile-photo-name.png) | WhatsApp Business profile photo: emblem with "Dr Sajal Kamat" (640 × 640); `whatsapp-profile-photo.png` is the same without the name. Both remade by [make_whatsapp_photo.py](make_whatsapp_photo.py) |
 | [review-card.png](review-card.png) | Google review QR card, 90 × 55 mm (business-card size) |
 | [review-cards-A4.pdf](review-cards-A4.pdf) | 10 review cards on one A4 sheet, with light cut lines |
 | [make_review_card.py](make_review_card.py) | Remakes the card and sheet (for example if the review link changes) |
