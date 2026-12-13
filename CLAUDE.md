@@ -54,6 +54,7 @@ Separate from `../GST_Bill_Manager` (never touch that project from here).
 ## Still to do
 - Done 2026-11-29: Search Console domain verified (TXT), verified Google Business Profile links to the site, GitHub Pages domain verified (TXT).
 - Done 2026-11-30: Cloudflare records switched to DNS only (grey cloud); GitHub issued its Let's Encrypt certificate; Enforce HTTPS ticked. Keep the Cloudflare records grey or GitHub cannot renew the certificate.
+- Weekly live check (added 2026-12-12): `.github/workflows/live-check.yml` runs `tools/check_live.py` every Monday (DNS still pointing at GitHub, i.e. grey; certificate valid for 21+ days and covering www; redirects). GitHub emails the owner if it fails. Run it locally any time with `python3 tools/check_live.py`. GitHub pauses scheduled workflows after 60 days without repo activity; re-enable from the Actions tab if that happens.
 - Sitemap processed successfully in Search Console on 2026-11-29 (14 pages discovered). Request indexing for /, /about/, /paediatric-endocrinology/; check `site:drsajalkamat.com` in 1–2 weeks.
 - Ask Sahyadri to add the website link to the doctor page; add the website on Practo and Justdial.
 - Optional: clinic timings, email, Pimpri address/phone confirmation, hair-clip-free profile photo.

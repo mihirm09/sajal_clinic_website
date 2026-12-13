@@ -1,0 +1,19 @@
+# Weekly health check of the live site (DNS grey, certificate, redirects). See tools/check_live.py.
+# If it fails, GitHub emails the repository owner. It does not build or change the website.
+name: Live site check
+on:
+  schedule:
+    - cron: "30 3 * * 1"   # Mondays 03:30 UTC (09:00 IST)
+  workflow_dispatch:        # "Run workflow" button for a manual check
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/check_live.py

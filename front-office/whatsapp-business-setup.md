@@ -34,7 +34,7 @@ WhatsApp allows only one greeting, so it is in English first, then Marathi. The 
 ```text
 Hello 🙏 Thank you for contacting Dr Sajal Kamat's Diabetes, Thyroid and Hormone Care.
 
-Pimpri clinic timings:
+Clinic timings:
 Mon–Wed and Fri: 5:30 pm – 7 pm
 Sat: 4:30 pm – 7 pm
 Thu: online consultations only
@@ -46,7 +46,7 @@ First visit: https://drsajalkamat.com/resources/first-visit/
 
 नमस्कार 🙏 कृपया रुग्णाचे नाव व कशासाठी भेट हवी ते पाठवा. आमची टीम वेळ ठरवण्यासाठी उत्तर देईल.
 
-पिंपरी क्लिनिकच्या वेळा:
+क्लिनिकच्या वेळा:
 सोम–बुध, शुक्र: संध्याकाळी 5:30 – 7:00
 शनि: संध्याकाळी 4:30 – 7:00
 गुरु: फक्त ऑनलाइन अपॉइंटमेंट
@@ -79,7 +79,7 @@ For leave or holidays, edit the first line (for example "The clinic is closed fr
 
 ### /timings
 ```text
-Pimpri clinic timings:
+Clinic timings:
 Mon–Wed and Fri: 5:30 pm – 7 pm
 Sat: 4:30 pm – 7 pm
 Thu: online consultations only
@@ -87,7 +87,7 @@ Sun: closed
 
 Please message or call before visiting, so we can give you a time.
 
-पिंपरी क्लिनिकच्या वेळा:
+क्लिनिकच्या वेळा:
 सोम–बुध, शुक्र: संध्याकाळी 5:30 – 7:00
 शनि: संध्याकाळी 4:30 – 7:00
 गुरु: फक्त ऑनलाइन अपॉइंटमेंट
