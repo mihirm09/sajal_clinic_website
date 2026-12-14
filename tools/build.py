@@ -623,7 +623,9 @@ def build_tokens(site: Site, page: dict) -> dict:
         "privacy_gst_app": gst_app_privacy(site),
         "today_hours": today_hours(site), "trust_reviews": trust_reviews(site),
         "hospital_reception": hospital_reception(site),
-        "updated_date": site.date(site.today.isoformat()),
+        # "updated" in the page meta: the date the page's text last changed (Privacy). Never the build date,
+        # or every rebuild would re-date the policy.
+        "updated_date": site.date(page["updated"]) if page.get("updated") else "",
         "year": str(site.today.year),
         **{"icon_" + k.replace("-", "_"): v for k, v in ICONS.items()},
         "email_line": (f'<a href="mailto:{esc(d["email"])}">{esc(d["email"])}</a>' if filled(d.get("email", "")) else esc(site.t("email_fallback"))),
