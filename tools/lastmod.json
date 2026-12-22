@@ -16,8 +16,8 @@
   "hash": "4a4a48fae5949ae7"
  },
  "/conditions/diabetes/": {
-  "date": "2026-12-01",
-  "hash": "be7210464f228122"
+  "date": "2026-12-22",
+  "hash": "6a110bf40938b9a8"
  },
  "/conditions/gender-affirming-care/": {
   "date": "2026-12-10",
@@ -32,16 +32,16 @@
   "hash": "7af345c04f847865"
  },
  "/conditions/obesity-metabolic/": {
-  "date": "2026-12-01",
-  "hash": "10f4d01db4e8d2a0"
+  "date": "2026-12-22",
+  "hash": "52d4866da5add3d6"
  },
  "/conditions/osteoporosis-bone/": {
   "date": "2026-12-01",
   "hash": "f14ad19629dbff16"
  },
  "/conditions/pcos/": {
-  "date": "2026-12-01",
-  "hash": "5a2c39be61dfc1e6"
+  "date": "2026-12-22",
+  "hash": "9c3131eaba825094"
  },
  "/conditions/pituitary-adrenal/": {
   "date": "2026-12-01",
@@ -84,8 +84,8 @@
   "hash": "07eef25514f7b8ee"
  },
  "/mr/conditions/diabetes/": {
-  "date": "2026-12-11",
-  "hash": "291c264f77affc62"
+  "date": "2026-12-22",
+  "hash": "1618327fd5c8ea8a"
  },
  "/mr/conditions/gender-affirming-care/": {
   "date": "2026-12-11",
@@ -100,16 +100,16 @@
   "hash": "3b894fbe733d1212"
  },
  "/mr/conditions/obesity-metabolic/": {
-  "date": "2026-12-11",
-  "hash": "d0b8d6f14d63b017"
+  "date": "2026-12-22",
+  "hash": "313826d2e615c680"
  },
  "/mr/conditions/osteoporosis-bone/": {
   "date": "2026-12-11",
   "hash": "5b8e1e2269fe4770"
  },
  "/mr/conditions/pcos/": {
-  "date": "2026-12-11",
-  "hash": "009805bb21679dc0"
+  "date": "2026-12-22",
+  "hash": "c682910818ed15e1"
  },
  "/mr/conditions/pituitary-adrenal/": {
   "date": "2026-12-11",
@@ -144,8 +144,8 @@
   "hash": "e557de4c4b2d3d0b"
  },
  "/mr/resources/": {
-  "date": "2026-12-11",
-  "hash": "6c9f6de5a5bedb60"
+  "date": "2026-12-22",
+  "hash": "3ecc97883e34e583"
  },
  "/mr/resources/bmi-waist-check/": {
   "date": "2026-12-11",
@@ -166,6 +166,10 @@
  "/mr/resources/hba1c-report/": {
   "date": "2026-12-11",
   "hash": "c83da4a05811132c"
+ },
+ "/mr/resources/indian-plate/": {
+  "date": "2026-12-22",
+  "hash": "86871f943338af86"
  },
  "/mr/resources/lipid-report/": {
   "date": "2026-12-11",
@@ -204,8 +208,8 @@
   "hash": "02abfeaee67710c6"
  },
  "/resources/": {
-  "date": "2026-12-01",
-  "hash": "99c11d2a07e88bf9"
+  "date": "2026-12-22",
+  "hash": "151e796049aa5de7"
  },
  "/resources/bmi-waist-check/": {
   "date": "2026-12-01",
@@ -226,6 +230,10 @@
  "/resources/hba1c-report/": {
   "date": "2026-12-01",
   "hash": "cd2ef0b9ee9e8020"
+ },
+ "/resources/indian-plate/": {
+  "date": "2026-12-11",
+  "hash": "828c6b268ed1e06f"
  },
  "/resources/lipid-report/": {
   "date": "2026-12-01",
