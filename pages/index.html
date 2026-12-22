@@ -24,6 +24,8 @@
       </ul>
     </div>
     <picture class="hero-logo">
+      <!-- Hidden on phones (the header shows the logo): a blank 1-pixel image, so phones do not download the big logo. -->
+      <source media="(max-width: 699px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
       <source srcset="/assets/img/logo-full-dark-560.webp 560w, /assets/img/logo-full-dark-1000.webp 1000w" sizes="(min-width: 900px) 430px, 62vw" media="screen and (prefers-color-scheme: dark)">
       <img src="/assets/img/logo-full-560.webp" srcset="/assets/img/logo-full-560.webp 560w, /assets/img/logo-full-1000.webp 1000w" sizes="(min-width: 900px) 430px, 62vw" width="560" height="560" alt="Dr Sajal's Diabetes Thyroid and Hormone Care logo: Diagnose, Treat, Transform" fetchpriority="high">
     </picture>

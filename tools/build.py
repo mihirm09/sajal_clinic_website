@@ -22,6 +22,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -35,6 +36,9 @@ PREVIEW_MR = os.environ.get("PREVIEW_MR") == "1"
 if PREVIEW_MR and DOCS == ROOT / "docs":
     sys.exit("PREVIEW_MR=1 needs BUILD_OUT set to a folder outside docs/ (preview builds must never be published).")
 MANIFEST = DOCS / ".build-manifest"
+# Sitemap dates: for each published page, a fingerprint of its main content and the date it last changed.
+# Committed, so every build (here or on GitHub) gives the same dates; a date moves only when the content does.
+LASTMOD = ROOT / "tools" / "lastmod.json"
 PH_RE = re.compile(r"\[\[(.+?)\]\]")
 META_RE = re.compile(r"\A\s*<!--meta\s*(\{.*?\})\s*-->\s*", re.S)
 TOKEN_RE = re.compile(r"\{\{\s*([a-z0-9_]+)\s*\}\}")
@@ -1069,6 +1073,22 @@ def out_path(page: dict) -> Path:
     return DOCS / p.strip("/") / "index.html" if p != "/" else DOCS / "index.html"
 
 
+def main_hash(page_html: str) -> str:
+    """Fingerprint of the page's <main> content, so header, footer or stylesheet changes do not re-date every page."""
+    m = re.search(r'<main id="main">(.*)</main>', page_html, re.S)
+    return hashlib.sha256((m.group(1) if m else page_html).encode("utf-8")).hexdigest()[:16]
+
+
+def first_published(src: Path, today: dt.date) -> str:
+    """Date of the last commit that touched the page source (used once, when a page first enters lastmod.json)."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(src)], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        out = ""
+    return out or today.isoformat()
+
+
 def write(path: Path, text: str, written: list) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -1082,20 +1102,32 @@ def main() -> int:
     css_v = file_hash(DOCS / "assets/css/site.css")
     js_v = file_hash(DOCS / "assets/js/site.js")
     written: list = []
+    hashes: dict = {}
 
     for page in site.pages:
         site.lang = page_lang(page)  # all generated text, links and facts follow the page's language
         site.wa_href = wa_link(site, page)  # every WhatsApp link on this page uses its own message
-        write(out_path(page), mark_new_tabs(render_page(site, page, css_v, js_v), site.t("new_tab")), written)
+        page_html = mark_new_tabs(render_page(site, page, css_v, js_v), site.t("new_tab"))
+        write(out_path(page), page_html, written)
+        hashes[page["path"]] = main_hash(page_html)
 
     # sitemap + robots
     urls = ""
+    known = json.loads(LASTMOD.read_text(encoding="utf-8")) if LASTMOD.exists() else {}
+    dates: dict = {}
     for page in site.pages:
         if page["path"].endswith(".html") or page.get("noindex"):
             continue
-        lastmod = dt.date.fromtimestamp(max(page["_src"].stat().st_mtime, (ROOT / "site.json").stat().st_mtime)).isoformat()
+        entry, h = known.get(page["path"]), hashes[page["path"]]
+        if entry and entry["hash"] == h:
+            lastmod = entry["date"]
+        else:
+            lastmod = first_published(page["_src"], site.today) if not entry else site.today.isoformat()
+        dates[page["path"]] = {"hash": h, "date": lastmod}
         urls += f"  <url><loc>{esc(site.abs(page['path']))}</loc><lastmod>{lastmod}</lastmod></url>\n"
     write(DOCS / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', written)
+    if DOCS == ROOT / "docs" and dates != known:  # preview builds never change the recorded dates
+        LASTMOD.write_text(json.dumps(dates, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     write(DOCS / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {site.abs('/sitemap.xml')}\n", written)
     write(DOCS / "site.webmanifest", json.dumps({
         "name": data["brand"], "short_name": data["brand_short"], "start_url": "/", "display": "browser",

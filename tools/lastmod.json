@@ -1,0 +1,254 @@
+{
+ "/": {
+  "date": "2026-12-22",
+  "hash": "74517ef106c9aaf1"
+ },
+ "/about/": {
+  "date": "2026-12-05",
+  "hash": "dd4f3879b4f40949"
+ },
+ "/conditions/": {
+  "date": "2026-12-01",
+  "hash": "5bfe7a9d8d5a533c"
+ },
+ "/conditions/diabetes-technology/": {
+  "date": "2026-12-01",
+  "hash": "36a3b7d607b631ad"
+ },
+ "/conditions/diabetes/": {
+  "date": "2026-12-01",
+  "hash": "e5396b016fd0154e"
+ },
+ "/conditions/gender-affirming-care/": {
+  "date": "2026-12-10",
+  "hash": "8789465e84eb5679"
+ },
+ "/conditions/menopause/": {
+  "date": "2026-12-01",
+  "hash": "0006dac71dd575e5"
+ },
+ "/conditions/mens-womens-hormones/": {
+  "date": "2026-12-01",
+  "hash": "a9193e2cede8aedf"
+ },
+ "/conditions/obesity-metabolic/": {
+  "date": "2026-12-01",
+  "hash": "0a7bb81e41c8ea91"
+ },
+ "/conditions/osteoporosis-bone/": {
+  "date": "2026-12-01",
+  "hash": "8341101265b00969"
+ },
+ "/conditions/pcos/": {
+  "date": "2026-12-01",
+  "hash": "9ff2d91d450ab237"
+ },
+ "/conditions/pituitary-adrenal/": {
+  "date": "2026-12-01",
+  "hash": "40214dbf68db09a9"
+ },
+ "/conditions/pregnancy-hormones/": {
+  "date": "2026-12-01",
+  "hash": "5bae039b8ff77cef"
+ },
+ "/conditions/thyroid/": {
+  "date": "2026-12-01",
+  "hash": "96075fd6673cac67"
+ },
+ "/contact/": {
+  "date": "2026-12-06",
+  "hash": "80d8e8dcc680ef6f"
+ },
+ "/disclaimer/": {
+  "date": "2026-11-29",
+  "hash": "e3b0e29831960860"
+ },
+ "/for-doctors/": {
+  "date": "2026-12-06",
+  "hash": "52f2cd3dab45573a"
+ },
+ "/mr/": {
+  "date": "2026-12-22",
+  "hash": "f97d2e2b8f8dd34b"
+ },
+ "/mr/about/": {
+  "date": "2026-12-11",
+  "hash": "87e9b5b96b6f116f"
+ },
+ "/mr/conditions/": {
+  "date": "2026-12-11",
+  "hash": "8e8067af138317c3"
+ },
+ "/mr/conditions/diabetes-technology/": {
+  "date": "2026-12-11",
+  "hash": "9a2cabaa6899f6ed"
+ },
+ "/mr/conditions/diabetes/": {
+  "date": "2026-12-11",
+  "hash": "4df39a599a0f599e"
+ },
+ "/mr/conditions/gender-affirming-care/": {
+  "date": "2026-12-11",
+  "hash": "8921d27e9476c9dd"
+ },
+ "/mr/conditions/menopause/": {
+  "date": "2026-12-11",
+  "hash": "015c3e7b15735533"
+ },
+ "/mr/conditions/mens-womens-hormones/": {
+  "date": "2026-12-11",
+  "hash": "fdfc2661fae696da"
+ },
+ "/mr/conditions/obesity-metabolic/": {
+  "date": "2026-12-11",
+  "hash": "90d27961234eae6d"
+ },
+ "/mr/conditions/osteoporosis-bone/": {
+  "date": "2026-12-11",
+  "hash": "8bd4407c798a8740"
+ },
+ "/mr/conditions/pcos/": {
+  "date": "2026-12-11",
+  "hash": "e2de1e69e65e0021"
+ },
+ "/mr/conditions/pituitary-adrenal/": {
+  "date": "2026-12-11",
+  "hash": "bd5da9e925755efe"
+ },
+ "/mr/conditions/pregnancy-hormones/": {
+  "date": "2026-12-11",
+  "hash": "57672b794d773802"
+ },
+ "/mr/conditions/thyroid/": {
+  "date": "2026-12-11",
+  "hash": "a2794684bfa3ce73"
+ },
+ "/mr/contact/": {
+  "date": "2026-12-11",
+  "hash": "bb8e9e9582c50b10"
+ },
+ "/mr/disclaimer/": {
+  "date": "2026-12-11",
+  "hash": "182c4eb32d1736bf"
+ },
+ "/mr/online-consultation/": {
+  "date": "2026-12-11",
+  "hash": "9939a0b3ab3a6e95"
+ },
+ "/mr/paediatric-endocrinology/": {
+  "date": "2026-12-11",
+  "hash": "851678c048d0398a"
+ },
+ "/mr/privacy/": {
+  "date": "2026-12-14",
+  "hash": "65100e1f5f108ea4"
+ },
+ "/mr/resources/": {
+  "date": "2026-12-11",
+  "hash": "b5437d9af0b6b5fb"
+ },
+ "/mr/resources/bmi-waist-check/": {
+  "date": "2026-12-11",
+  "hash": "1eca087fc2d91e01"
+ },
+ "/mr/resources/diabetes-risk-check/": {
+  "date": "2026-12-11",
+  "hash": "6d898945aed801a4"
+ },
+ "/mr/resources/first-visit/": {
+  "date": "2026-12-11",
+  "hash": "d4259625c5bc07f8"
+ },
+ "/mr/resources/hba1c-calculator/": {
+  "date": "2026-12-11",
+  "hash": "049627d9ce996fdc"
+ },
+ "/mr/resources/hba1c-report/": {
+  "date": "2026-12-11",
+  "hash": "c43014437737f884"
+ },
+ "/mr/resources/lipid-report/": {
+  "date": "2026-12-11",
+  "hash": "e8637fe6dad338fd"
+ },
+ "/mr/resources/sick-day-rules/": {
+  "date": "2026-12-11",
+  "hash": "5375778cd1844906"
+ },
+ "/mr/resources/sugar-log/": {
+  "date": "2026-12-11",
+  "hash": "c79ec1eefda6463e"
+ },
+ "/mr/resources/thyroid-report/": {
+  "date": "2026-12-11",
+  "hash": "01ba9212e08bc89c"
+ },
+ "/mr/resources/thyroid-tablet/": {
+  "date": "2026-12-11",
+  "hash": "062c9ef1bcd34346"
+ },
+ "/mr/resources/vitamin-d-report/": {
+  "date": "2026-12-11",
+  "hash": "f91adf7eb98c4295"
+ },
+ "/online-consultation/": {
+  "date": "2026-12-06",
+  "hash": "71ed656d8e374de3"
+ },
+ "/paediatric-endocrinology/": {
+  "date": "2026-12-01",
+  "hash": "c9d627ff40ed33fc"
+ },
+ "/privacy/": {
+  "date": "2026-12-14",
+  "hash": "f91cc3832e27072e"
+ },
+ "/resources/": {
+  "date": "2026-12-01",
+  "hash": "68f1622b89ebf320"
+ },
+ "/resources/bmi-waist-check/": {
+  "date": "2026-12-01",
+  "hash": "93ae04f302025e27"
+ },
+ "/resources/diabetes-risk-check/": {
+  "date": "2026-12-01",
+  "hash": "5036faa7378411fd"
+ },
+ "/resources/first-visit/": {
+  "date": "2026-12-06",
+  "hash": "52ba71207726e5ba"
+ },
+ "/resources/hba1c-calculator/": {
+  "date": "2026-12-01",
+  "hash": "21797bebc7e53fb1"
+ },
+ "/resources/hba1c-report/": {
+  "date": "2026-12-01",
+  "hash": "20d898420f56c9ed"
+ },
+ "/resources/lipid-report/": {
+  "date": "2026-12-01",
+  "hash": "df42f7f0cb471bdc"
+ },
+ "/resources/sick-day-rules/": {
+  "date": "2026-12-01",
+  "hash": "c59e365a1b9a00b1"
+ },
+ "/resources/sugar-log/": {
+  "date": "2026-12-01",
+  "hash": "20265a89ae777b41"
+ },
+ "/resources/thyroid-report/": {
+  "date": "2026-12-01",
+  "hash": "9dd6df2eed073886"
+ },
+ "/resources/thyroid-tablet/": {
+  "date": "2026-12-01",
+  "hash": "27013085b7781cc4"
+ },
+ "/resources/vitamin-d-report/": {
+  "date": "2026-12-01",
+  "hash": "21c3b16dec5881f3"
+ }
+}
