@@ -40,6 +40,7 @@ Image tools need Pillow (and numpy for the dark logo), installed in the git-igno
 |---|---|
 | `.venv/bin/python tools/make_assets.py` | Header logo, favicons, app icons and default share image, from `source/Sajal_Clinic_Logo.jpeg` |
 | `.venv/bin/python tools/make_dark_logo.py` | The dark-mode versions of the logos |
+| `.venv/bin/python tools/make_photo.py` | The doctor's photo at 160, 600 and 900 px, from `source/Sajal_Photo.jpeg` (then re-run the share cards) |
 | `.venv/bin/python tools/make_share_cards.py` | A link-preview card for each published English page (re-run after adding a page or changing a heading) |
 | `python3 tools/check_live.py` | Checks the live site: DNS, certificate expiry, redirects. Also runs every Monday on GitHub |
 
