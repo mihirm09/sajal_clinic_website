@@ -16,6 +16,7 @@ unfinished site. The build prints what is still missing.
 """
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import hashlib
 import html
@@ -800,6 +801,15 @@ def page_ld(site: Site, page: dict) -> list:
 
 
 # ---------------------------------------------------------------- layout
+# Content-Security-Policy (a <meta>, since GitHub Pages cannot send headers): only this site's own files, plus the
+# Google Maps frame a visitor opens on Contact. The one inline script is allowed by its hash. Adding any other
+# third-party embed (e.g. a video player) means adding its domain to frame-src here.
+JS_FLAG = 'document.documentElement.className="js"'
+CSP = ("default-src 'self'; script-src 'self' 'sha256-"
+       + base64.b64encode(hashlib.sha256(JS_FLAG.encode()).digest()).decode()
+       + "'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+         "frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; "
+         "form-action 'self'; upgrade-insecure-requests")
 NAV = [("nav_home", "/"), ("nav_about", "/about/"), ("nav_areas", "/conditions/"), ("nav_children", "/paediatric-endocrinology/"),
        ("nav_resources", "/resources/"), ("nav_online", "/online-consultation/"), ("nav_contact", "/contact/")]
 
@@ -1011,7 +1021,8 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 <html lang="{LANGS[lang]["html"]}" class="no-js">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className="js"</script>
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<script>{JS_FLAG}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(page["description"])}">
@@ -1076,9 +1087,14 @@ def out_path(page: dict) -> Path:
 
 
 def main_hash(page_html: str) -> str:
-    """Fingerprint of the page's <main> content, so header, footer or stylesheet changes do not re-date every page."""
+    """Fingerprint of what a reader sees in the page's <main>: its text and image alt text. Header, footer, stylesheet
+    and markup-only changes (classes, ARIA, lang tags) do not re-date a page; a wording change does."""
     m = re.search(r'<main id="main">(.*)</main>', page_html, re.S)
-    return hashlib.sha256((m.group(1) if m else page_html).encode("utf-8")).hexdigest()[:16]
+    main = m.group(1) if m else page_html
+    alts = " ".join(re.findall(r'\balt="([^"]*)"', main))
+    text = re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", " ", main, flags=re.S))
+    text = " ".join(html.unescape(text + " " + alts).split())
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
 def first_published(src: Path, today: dt.date) -> str:
@@ -1089,6 +1105,68 @@ def first_published(src: Path, today: dt.date) -> str:
     except (OSError, subprocess.SubprocessError):
         out = ""
     return out or today.isoformat()
+
+
+_ENT = r"&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);"
+_WORD = r"[A-Za-z][A-Za-z0-9]*"
+_LATIN_RUN = re.compile(rf"(?<![&#\w]){_WORD}(?:(?:\s+|\s*(?:{_ENT}|[/\-–,.’'+])\s*)[A-Za-z0-9][A-Za-z0-9]*)*")
+_SKIP = {"script", "style", "svg", "title", "textarea", "option"}
+
+
+def mark_english(page_html: str) -> str:
+    """Marathi pages: wrap runs of English words in the body text in <span lang="en">, so screen readers read
+    "(Diabetes)" or "WhatsApp" with an English voice. Tags, attributes, scripts, SVG and elements that already
+    carry a lang attribute are left alone.
+
+    The page must look exactly the same. Many links, buttons, labels and address lines are flex boxes, where a run
+    of text (with any <br> inside it) forms one item; a new element in the middle would split it into several
+    items. So each stretch of text and <br> that gets marked is first wrapped whole in one plain <span>."""
+    m = re.search(r"<body[^>]*>", page_html)
+    if not m:
+        return page_html
+    out, skip, seg = [page_html[:m.end()]], [], []  # skip: open tags whose text is left alone; seg: text + <br>
+
+    def flush():
+        if not seg:
+            return
+        raw = "".join(seg)
+        seg.clear()
+        texts = re.split(r"(<br\s*/?>)", raw)
+        marked = "".join(t if t.startswith("<br") else
+                         _LATIN_RUN.sub(lambda r: f'<span lang="en">{r.group(0)}</span>', t) for t in texts)
+        core = raw.strip()
+        if marked == raw:
+            out.append(raw)
+        elif _LATIN_RUN.fullmatch(core):  # one English run and nothing else: its own span is the whole item
+            out.append(marked)
+        else:
+            lead, trail = raw[:len(raw) - len(raw.lstrip())], raw[len(raw.rstrip()):]
+            out.append(lead + f"<span>{marked.strip()}</span>" + trail)
+
+    for part in re.split(r"(<[^>]+>)", page_html[m.end():]):
+        if not part:
+            continue
+        if part.startswith("<"):
+            if not skip and re.fullmatch(r"<br\s*/?>", part):
+                seg.append(part)
+                continue
+            flush()
+            t = re.match(r"<(/?)([a-zA-Z][\w-]*)", part)
+            if t:
+                closing, name = t.group(1) == "/", t.group(2).lower()
+                if closing:
+                    if skip and skip[-1] == name:
+                        skip.pop()
+                elif not part.endswith("/>") and (name in _SKIP or skip and skip[-1] == name
+                                                  or re.search(r'\slang="', part)):
+                    skip.append(name)
+            out.append(part)
+        elif skip:
+            out.append(part)
+        else:
+            seg.append(part)
+    flush()
+    return "".join(out)
 
 
 def write(path: Path, text: str, written: list) -> None:
@@ -1110,6 +1188,8 @@ def main() -> int:
         site.lang = page_lang(page)  # all generated text, links and facts follow the page's language
         site.wa_href = wa_link(site, page)  # every WhatsApp link on this page uses its own message
         page_html = mark_new_tabs(render_page(site, page, css_v, js_v), site.t("new_tab"))
+        if site.lang == "mr":
+            page_html = mark_english(page_html)
         write(out_path(page), page_html, written)
         hashes[page["path"]] = main_hash(page_html)
 

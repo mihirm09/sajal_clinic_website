@@ -27,7 +27,7 @@
       f.src = box.getAttribute("data-map-src");
       f.title = box.getAttribute("data-map-title") || "Map";
       f.loading = "lazy";
-      f.referrerPolicy = "no-referrer-when-downgrade";
+      f.referrerPolicy = "strict-origin";  // Google gets only the domain, not the page address
       f.setAttribute("allowfullscreen", "");
       box.innerHTML = "";
       box.appendChild(f);
