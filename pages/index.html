@@ -12,7 +12,14 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">{{doctor_name}} · {{doctor_title}}</p>
+      <div class="hero-id">
+        <picture class="hero-face">
+          <!-- Phones only (the large photo shows from 700px): wider screens get a blank 1-pixel image instead. -->
+          <source media="(min-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <img src="/assets/img/dr-sajal-kamat-160.webp" width="160" height="160" alt="" fetchpriority="high">
+        </picture>
+        <p class="eyebrow">{{doctor_name}} · {{doctor_title}}</p>
+      </div>
       <h1>Diabetes, Thyroid &amp; Hormone Specialist <span>in Pune</span></h1>
       <p class="lead">Specialist care for diabetes, thyroid disorders, PMOS (PCOS), weight, bone health and other <strong class="hl">hormone conditions in adults</strong>, and for growth, puberty and <strong class="hl">hormone concerns in children and teenagers</strong>. Every consultation includes a thorough, well-considered assessment and a clear treatment plan, explained in plain language so you know what to do next.</p>
       <div class="cta-row">{{btn_whatsapp}}{{btn_call}}</div>
@@ -23,11 +30,10 @@
         <li>Clinic appointments by phone or WhatsApp</li>
       </ul>
     </div>
-    <picture class="hero-logo">
-      <!-- Hidden on phones (the header shows the logo): a blank 1-pixel image, so phones do not download the big logo. -->
+    <picture class="hero-photo">
+      <!-- Hidden on phones (the small round photo sits beside the name): a blank 1-pixel image, so phones do not download it. -->
       <source media="(max-width: 699px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-      <source srcset="/assets/img/logo-full-dark-560.webp 560w, /assets/img/logo-full-dark-1000.webp 1000w" sizes="(min-width: 900px) 430px, 62vw" media="screen and (prefers-color-scheme: dark)">
-      <img src="/assets/img/logo-full-560.webp" srcset="/assets/img/logo-full-560.webp 560w, /assets/img/logo-full-1000.webp 1000w" sizes="(min-width: 900px) 430px, 62vw" width="560" height="560" alt="Dr Sajal's Diabetes Thyroid and Hormone Care logo: Diagnose, Treat, Transform" fetchpriority="high">
+      <img src="/assets/img/dr-sajal-kamat-600.webp" srcset="/assets/img/dr-sajal-kamat-600.webp 600w, /assets/img/dr-sajal-kamat-900.webp 900w" sizes="(min-width: 900px) 380px, 300px" width="600" height="600" alt="Dr Sajal Kamat" fetchpriority="high">
     </picture>
   </div>
 </section>

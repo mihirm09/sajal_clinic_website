@@ -135,10 +135,26 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px;
   border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--plum); font: 600 .9rem var(--sans); cursor: pointer;
 }
+.nav-toggle span { white-space: nowrap; }
+/* Narrow phones: logo, switch and menu button must fit side by side (they ran off the edge at 360px and below). */
+@media (max-width: 419px) {
+  .header-in { gap: 10px; }
+  .brand img { height: 38px; }
+  .nav-toggle { padding: 8px 11px; }
+}
+@media (max-width: 374px) {
+  .brand img { height: 34px; }
+  .nav-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+.nav-toggle .ic-close, .nav-toggle[aria-expanded="true"] .ic:not(.ic-close) { display: none; }
+.nav-toggle[aria-expanded="true"] .ic-close { display: inline-block; }
 .site-nav { display: none; }
+/* Open phone menu: the page below is dimmed (a wide shadow, clipped so the header stays clear); a tap there closes it. */
 .site-nav.open {
   display: block; position: absolute; left: 0; right: 0; top: 100%;
-  background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); padding: 8px 16px 18px;
+  background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px 16px 18px;
+  box-shadow: 0 0 0 100vmax rgba(20, 10, 24, .45); clip-path: inset(0 0 -100vmax 0);
+  max-height: calc(100vh - 80px); overflow-y: auto;
 }
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
 .site-nav li a { display: block; padding: 12px 4px; font-weight: 500; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
@@ -153,6 +169,8 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
   .site-nav li a:hover { background: var(--tint); color: var(--plum); }
   .site-nav a[aria-current="page"] { color: var(--plum); box-shadow: inset 0 -2px 0 var(--pink); border-radius: 0; }
   .site-nav .nav-wa { margin: 0; width: auto; }
+  .site-nav .nav-home { display: none; }
+  .site-nav.open { clip-path: none; max-height: none; overflow: visible; }
 }
 
 /* ---------------------------------------------------------------- breadcrumbs */
@@ -170,14 +188,20 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 .hero-grid { position: relative; display: grid; gap: 28px; align-items: center; }
 .hero h1 span { display: block; color: var(--pink-ink); }
 .hero .lead { max-width: 560px; }
-.hero-logo { order: -1; justify-self: center; width: min(62vw, 300px); }
+/* Doctor's photo: large and round from 700px; on phones a small round photo beside the name line instead. */
+.hero-photo { order: -1; justify-self: center; width: min(62vw, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 6px solid var(--surface); box-shadow: var(--shadow); background: var(--tint-2); }
+.hero-photo img, .hero-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-id { display: flex; align-items: center; gap: 12px; margin: 0 0 .6em; }
+.hero-id .eyebrow { margin: 0; }
+.hero-face { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--pink); }
+@media (min-width: 700px) { .hero-face { display: none; } }
 .hero-points { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; color: var(--muted); font-size: .95rem; }
 .hero-points li { display: flex; gap: 10px; align-items: baseline; }
 .hero-points li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); transform: translateY(-1px); }
 @media (min-width: 900px) {
   .hero { padding: 64px 0 88px; }
   .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 48px; }
-  .hero-logo { order: 0; width: 100%; max-width: 430px; justify-self: end; }
+  .hero-photo { order: 0; width: 100%; max-width: 380px; justify-self: end; }
 }
 
 /* page hero (inner pages) */
@@ -413,7 +437,8 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 .tool-ref th { color: var(--plum); font-weight: 600; background: var(--tint); }
 /* Header: keep the logo at full size; on narrow desktops the floating WhatsApp button stands in for the header one. */
 .brand { flex: none; }
-@media (min-width: 960px) and (max-width: 1099px) { .site-nav .nav-wa { display: none; } }
+/* Desktop: the header WhatsApp button gives way to the seven menu links; the floating WhatsApp button is on every page. */
+@media (min-width: 960px) { .site-nav .nav-wa { display: none; } }
 
 /* ---------------------------------------------------------------- patient resources: guides & printables */
 @media (min-width: 1000px) { .res-grid-4 { grid-template-columns: repeat(4, 1fr); } }
@@ -490,8 +515,8 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
 @media (min-width: 1100px) { .trust ul { grid-template-columns: repeat(4, 1fr); } }
 
 @media (max-width: 699px) {
-  /* 1. The header already shows the logo: put the headline and buttons first */
-  .hero-logo { display: none; }
+  /* 1. The large photo gives way to the small one beside the name: put the headline and buttons first */
+  .hero-photo { display: none; }
   /* 2. Let the header scroll away; the bottom action bar keeps Call/WhatsApp/Directions in reach */
   .site-header { position: relative; }
   /* 4. Smaller profile photo */
@@ -596,15 +621,21 @@ html[lang="mr-IN"] .action-bar a { font-size: .9rem; }
 }
 /* Marathi menu labels are longer: use the compact desktop menu up to 1199px. */
 @media (min-width: 960px) and (max-width: 1199px) {
-  html[lang="mr-IN"] .site-nav .nav-wa { display: none; }
   html[lang="mr-IN"] .site-nav ul { gap: 0; }
   html[lang="mr-IN"] .site-nav li a { padding: 8px 9px; font-size: .9rem; }
 }
-/* English pages with the मराठी switch: same compact menu up to 1299px so the switch never overflows. */
-@media (min-width: 960px) and (max-width: 1299px) {
-  .lang-switch ~ .site-nav .nav-wa { display: none; }
+/* Pages with the language switch (every page but For Doctors): compact menu at every desktop width, and the header
+   WhatsApp button gives way (the floating WhatsApp button stays). The content column stops growing at 1140px, so
+   seven links plus the switch never leave room for it. */
+@media (min-width: 960px) {
   .lang-switch ~ .site-nav ul { gap: 0; }
   .lang-switch ~ .site-nav li a { padding: 8px 9px; font-size: .9rem; }
+}
+/* Seven menu items plus the switch: tighter still at the narrowest desktop widths. */
+@media (min-width: 960px) and (max-width: 1079px) {
+  .lang-switch ~ .site-nav li a { padding: 8px 6px; font-size: .86rem; }
+  .header-in { gap: 10px; }
+  .brand img { height: 42px; }
 }
 
 /* ---------------------------------------------------------------- printable: the Indian plate */

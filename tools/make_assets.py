@@ -75,7 +75,10 @@ def main() -> None:
     save_webp(sq.resize((400, 400), Image.LANCZOS), "emblem-400.webp")
     for size, name in [(32, "favicon-32.png"), (180, "apple-touch-icon.png"),
                        (192, "icon-192.png"), (512, "icon-512.png")]:
-        sq.resize((size, size), Image.LANCZOS).save(OUT / name, optimize=True)
+        icon = sq.resize((size, size), Image.LANCZOS)
+        if size >= 180:  # 256-colour palette: a quarter of the size, no visible change (checked 2026-12-22)
+            icon = icon.quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE)
+        icon.save(OUT / name, optimize=True)
     sq.resize((48, 48), Image.LANCZOS).save(ROOT / "docs" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 
     # 4) Open Graph share card 1200x630 (shown when the link is shared on WhatsApp etc.).

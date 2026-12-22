@@ -58,7 +58,7 @@ LANGS = {"en": {"prefix": "", "html": "en-IN", "og": "en_IN"},
 DAY_NAMES_MR = {"Mo": "सोम", "Tu": "मंगळ", "We": "बुध", "Th": "गुरु", "Fr": "शुक्र", "Sa": "शनि", "Su": "रवि"}
 MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
 UI_EN = {
-    "skip": "Skip to content", "menu": "Menu", "nav_aria": "Main", "home_aria": "home",
+    "skip": "Skip to content", "menu": "Menu", "close": "Close", "nav_aria": "Main", "home_aria": "home",
     "wa_float_aria": "Chat with the clinic on WhatsApp", "quick_contact": "Quick contact",
     "call": "Call", "whatsapp": "WhatsApp", "directions": "Directions", "chat_on_whatsapp": "Chat on WhatsApp",
     "call_phone": "Call {phone}", "google_reviews": "Google reviews", "read_patients_say": "Read what patients say",
@@ -68,7 +68,7 @@ UI_EN = {
     "learn_more": "Learn more", "pub_chapter": "Book chapter", "pub_journal": "Journal article", "pub_book": " (book)",
     "read_article": "Read article", "reg_no": "Reg. No.", "email_fallback": "via WhatsApp or phone",
     "nav_home": "Home", "nav_about": "About", "nav_areas": "Areas of Care", "nav_children": "Children & Teens",
-    "nav_resources": "Patient Resources", "nav_contact": "Contact", "crumb_home": "Home", "crumb_aria": "Breadcrumb",
+    "nav_resources": "Patient Resources", "nav_online": "Online Consultation", "nav_contact": "Contact", "crumb_home": "Home", "crumb_aria": "Breadcrumb",
     "f_online": "Online consultation", "f_areas": "Areas of care", "f_resources": "Patient resources", "f_res_link": "Health checks &amp; guides",
     "f_contact": "Contact",
     "f_disclaimer": 'This website provides general health information and is not a substitute for a consultation. In an emergency, call <a href="tel:112">112</a> or go to the nearest hospital.',
@@ -201,6 +201,7 @@ ICONS = {
     "clock": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     "star": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "close": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic ic-close"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     "menu": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     "id": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.2 1.7-2 3-2s2.4.8 3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     "hospital": '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M12 7v6M9 10h6M10 21v-4h4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -800,7 +801,7 @@ def page_ld(site: Site, page: dict) -> list:
 
 # ---------------------------------------------------------------- layout
 NAV = [("nav_home", "/"), ("nav_about", "/about/"), ("nav_areas", "/conditions/"), ("nav_children", "/paediatric-endocrinology/"),
-       ("nav_resources", "/resources/"), ("nav_contact", "/contact/")]
+       ("nav_resources", "/resources/"), ("nav_online", "/online-consultation/"), ("nav_contact", "/contact/")]
 
 
 def nav_html(site: Site, page: dict) -> str:
@@ -813,7 +814,8 @@ def nav_html(site: Site, page: dict) -> str:
             continue  # never link the menu to a missing or unpublished page
         cur = page["path"] == href or (href != home and page["path"].startswith(href))
         attr = ' aria-current="page"' if cur else ""
-        items += f'<li><a href="{href}"{attr}>{esc(site.t(key))}</a></li>'
+        li = ' class="nav-home"' if href == home else ""  # desktop hides Home (the logo links home) to make room
+        items += f'<li{li}><a href="{href}"{attr}>{esc(site.t(key))}</a></li>'
     return items
 
 
@@ -1044,7 +1046,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
   <div class="wrap header-in">
     <a class="brand" href="{site.link("/")}" aria-label="{esc(d["brand"])}: {esc(site.t("home_aria"))}"><picture><source srcset="/assets/img/logo-header-dark.webp" media="screen and (prefers-color-scheme: dark)"><img src="/assets/img/logo-header.webp" width="259" height="56" alt="{esc(d["brand"])}"></picture></a>
     {switch}
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">{ICONS["menu"]}<span>{esc(site.t("menu"))}</span></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-close="{esc(site.t("close"))}">{ICONS["menu"]}{ICONS["close"]}<span>{esc(site.t("menu"))}</span></button>
     <nav id="site-nav" class="site-nav" aria-label="{esc(site.t("nav_aria"))}">
       <ul>{nav_html(site, page)}</ul>
       {btn_whatsapp(site, site.t("whatsapp"), "btn-sm nav-wa")}

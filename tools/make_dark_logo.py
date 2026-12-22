@@ -71,6 +71,11 @@ def resize(im, size):
 
 
 def save(im, name):
+    # Snap nearly clear and nearly solid pixels: the soft cut-out leaves JPEG speckle in the transparency, which
+    # doubled the file size. The change is invisible on the dark page (checked 2026-12-22).
+    a = np.asarray(im.getchannel("A")).copy()
+    a[a < 16], a[a > 240] = 0, 255
+    im.putalpha(Image.fromarray(a))
     im.save(OUT / name, "WEBP", quality=88, alpha_quality=100, method=6)
     print(f"{name}: {im.size}, {(OUT / name).stat().st_size // 1024} KB")
 

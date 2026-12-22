@@ -19,6 +19,7 @@
     lowMsg: "30 पेक्षा कमी स्कोअर म्हणजे सध्या कमी धोका. सक्रिय राहणे आणि कंबरेचा घेर निरोगी ठेवणे यांमुळे धोका कमी राहतो. वय वाढेल तसे नियमित तपासण्या तरीही आवश्यक आहेत.",
     idrsNote: "हा स्कोअर धोक्याचा अंदाज देतो. तो मधुमेहाचे निदान करत नाही.",
     bmiRange: "कृपया 100 ते 230 सेमी दरम्यान उंची आणि 25 ते 300 किलो दरम्यान वजन भरा.",
+    waistRange: "कृपया कंबरेचा घेर 40 ते 200 सेमी दरम्यान भरा, किंवा तो रिकामा ठेवा.",
     under: "निरोगी मर्यादेपेक्षा कमी (कमी वजन)", healthy: "भारतीयांसाठी निरोगी मर्यादेत",
     over: "भारतीयांसाठी जास्त वजनाच्या मर्यादेत", obese: "भारतीयांसाठी स्थूलतेच्या मर्यादेत",
     bmiIs: function (r, c) { return "तुमचा BMI " + r + " आहे, जो " + c + " आहे."; },
@@ -43,6 +44,7 @@
     lowMsg: "A score below 30 means a low risk at present. Staying active and keeping a healthy waist size help keep it low. Regular check-ups are still advised as you get older.",
     idrsNote: "This score estimates risk. It does not diagnose diabetes.",
     bmiRange: "Please enter a height between 100 and 230 cm and a weight between 25 and 300 kg.",
+    waistRange: "Please enter a waist size between 40 and 200 cm, or leave it blank.",
     under: "below the healthy range (underweight)", healthy: "in the healthy range for Asian Indians",
     over: "in the overweight range for Asian Indians", obese: "in the obesity range for Asian Indians",
     bmiIs: function (r, c) { return "Your BMI is " + r + ", which is " + c + "."; },
@@ -60,6 +62,31 @@
     gluTitle: function (g, v) { return "Average glucose " + g + " mg/dL ≈ HbA1c " + v + "%"; }
   };
 
+  /* The calculations, kept apart from the forms so tools/test_tools.py can check them with known answers. */
+  /* Round to dp places after trimming binary noise, so 28.7 x 6 - 46.7 (125.4999...) gives 126 like the ADAG table */
+  function round(x, dp) { var f = Math.pow(10, dp || 0); return Math.round(Number((x * f).toFixed(6))) / f; }
+  var calc = {
+    /* IDRS total -> level: below 30 low, 30 to 50 moderate, 60 or more high */
+    idrsLevel: function (total) { return total >= 60 ? "high" : total >= 30 ? "medium" : "low"; },
+    bmi: function (cm, kg) { return kg / Math.pow(cm / 100, 2); },
+    /* Asian Indian BMI cut-offs: 18.5, 23, 25 */
+    bmiLevel: function (b) { return b < 18.5 ? "under" : b < 23 ? "healthy" : b < 25 ? "over" : "obese"; },
+    /* Asian Indian waist limits: 80 cm women, 90 cm men */
+    waistLimit: function (sex) { return sex === "f" ? 80 : 90; },
+    heightOk: function (cm) { return cm >= 100 && cm <= 230; },
+    weightOk: function (kg) { return kg >= 25 && kg <= 300; },
+    waistOk: function (cm) { return cm >= 40 && cm <= 200; },
+    /* ADAG: eAG mg/dL = 28.7 x HbA1c - 46.7; mmol/L = 1.59 x HbA1c - 2.59 */
+    eagMg: function (a1c) { return round(28.7 * a1c - 46.7); },
+    eagMmol: function (a1c) { return round(1.59 * a1c - 2.59, 1); },
+    a1cFromMg: function (mg) { return round((mg + 46.7) / 28.7, 1); },
+    a1cOk: function (v) { return v >= 4 && v <= 18; },
+    glucoseOk: function (mg) { return mg >= 50 && mg <= 450; },
+    /* HbA1c bands: below 5.7 normal, 5.7 to 6.4 prediabetes, 6.5 or more diabetes */
+    a1cLevel: function (v) { return v < 5.7 ? "low" : v < 6.5 ? "medium" : "high"; }
+  };
+  window.ClinicTools = calc;
+
   /* 1. Indian Diabetes Risk Score (Mohan V et al., J Assoc Physicians India 2005) */
   var idrs = $("#idrs-form");
   if (idrs) {
@@ -71,14 +98,8 @@
         if (!c) { missing = true; } else { total += parseInt(c.value, 10); }
       });
       if (missing) { show(box, "info", T.allFour, ""); return; }
-      var level, title, msg;
-      if (total >= 60) {
-        level = "high"; title = T.score(total, T.high); msg = T.highMsg;
-      } else if (total >= 30) {
-        level = "medium"; title = T.score(total, T.medium); msg = T.medMsg;
-      } else {
-        level = "low"; title = T.score(total, T.low); msg = T.lowMsg;
-      }
+      var level = calc.idrsLevel(total);
+      var title = T.score(total, T[level]), msg = { high: T.highMsg, medium: T.medMsg, low: T.lowMsg }[level];
       show(box, level, title, "<p>" + msg + "</p><p class=\"note\">" + T.idrsNote + "</p>");
       box.focus();
     });
@@ -92,19 +113,20 @@
       var box = $("#bmi-result");
       var h = num($("#bmi-height")), w = num($("#bmi-weight")), waist = num($("#bmi-waist"));
       var sex = bmi.querySelector("input[name=sex]:checked");
-      if (!(h >= 100 && h <= 230) || !(w >= 25 && w <= 300)) {
+      if (!calc.heightOk(h) || !calc.weightOk(w)) {
         show(box, "info", T.bmiRange, ""); return;
       }
-      var b = w / Math.pow(h / 100, 2), r = Math.round(b * 10) / 10, cat, level;
-      if (b < 18.5) { cat = T.under; level = "medium"; }
-      else if (b < 23) { cat = T.healthy; level = "low"; }
-      else if (b < 25) { cat = T.over; level = "medium"; }
-      else { cat = T.obese; level = "high"; }
-      var html = "<p>" + T.bmiIs(r, cat) + "</p>";
-      if (isFinite(waist) && waist > 0) {
+      var hasWaist = String($("#bmi-waist").value).trim() !== "";
+      if (hasWaist && !calc.waistOk(waist)) {
+        show(box, "info", T.waistRange, ""); return;
+      }
+      var b = calc.bmi(h, w), r = Math.round(b * 10) / 10, cat = calc.bmiLevel(b);
+      var level = { under: "medium", healthy: "low", over: "medium", obese: "high" }[cat];
+      var html = "<p>" + T.bmiIs(r, T[cat]) + "</p>";
+      if (hasWaist) {
         if (!sex) { html += "<p>" + T.pickSex + "</p>"; }
         else {
-          var limit = sex.value === "f" ? 80 : 90;
+          var limit = calc.waistLimit(sex.value);
           if (waist >= limit) {
             html += "<p>" + T.waistHigh(waist, limit) + "</p>";
             if (level === "low") { level = "medium"; }
@@ -124,21 +146,20 @@
   if (a1c) {
     var aIn = $("#a1c-value"), gIn = $("#a1c-glucose"), box = $("#a1c-result");
     function band(v) {
-      if (v < 5.7) { return ["low", T.a1cLow]; }
-      if (v < 6.5) { return ["medium", T.a1cMid]; }
-      return ["high", T.a1cHigh];
+      var l = calc.a1cLevel(v);
+      return [l, { low: T.a1cLow, medium: T.a1cMid, high: T.a1cHigh }[l]];
     }
     function fromA1c() {
       var v = num(aIn);
-      if (!(v >= 4 && v <= 18)) { show(box, "info", T.a1cRange, ""); return; }
-      var mg = Math.round(28.7 * v - 46.7), mmol = Math.round((1.59 * v - 2.59) * 10) / 10, b = band(v);
+      if (!calc.a1cOk(v)) { show(box, "info", T.a1cRange, ""); return; }
+      var mg = calc.eagMg(v), mmol = calc.eagMmol(v), b = band(v);
       gIn.value = mg;
       show(box, b[0], T.a1cTitle(v, mg, mmol), "<p>" + b[1] + "</p>");
     }
     function fromGlucose() {
       var g = num(gIn);
-      if (!(g >= 50 && g <= 450)) { show(box, "info", T.gluRange, ""); return; }
-      var v = Math.round(((g + 46.7) / 28.7) * 10) / 10, b = band(v);
+      if (!calc.glucoseOk(g)) { show(box, "info", T.gluRange, ""); return; }
+      var v = calc.a1cFromMg(g), b = band(v);
       aIn.value = v;
       show(box, b[0], T.gluTitle(g, v), "<p>" + b[1] + "</p>");
     }
