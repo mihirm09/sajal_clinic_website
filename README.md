@@ -46,5 +46,5 @@ Image tools need Pillow (and numpy for the dark logo), installed in the git-igno
 ## Other folders
 These are working material, not part of the website:
 - `front-office/`: WhatsApp review message and QR card, WhatsApp Business setup guide
-- `google-posts/`: weekly Google Business Profile posts
+- `google-posts/`: Google Business Profile posts (paused 22 Dec 2026)
 - `videos/`: scripts for the clinic's short videos

@@ -1,5 +1,7 @@
 # Google Business Profile: weekly posts
 
+> **Paused 22 Dec 2026** (decision): no posts went out. Weekly was too often, nobody owned the task, and the value was unclear. Effort goes to Google reviews and profile photos instead. Everything below stays ready; if posts restart, use one named owner and post every other week.
+
 A 12-week plan (7 Dec 2026 to 22 Feb 2027) to keep the profile active. One post every Monday.
 
 - **How to publish:** [steps-to-publish.md](steps-to-publish.md)
