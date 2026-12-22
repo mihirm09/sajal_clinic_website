@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0   # full history: a new page's first sitemap date comes from git
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.9"   # the oldest version tools/build.py supports
+          python-version: "3.12"   # 3.9 is no longer offered by GitHub; local builds still run on 3.9
       - name: Build
         run: python3 tools/build.py
       - name: Check
