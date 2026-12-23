@@ -1,0 +1,102 @@
+/* English homepage: hormone map, diabetes risk check, WhatsApp message, clinic hours.
+   Nothing is stored or sent. The risk levels come from tools.js (ClinicTools.idrsLevel), loaded before this file. */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function text(id, s) { $(id).textContent = s; }
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  /* Kept apart from the page so tools/test_tools.py can check them with known answers. */
+  var home = {
+    /* The hours panel. week: Sunday first, null when closed (from site.json, written into the page by the build).
+       Always India time (UTC+5:30), whatever the visitor's device says. */
+    now: function (week, ms) {
+      var t = new Date(ms + 19800000), d = t.getUTCDay(), m = t.getUTCHours() * 60 + t.getUTCMinutes(), h = week[d];
+      if (h && m < h.closes) {
+        var open = m >= h.opens;
+        return { day: d, label: h.online ? "Online appointments today" : open ? "Pimpri clinic, open now" : "Pimpri clinic today",
+                 time: open ? "Until " + h.until : h.text };
+      }
+      for (var i = 1; i <= 7; i++) {
+        var n = (d + i) % 7;
+        if (week[n]) {
+          return { day: d, label: week[n].online ? "Next: online appointments" : "Pimpri clinic, next open", time: DAYS[n] + ", " + week[n].text };
+        }
+      }
+      return null;
+    },
+    message: function (who, what, where) {
+      return "Hello Dr Sajal, I would like " + (where === "video" ? "a Thursday video consultation" : "an appointment at the Pimpri clinic") +
+        " for " + who + ", about " + what + ". Please let me know the available times.";
+    }
+  };
+  window.ClinicHome = home;
+
+  function chosen(form, name) { var c = form.querySelector("input[name=" + name + "]:checked"); return c ? c.value : null; }
+
+  /* Hormone map */
+  var pick = $("pick"), map = $("gland-map");
+  if (pick && map) {
+    var show = function (g) {
+      all("button", pick).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-g") === g ? "true" : "false"); });
+      all("#gland-map .g, #glands .hx-gland").forEach(function (e) { e.classList.toggle("on", e.getAttribute("data-g") === g); });
+    };
+    pick.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { show(b.getAttribute("data-g")); } });
+    map.addEventListener("click", function (e) { var g = e.target.closest(".g"); if (g) { show(g.getAttribute("data-g")); } });
+  }
+
+  /* Diabetes risk check: the points are the radio values in the page */
+  var risk = $("risk");
+  if (risk && window.ClinicTools) {
+    var LEVEL = {
+      low: ["Low risk", "Staying active and keeping a healthy waist size help keep it low. Regular check-ups are still advised as you get older."],
+      medium: ["Moderate risk", "A blood sugar test and healthy changes to weight, food and activity are worth discussing with a doctor."],
+      high: ["High risk", "This means a high chance of having or developing type 2 diabetes. A blood sugar test (fasting sugar or HbA1c) is recommended soon. Please discuss this with a doctor."]
+    };
+    var score = function () {
+      var v = ["age", "waist", "activity", "family"].map(function (n) { return chosen(risk, n); }).filter(function (x) { return x !== null; });
+      if (v.length < 4) { text("risk-text", v.length + " of 4 answered."); return; }
+      var total = v.reduce(function (a, b) { return a + parseInt(b, 10); }, 0), l = LEVEL[window.ClinicTools.idrsLevel(total)];
+      text("risk-num", total); text("risk-level", l[0]); text("risk-text", l[1]);
+      $("risk-pin").hidden = false; $("risk-pin").style.left = total + "%";
+    };
+    risk.addEventListener("change", score);
+    risk.addEventListener("submit", function (e) { e.preventDefault(); });
+    score();
+  }
+
+  /* WhatsApp message */
+  var ask = $("ask");
+  if (ask) {
+    var base = $("ask-go").getAttribute("href").split("?")[0];
+    var write = function () {
+      var where = chosen(ask, "where"), hospital = where === "hospital";
+      var msg = home.message(chosen(ask, "who"), chosen(ask, "what"), where);
+      $("ask-wa").hidden = hospital; $("ask-call").hidden = !hospital;
+      text("ask-msg", msg);
+      $("ask-go").href = base + "?text=" + encodeURIComponent(msg);
+    };
+    ask.addEventListener("change", write);
+    ask.addEventListener("submit", function (e) { e.preventDefault(); });
+    write();
+  }
+
+  /* Clinic hours: today's row and the panel on the portrait */
+  var week = $("week");
+  if (week) {
+    var hours = JSON.parse(week.getAttribute("data-hours"));
+    var tick = function () {
+      var n = home.now(hours, Date.now());
+      if (!n) { return; }
+      all("li", week).forEach(function (li) {
+        var on = li.getAttribute("data-day") === String(n.day);
+        li.classList.toggle("on", on);
+        if (on) { li.setAttribute("aria-current", "date"); } else { li.removeAttribute("aria-current"); }
+      });
+      $("now").querySelector("span").textContent = n.label;
+      $("now").querySelector("b").textContent = n.time;
+    };
+    tick();
+    setInterval(tick, 60000);
+  }
+})();

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Known-answer tests for the Patient Resources health checks (docs/assets/js/tools.js).
+"""Known-answer tests for the Patient Resources health checks (docs/assets/js/tools.js) and the English homepage
+(docs/assets/js/home.js: risk check, WhatsApp message, clinic hours panel). Run tools/build.py first.
 
-Runs the real tools.js in headless Chrome, so a later edit that breaks a formula, a cut-off or a range check
+Runs the real scripts in headless Chrome, so a later edit that breaks a formula, a cut-off or a range check
 fails here (and in the push check) instead of going live. Stdlib only.
 
     python3 tools/test_tools.py          # set CHROME=/path/to/chrome if Chrome is not found
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,6 +17,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_JS = ROOT / "docs" / "assets" / "js" / "tools.js"
+HOME_JS = ROOT / "docs" / "assets" / "js" / "home.js"
+HOME_PAGE = ROOT / "docs" / "index.html"
+IDRS_PAGE = ROOT / "docs" / "resources" / "diabetes-risk-check" / "index.html"
+# Indian Diabetes Risk Score points, in the order the choices are shown. Both risk-check forms must match.
+IDRS = {"age": [0, 20, 30], "waist": [0, 10, 20], "activity": [0, 10, 20, 30], "family": [0, 10, 20]}
 
 # (expression on window.ClinicTools as C, expected value). Sources: IDRS (Mohan 2005), WHO Asian BMI cut-offs,
 # IDF/ICMR Asian Indian waist limits, ADAG eAG formula. Edge values sit exactly on each cut-off.
@@ -32,6 +39,19 @@ CASES = [
     ("C.a1cFromMg(154)", 7), ("C.a1cFromMg(126)", 6), ("C.a1cFromMg(240)", 10),
     ("C.a1cLevel(5.6)", "low"), ("C.a1cLevel(5.7)", "medium"), ("C.a1cLevel(6.4)", "medium"),
     ("C.a1cLevel(6.5)", "high"),
+    # Homepage hours panel (H.now) on a fixed test week, not the live timings: Thu online only, Sun closed. Times are UTC.
+    ("now('2026-12-23T12:30Z')", "Pimpri clinic, open now|Until 7 pm"),            # Wed 6 pm in India
+    ("now('2026-12-23T04:30Z')", "Pimpri clinic today|5:30 to 7 pm"),              # Wed 10 am
+    ("now('2026-12-23T19:00Z')", "Online appointments today|5 to 7 pm"),           # already Thu 00:30 in India
+    ("now('2026-12-24T12:00Z')", "Online appointments today|Until 7 pm"),          # Thu 5:30 pm
+    ("now('2026-12-24T13:30Z')", "Pimpri clinic, next open|Friday, 5:30 to 7 pm"),  # Thu 7 pm exactly
+    ("now('2026-12-26T14:00Z')", "Pimpri clinic, next open|Monday, 5:30 to 7 pm"),  # Sat 7:30 pm
+    ("now('2026-12-27T06:30Z')", "Pimpri clinic, next open|Monday, 5:30 to 7 pm"),  # Sun
+    ("H.message('myself', 'diabetes', 'clinic')", "Hello Dr Sajal, I would like an appointment at the Pimpri clinic for myself, about diabetes. Please let me know the available times."),  # noqa: E501
+    ("H.message('my child', 'thyroid', 'video')", "Hello Dr Sajal, I would like a Thursday video consultation for my child, about thyroid. Please let me know the available times."),  # noqa: E501
+    # Homepage risk check, on the real form: nothing until all four are answered, then the score follows each change.
+    ("pick('age', 20), pick('waist', 10), pick('activity', 20)", "\u2013|Answer all four to see your score"),
+    ("pick('family', 10)", "60|High risk"), ("pick('age', 0)", "40|Moderate risk"), ("pick('activity', 0)", "20|Low risk"),
     ("C.a1cOk(3.9)", False), ("C.a1cOk(18)", True), ("C.glucoseOk(49)", False), ("C.glucoseOk(450)", True),
 ]
 
@@ -50,9 +70,17 @@ PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><body>
 <form id="bmi-form"><input id="bmi-height"><input id="bmi-weight"><input id="bmi-waist">
 <input type="radio" name="sex" value="f" id="sf"><input type="radio" name="sex" value="m" id="sm"></form>
 <div id="bmi-result" hidden tabindex="-1"></div><pre id="out"></pre>
-<script src="TOOLS_JS"></script>
+RISK_FORM<p id="risk-num">\u2013</p><p id="risk-level">Answer all four to see your score</p><p id="risk-text"></p><b id="risk-pin" hidden></b>
+<script src="TOOLS_JS"></script><script src="HOME_JS"></script>
 <script>
-var C = window.ClinicTools, out = [], fails = 0;
+var C = window.ClinicTools, H = window.ClinicHome, out = [], fails = 0;
+function day(o, c, text, online) { return { opens: o, closes: c, online: !!online, text: text, until: "7 pm" }; }
+var wd = day(1050, 1140, "5:30 to 7 pm"), WEEK = [null, wd, wd, wd, day(1020, 1140, "5 to 7 pm", true), wd, day(990, 1140, "4:30 to 7 pm")];
+function now(iso) { var n = H.now(WEEK, Date.parse(iso)); return n.label + "|" + n.time; }
+function pick(name, v) {
+  document.querySelector("#risk input[name=" + name + "][value='" + v + "']").click();
+  return document.getElementById("risk-num").textContent + "|" + document.getElementById("risk-level").textContent;
+}
 function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 CASES.forEach(function (c) {
   var got; try { got = eval(c[0]); } catch (e) { got = "error: " + e.message; }
@@ -84,12 +112,24 @@ def find_chrome():
     sys.exit("Chrome not found: set CHROME=/path/to/chrome")
 
 
+def idrs_points(page):
+    """{question: [points]} for the radio buttons of a built page's risk check."""
+    text = page.read_text(encoding="utf-8")
+    return {n: [int(v) for v in re.findall(r'<input type="radio" name="%s" value="(\d+)"' % n, text)] for n in IDRS}
+
+
 def main():
     import json
+    for page in (HOME_PAGE, IDRS_PAGE):
+        if idrs_points(page) != IDRS:
+            sys.exit("FAIL %s: risk-check points %s, expected %s" % (page.relative_to(ROOT), idrs_points(page), IDRS))
+    form = re.search(r'<form id="risk".*?</form>', HOME_PAGE.read_text(encoding="utf-8"), re.S)
+    if not form:
+        sys.exit("FAIL docs/index.html has no risk-check form")
     py = lambda v: json.dumps(v)
     cases_js = "[" + ",".join("[%s,%s]" % (py(e), py(v)) for e, v in CASES) + "]"
     forms_js = "[" + ",".join(py(list(c)) for c in FORM_CASES) + "]"
-    html = (PAGE.replace("TOOLS_JS", TOOLS_JS.as_uri())
+    html = (PAGE.replace("TOOLS_JS", TOOLS_JS.as_uri()).replace("HOME_JS", HOME_JS.as_uri()).replace("RISK_FORM", form.group(0))
             .replace("CASES.forEach", "var CASES = %s, FORM_CASES = %s;\nCASES.forEach" % (cases_js, forms_js), 1))
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp) / "test.html"

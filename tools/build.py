@@ -349,8 +349,14 @@ def wa_link(site: Site, page: dict) -> str:
     return f"https://wa.me/91{wa}?text={quote(msg)}"
 
 
-def action_bar(site: Site) -> str:
-    """Phone-only bar fixed to the bottom of the screen: Call, WhatsApp, Directions (Pimpri clinic)."""
+def action_bar(site: Site, page: dict) -> str:
+    """Phone-only bar fixed to the bottom of the screen: Call, WhatsApp, Directions (Pimpri clinic).
+    A page with "action_bar": "#id" gets Call and Appointment instead, the second going to that section."""
+    if page.get("action_bar"):
+        return f"""<nav class="action-bar action-bar-2" aria-label="{esc(site.t("quick_contact"))}">
+  <a href="{esc(site.tel_href)}">{ICONS["phone"]}<span>{esc(site.t("call"))}</span></a>
+  <a class="ab-book" href="{esc(page["action_bar"])}">{ICONS["whatsapp"]}<span>Appointment</span></a>
+</nav>"""
     pim = site.d["locations"][0]
     return f"""<nav class="action-bar" aria-label="{esc(site.t("quick_contact"))}">
   <a href="{esc(site.tel_href)}">{ICONS["phone"]}<span>{esc(site.t("call"))}</span></a>
@@ -367,6 +373,53 @@ def today_hours(site: Site) -> str:
         return ""
     return (f'<p class="today" data-hours="{esc(json.dumps(hours, separators=(",", ":")))}" hidden>'
             f'{ICONS["clock"]}<span></span></p>')
+
+
+def short_range(opens: str, closes: str) -> str:
+    """'5:30 to 7 pm', or '11 am to 1 pm' when the range crosses noon."""
+    a, b = fmt_time(opens), fmt_time(closes)
+    return f"{a[:-3] if a[-2:] == b[-2:] else a} to {b}"
+
+
+def home_week(site: Site) -> str:
+    """English homepage: the Pimpri week as bars, from site.json. home.js marks today and fills the hours panel on the
+    portrait from the same data (data-hours: one entry per weekday, Sunday first, times in minutes)."""
+    def mins(t):
+        h, m = (int(x) for x in t.split(":"))
+        return h * 60 + m
+    by_day = {d: h for h in site.d["locations"][0].get("hours", []) for d in h["days"]}
+    if not by_day:
+        return ""
+    start = min(mins(h["opens"]) for h in by_day.values()) // 60 * 60
+    span = max(mins(h["closes"]) for h in by_day.values()) + 30 - start
+    data, rows = [], ""
+    for day in ["Su"] + DAYS[:6]:
+        h = by_day.get(day)
+        data.append({"opens": mins(h["opens"]), "closes": mins(h["closes"]), "online": bool(h.get("online")),
+                     "text": short_range(h["opens"], h["closes"]), "until": fmt_time(h["closes"])} if h else None)
+    for i, day in enumerate(DAYS):
+        h = data[(i + 1) % 7]
+        # SVG attributes, not style="": the Content-Security-Policy blocks inline styles.
+        bar = (f'<rect class="{"is-online" if h["online"] else "is-clinic"}" x="{(h["opens"] - start) / span * 100:.2f}" y="0" '
+               f'width="{(h["closes"] - h["opens"]) / span * 100:.2f}" height="10"/>') if h else ""
+        online = '<span class="sr-only"> (online appointments only)</span>' if h and h["online"] else ""
+        rows += (f'<li data-day="{(i + 1) % 7}"><span>{DAY_NAMES[day]}</span>'
+                 f'<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">{bar}</svg>'
+                 f'<span>{esc(h["text"]) if h else esc(site.t("closed"))}{online}</span></li>')
+    return f'<ul class="hx-week" id="week" data-hours="{esc(json.dumps(data, separators=(",", ":")))}">{rows}</ul>'
+
+
+def home_training(site: Site) -> str:
+    """English homepage: training and teaching as a dated list, from about.education and about.teaching."""
+    a, rows = site.d.get("about", {}), []
+    for e in a.get("education", []):
+        deg = f'{e["degree"]} ({e["subject"]})' if e.get("subject") else e["degree"]
+        rows.append((e.get("year", ""), deg, f'{e["institution"]}, {e["city"]}'))
+    for t in a.get("teaching", []):
+        since = f', since {t["since"]}' if t.get("since") else ""
+        rows.append((t.get("since", ""), f'{t["role"]}, {t["department"]}', f'{t["institution"]}, {t["city"]}{since}'))
+    return '<ul class="hx-path">' + "".join(
+        f"<li><span>{T(y)}</span><span><b>{T(r)}</b><br>{T(w)}</span></li>" for y, r, w in rows) + "</ul>"
 
 
 def trust_reviews(site: Site) -> str:
@@ -630,6 +683,11 @@ def build_tokens(site: Site, page: dict) -> dict:
         "privacy_gst_app": gst_app_privacy(site),
         "today_hours": today_hours(site), "trust_reviews": trust_reviews(site),
         "hospital_reception": hospital_reception(site),
+        "home_week": home_week(site), "home_training": home_training(site),
+        "home_past_roles": ul([exp_line(e) for e in d.get("about", {}).get("experience", []) if not e.get("current")] + d.get("about", {}).get("research", [])),
+        "pimpri_address": address_lines(d["locations"][0]), "pimpri_maps": esc(maps_link(d["locations"][0])),
+        "hospital_address": address_lines(d["locations"][1]), "hospital_maps": esc(maps_link(d["locations"][1])),
+        "wa_number": "91" + digits10(d["whatsapp_number"]), "google_reviews_url": esc(d["google_reviews_url"]),
         # "updated" in the page meta: the date the page's text last changed (Privacy). Never the build date,
         # or every rebuild would re-date the policy.
         "updated_date": site.date(page["updated"]) if page.get("updated") else "",
@@ -880,8 +938,10 @@ def footer_html(site: Site, page: dict) -> str:
 def faq_html(site: Site, page: dict) -> str:
     if not page.get("faq"):
         return ""
-    items = "".join(f'<details class="faq"><summary>{esc(q)}</summary><div>{a}</div></details>' for q, a in page["faq"])
-    return f'<section class="section faq-sec" aria-labelledby="faq-h"><div class="wrap narrow"><h2 id="faq-h">{esc(site.t("faq"))}</h2>{items}</div></section>'
+    # Optional page settings: "faq_heading" replaces the usual heading, "faq_open" shows the first answer.
+    items = "".join(f'<details class="faq"{" open" if i == 0 and page.get("faq_open") else ""}><summary>{esc(q)}</summary><div>{a}</div></details>'
+                    for i, (q, a) in enumerate(page["faq"]))
+    return f'<section class="section faq-sec" aria-labelledby="faq-h"><div class="wrap narrow"><h2 id="faq-h">{esc(page.get("faq_heading") or site.t("faq"))}</h2>{items}</div></section>'
 
 
 def review_line(site: Site, reviewed: str) -> str:
@@ -1015,6 +1075,12 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
         hreflang = (f'<link rel="alternate" hreflang="en-IN" href="{esc(site.abs(en_p))}">\n'
                     f'<link rel="alternate" hreflang="mr-IN" href="{esc(site.abs(mr_p))}">\n'
                     f'<link rel="alternate" hreflang="x-default" href="{esc(site.abs(en_p))}">')
+    # A page's own stylesheet ("css") and script(s) ("script": one name or a list), after the shared ones.
+    scripts = page.get("script") or []
+    page_js = "\n".join(f'<script src="/assets/js/{esc(s)}?v={file_hash(DOCS / "assets/js" / s)}" defer></script>'
+                        for s in ([scripts] if isinstance(scripts, str) else scripts))
+    page_css = (f'<link rel="stylesheet" href="/assets/css/{esc(page["css"])}?v={file_hash(DOCS / "assets/css" / page["css"])}">\n'
+                if page.get("css") else "")
     other = "en" if lang == "mr" else "mr"
     switch = (f'<a class="lang-switch" href="{alt["path"]}" lang="{LANGS[other]["html"]}" hreflang="{LANGS[other]["html"]}" '
               f'aria-label="{esc(site.t("switch_aria"))}">{esc(site.t("switch_label"))}</a>') if alt_ok else ""
@@ -1048,8 +1114,8 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-{"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' + chr(10) for f in FONT_FILES)}<link rel="stylesheet" href="/assets/css/site.css?v={css_v}">
-{ld}
+{"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' + chr(10) for f in page.get("fonts", FONT_FILES))}<link rel="stylesheet" href="/assets/css/site.css?v={css_v}">
+{page_css}{ld}
 </head>
 <body class="{esc((page.get("body_class", "") + (" is-condition" if "condition" in page else "")).strip())}">
 <a class="skip" href="#main">{esc(site.t("skip"))}</a>
@@ -1071,9 +1137,9 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 </main>
 {footer_html(site, page)}
 <a class="wa-float" href="{esc(site.wa_href)}" target="_blank" rel="noopener" aria-label="{esc(site.t("wa_float_aria"))}">{ICONS["whatsapp"]}</a>
-{action_bar(site)}
+{action_bar(site, page)}
 <script src="/assets/js/site.js?v={js_v}" defer></script>
-{f'<script src="/assets/js/{esc(page["script"])}?v={file_hash(DOCS / "assets/js" / page["script"])}" defer></script>' if page.get("script") else ""}
+{page_js}
 </body>
 </html>
 """
