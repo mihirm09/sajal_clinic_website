@@ -49,7 +49,10 @@ DAY_NAMES = {"Mo": "Mon", "Tu": "Tue", "We": "Wed", "Th": "Thu", "Fr": "Fri", "S
 DAY_SCHEMA = {"Mo": "Monday", "Tu": "Tuesday", "We": "Wednesday", "Th": "Thursday",
               "Fr": "Friday", "Sa": "Saturday", "Su": "Sunday"}
 # Fonts are self-hosted in docs/assets/fonts (Latin subset, variable weight; SIL Open Font License).
-FONT_FILES = ("montserrat-latin.woff2", "cormorant-garamond-latin.woff2")
+# Preloaded fonts and extra stylesheets by language: English pages use the 2026 design (v2.css), the Marathi site does not yet.
+FONT_FILES = {"en": ("mukta-latin-400.woff2", "mukta-latin-600.woff2", "tiro-devanagari-marathi-latin.woff2"),
+              "mr": ("montserrat-latin.woff2", "cormorant-garamond-latin.woff2")}
+EXTRA_CSS = {"en": ["v2.css"], "mr": []}
 
 # ---------------------------------------------------------------- languages
 # English pages live at /, Marathi pages at /mr/ (source: pages/mr/). Every generated piece of text comes from
@@ -1079,8 +1082,8 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
     scripts = page.get("script") or []
     page_js = "\n".join(f'<script src="/assets/js/{esc(s)}?v={file_hash(DOCS / "assets/js" / s)}" defer></script>'
                         for s in ([scripts] if isinstance(scripts, str) else scripts))
-    page_css = (f'<link rel="stylesheet" href="/assets/css/{esc(page["css"])}?v={file_hash(DOCS / "assets/css" / page["css"])}">\n'
-                if page.get("css") else "")
+    page_css = "".join(f'<link rel="stylesheet" href="/assets/css/{esc(c)}?v={file_hash(DOCS / "assets/css" / c)}">\n'
+                       for c in EXTRA_CSS[lang] + ([page["css"]] if page.get("css") else []))
     other = "en" if lang == "mr" else "mr"
     switch = (f'<a class="lang-switch" href="{alt["path"]}" lang="{LANGS[other]["html"]}" hreflang="{LANGS[other]["html"]}" '
               f'aria-label="{esc(site.t("switch_aria"))}">{esc(site.t("switch_label"))}</a>') if alt_ok else ""
@@ -1114,7 +1117,7 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-{"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' + chr(10) for f in page.get("fonts", FONT_FILES))}<link rel="stylesheet" href="/assets/css/site.css?v={css_v}">
+{"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' + chr(10) for f in FONT_FILES[lang])}<link rel="stylesheet" href="/assets/css/site.css?v={css_v}">
 {page_css}{ld}
 </head>
 <body class="{esc((page.get("body_class", "") + (" is-condition" if "condition" in page else "")).strip())}">
