@@ -49,10 +49,10 @@ DAY_NAMES = {"Mo": "Mon", "Tu": "Tue", "We": "Wed", "Th": "Thu", "Fr": "Fri", "S
 DAY_SCHEMA = {"Mo": "Monday", "Tu": "Tuesday", "We": "Wednesday", "Th": "Thursday",
               "Fr": "Friday", "Sa": "Saturday", "Su": "Sunday"}
 # Fonts are self-hosted in docs/assets/fonts (Latin subset, variable weight; SIL Open Font License).
-# Preloaded fonts and extra stylesheets by language: English pages use the 2026 design (v2.css), the Marathi site does not yet.
+# Preloaded fonts and extra stylesheets by language: the 2026 design (v2.css), plus the Devanagari fonts and Marathi sizes.
 FONT_FILES = {"en": ("mukta-latin-400.woff2", "mukta-latin-600.woff2", "tiro-devanagari-marathi-latin.woff2"),
-              "mr": ("montserrat-latin.woff2", "cormorant-garamond-latin.woff2")}
-EXTRA_CSS = {"en": ["v2.css"], "mr": []}
+              "mr": ("mukta-devanagari-400.woff2", "tiro-devanagari-marathi.woff2", "mukta-latin-400.woff2")}
+EXTRA_CSS = {"en": ["v2.css"], "mr": ["v2.css", "mr.css"]}
 
 # ---------------------------------------------------------------- languages
 # English pages live at /, Marathi pages at /mr/ (source: pages/mr/). Every generated piece of text comes from
@@ -62,6 +62,7 @@ LANGS = {"en": {"prefix": "", "html": "en-IN", "og": "en_IN"},
 DAY_NAMES_MR = {"Mo": "सोम", "Tu": "मंगळ", "We": "बुध", "Th": "गुरु", "Fr": "शुक्र", "Sa": "शनि", "Su": "रवि"}
 MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
 UI_EN = {
+    "see_all_hours": "See all hours",
     "skip": "Skip to content", "menu": "Menu", "close": "Close", "nav_aria": "Main", "home_aria": "home",
     "wa_float_aria": "Chat with the clinic on WhatsApp", "quick_contact": "Quick contact",
     "call": "Call", "whatsapp": "WhatsApp", "directions": "Directions", "chat_on_whatsapp": "Chat on WhatsApp",
@@ -369,13 +370,13 @@ def action_bar(site: Site, page: dict) -> str:
 
 
 def today_hours(site: Site) -> str:
-    """Home hero line filled in by site.js with today's Pimpri timings (calculated in India time on the visitor's device)."""
+    """Marathi homepage: today's hours bar (label | time | link), filled in by site.js with today's Pimpri timings (calculated in India time on the visitor's device)."""
     pim = site.d["locations"][0]
     hours = [{"days": h["days"], "opens": h["opens"], "closes": h["closes"], "label": hours_label(site, h)} for h in pim.get("hours", [])]
     if not hours:
         return ""
-    return (f'<p class="today" data-hours="{esc(json.dumps(hours, separators=(",", ":")))}" hidden>'
-            f'{ICONS["clock"]}<span></span></p>')
+    return (f'<p class="today hours-bar" data-hours="{esc(json.dumps(hours, separators=(",", ":")))}" hidden>'
+            f'<span></span><b></b><a href="#loc-h">{esc(site.t("see_all_hours"))}</a></p>')
 
 
 def short_range(opens: str, closes: str) -> str:

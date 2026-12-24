@@ -11,30 +11,21 @@
 -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <div class="hero-id">
-        <picture class="hero-face">
-          <!-- Phones only (the large photo shows from 700px): wider screens get a blank 1-pixel image instead. -->
-          <source media="(min-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-          <img src="/assets/img/dr-sajal-kamat-160.webp" width="160" height="160" alt="" fetchpriority="high">
-        </picture>
-        <p class="eyebrow">{{doctor_name}} · {{doctor_title}}</p>
-      </div>
+    <div class="hero-text">
+      <p class="eyebrow">{{doctor_name}} · {{doctor_title}}</p>
       <h1>मधुमेह, थायरॉईड व हार्मोन तज्ज्ञ <span>पुण्यात</span></h1>
       <p class="lead">मधुमेह (Diabetes), थायरॉईडचे आजार, PMOS (PCOS), वजन, हाडांचे आरोग्य आणि <strong class="hl">प्रौढांमधील इतर हार्मोन (संप्रेरक) विकारांवर</strong>, तसेच <strong class="hl">मुले व किशोरवयीनांमधील वाढ, वयात येणे आणि हार्मोनच्या तक्रारींवर</strong> तज्ज्ञ उपचार. प्रत्येक भेटीत सखोल, विचारपूर्वक तपासणी केली जाते आणि उपचारांचा स्पष्ट आराखडा सोप्या भाषेत समजावून सांगितला जातो, म्हणजे पुढे काय करायचे हे तुम्हाला नेमके कळते.</p>
       <div class="cta-row">{{btn_whatsapp}}{{btn_call}}</div>
-      {{today_hours}}
       <ul class="hero-points">
         <li>मोरेवाडी, पिंपरी (PCMC) येथे खाजगी क्लिनिक</li>
         <li>सह्याद्री सुपर स्पेशालिटी हॉस्पिटल, डेक्कन जिमखाना येथे सल्ला</li>
         <li>क्लिनिकमधील भेटीसाठी फोन किंवा WhatsApp करा</li>
       </ul>
     </div>
-    <picture class="hero-photo">
-      <!-- Hidden on phones (the small round photo sits beside the name): a blank 1-pixel image, so phones do not download it. -->
-      <source media="(max-width: 699px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-      <img src="/assets/img/dr-sajal-kamat-600.webp" srcset="/assets/img/dr-sajal-kamat-600.webp 600w, /assets/img/dr-sajal-kamat-900.webp 900w" sizes="(min-width: 900px) 380px, 300px" width="600" height="600" alt="डॉ. सजल कामत" fetchpriority="high">
-    </picture>
+    <div class="hero-photo">
+      <img src="/assets/img/dr-sajal-kamat-600.webp" srcset="/assets/img/dr-sajal-kamat-600.webp 600w, /assets/img/dr-sajal-kamat-900.webp 900w" sizes="(min-width: 700px) max(45vw, 460px), 100vw" width="600" height="600" alt="डॉ. सजल कामत" fetchpriority="high">
+      {{today_hours}}
+    </div>
   </div>
 </section>
 
@@ -119,7 +110,8 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="visit-h">
+<div class="hx-zari"></div>
+<section class="section visit-dark" aria-labelledby="visit-h">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="visit-h">तुमची भेट</h2>

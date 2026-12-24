@@ -1,0 +1,75 @@
+/* Marathi pages only, loaded after site.css and v2.css: the Devanagari fonts (so English pages never download them),
+   Marathi text sizes, and the 2026 look for the sections only the Marathi homepage still has.
+   Two Mukta files serve four weights, to keep the download small. */
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url("/assets/fonts/mukta-devanagari-400.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Mukta"; font-weight: 500; font-display: swap; src: url("/assets/fonts/mukta-devanagari-400.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url("/assets/fonts/mukta-devanagari-600.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Mukta"; font-weight: 700; font-display: swap; src: url("/assets/fonts/mukta-devanagari-600.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Tiro Devanagari Marathi"; font-weight: 400; font-display: swap; src: url("/assets/fonts/tiro-devanagari-marathi.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+
+/* ---------------------------------------------------------------- text */
+@media screen { html[lang="mr-IN"] body { line-height: 1.7; } }
+html[lang="mr-IN"] h1, html[lang="mr-IN"] h2, html[lang="mr-IN"] h3 { line-height: 1.32; }
+html[lang="mr-IN"] .eyebrow { font-size: 18px; }
+html[lang="mr-IN"] .f-h, html[lang="mr-IN"] .card-sub { font-size: 17px; }
+html[lang="mr-IN"] .crumbs ol, html[lang="mr-IN"] .note, html[lang="mr-IN"] .pub-kind, html[lang="mr-IN"] .hours em, html[lang="mr-IN"] .f-bottom, html[lang="mr-IN"] .badge, html[lang="mr-IN"] .cond-card .badge { font-size: 15px; }
+html[lang="mr-IN"] .cond-card p, html[lang="mr-IN"] .paeds-areas p { font-size: 16px; }
+html[lang="mr-IN"] .f-brand { line-height: 1.35; }
+html[lang="mr-IN"] .tool-result-title { line-height: 1.4; }
+
+/* ---------------------------------------------------------------- homepage */
+.hero { padding: 0; overflow: visible; background: var(--blush); }
+.hero::before, .divider, .trust .ic:first-child, .paeds-band::after, .paeds-list .cond-ic { display: none; }
+.hero-grid { max-width: none; padding: 0; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1fr); }
+.hero-text { display: grid; align-content: center; gap: 20px; padding: clamp(36px, 5vw, 64px) var(--gut); }
+.hero-text > * { margin: 0; }
+.hero h1 { font-size: clamp(34px, 4.2vw, 54px); }
+.hero h1 span { color: inherit; }
+.hero .lead { max-width: 62ch; }
+.hero-points li::before { background: var(--pink-ink); }
+.hero-photo { order: 0; position: relative; width: 100%; max-width: none; aspect-ratio: auto; overflow: visible; border: 0; border-radius: 0; background: #c6cad5; }
+.hero-photo img { height: auto; aspect-ratio: 1 / 1; object-position: 50% 20%; }
+@media (max-width: 699px) { .hero-photo { display: block; } }
+@media (min-width: 700px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) min(45%, 680px); }
+  .hero-text { padding-right: clamp(20px, 4vw, 56px); padding-left: max(var(--gut), calc((100vw - 1200px) / 2)); }
+  .hero-photo { max-width: none; justify-self: stretch; min-height: clamp(460px, 48vw, 660px); }
+  .hero-photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .hero-photo .today { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; }
+}
+.trust { background: none; border-top: 0; }
+.trust ul { gap: 20px 32px; padding: 28px 0; }
+.trust li { align-items: start; font-size: 16px; line-height: 1.5; }
+.trust li strong { font-size: 19px; color: var(--plum); }
+@media (max-width: 759px) { .trust ul { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+.paeds-band .eyebrow { color: #fff; }
+.paeds-band h2 { font-size: clamp(28px, 3.2vw, 38px); }
+.paeds-band { --focus: #fff; }
+.btn-light, .btn-light:hover { color: #8a1249; }
+.btn-light:hover { background: #fde6ee; }
+.paeds-list { gap: 0 32px; }
+html[lang="mr-IN"] .paeds-list li { font-size: 16px; }
+.paeds-list a, .paeds-list a:hover, .paeds-list a:focus-visible { display: block; padding: 14px 0; border: 0; border-top: 1px solid #e27aa8; border-radius: 0; background: none; color: #fff; }
+.paeds-list a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.paeds-list a:focus-visible { outline-color: #fff; }
+.paeds-list strong { font: 400 22px/1.4 var(--serif); }
+
+.center { text-align: left; }
+.cta-center { justify-content: flex-start; }
+/* "Your visit": aubergine with the ribbon, like the appointment section on the English homepage */
+.visit-dark { position: relative; background: var(--aub); color: #f7eaf3; --focus: #ffc247; }
+.visit-dark h2, .visit-dark h3 { color: #fff; }
+.visit-dark .sec-head p { color: #dcc3de; }
+.visit-dark .btn-outline { color: #fff; border-color: rgba(255,255,255,.85); }
+.visit-dark .btn-outline:hover { background: rgba(255,255,255,.12); color: #fff; }
+.steps { gap: 24px clamp(24px, 4vw, 56px); margin: 0; }
+.steps li { padding: 16px 0 0; border: 0; border-top: 1px solid #8d5a96; border-radius: 0; background: none; }
+.steps li::before { display: block; width: auto; height: auto; margin: 0 0 4px; border-radius: 0; background: none; color: #ffb3d1; font: 400 28px/1.2 var(--serif); }
+.steps p { font-size: 16px; color: #dcc3de; }
+.steps a, .steps .hl { color: #fff; }

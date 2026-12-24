@@ -8,9 +8,9 @@ Fonts used on this website, served from this folder:
   Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
 - Noto Serif Devanagari (noto-serif-devanagari.woff2)
   Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
-- Mukta (mukta-latin-400/500/600/700.woff2), English homepage only
+- Mukta (mukta-latin-400/500/600/700.woff2; mukta-devanagari-400/600.woff2 on Marathi pages)
   Copyright The Mukta Project Authors, Ek Type (https://github.com/EkType/Mukta)
-- Tiro Devanagari Marathi (tiro-devanagari-marathi-latin.woff2), English homepage only
+- Tiro Devanagari Marathi (tiro-devanagari-marathi-latin.woff2; tiro-devanagari-marathi.woff2 on Marathi pages)
   Copyright The Tiro Indigo Project Authors, Tiro Typeworks (https://github.com/TiroTypeworks/Indigo)
 
 All six fonts are licensed under the SIL Open Font License, Version 1.1.

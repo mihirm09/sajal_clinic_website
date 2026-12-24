@@ -1,7 +1,7 @@
-/* The December 2026 design for every English page, loaded after site.css (which the Marathi site still uses alone).
+/* The December 2026 design, loaded after site.css on every page (Marathi pages then load mr.css).
    site.css keeps the structure; this file changes its tokens, then the parts whose shape changes.
    Rules: headings in Tiro at weight 400, 4px corners, no shadows, no gradients, no small capital labels.
-   Gold (--gold) means "selected" or "today" only. Not loaded on /mr/ pages (see "css" in tools/build.py). */
+   Gold (--gold) means "selected" or "today" only. */
 @font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url("/assets/fonts/mukta-latin-400.woff2") format("woff2"); }
 @font-face { font-family: "Mukta"; font-weight: 500; font-display: swap; src: url("/assets/fonts/mukta-latin-500.woff2") format("woff2"); }
 @font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url("/assets/fonts/mukta-latin-600.woff2") format("woff2"); }
@@ -174,3 +174,14 @@ main .btn-wa:hover { background: var(--btn-dark); }
 @media (min-width: 900px) { .tint + .section-follow { padding-top: 80px; } }
 @media (min-width: 1000px) { .grid-cond:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
 .loc-info .addr > div { flex: 1; max-width: 420px; }
+
+/* Today's hours on the homepage photo (English and Marathi): label | time | link, three equal parts */
+main .hours-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 0; margin: 0; padding: 14px 0; background: var(--aub); color: #fff; font-size: 16px; font-weight: 400; line-height: 1.3; text-align: center; --focus: #ffc247; }
+main .hours-bar[hidden] { display: none; }
+.hours-bar > * { display: grid; align-content: center; min-height: 36px; padding: 0 clamp(6px, 1.2vw, 16px); text-wrap: balance; }
+.hours-bar > * + * { border-left: 1px solid #8d5a96; }
+.hours-bar b { font: 400 24px/1.2 var(--serif); color: var(--gold); }
+main .hours-bar a { color: #fff; }
+main .hours-bar a:hover { color: var(--gold); }
+@media (max-width: 1020px) { main .hours-bar { padding: 12px 0; font-size: 15px; } .hours-bar b { font-size: 19px; } }
+@media (max-width: 359px), (min-width: 700px) and (max-width: 819px) { main .hours-bar { font-size: 14px; } .hours-bar b { font-size: 17px; } }
