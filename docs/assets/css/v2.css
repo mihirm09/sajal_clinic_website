@@ -54,6 +54,9 @@ main .btn-wa:hover { background: var(--btn-dark); }
 
 /* ---------------------------------------------------------------- header, footer, phone bar */
 @media (min-width: 1200px) { .lang-switch ~ .site-nav li a, .site-nav li a { font-size: 17px; } }
+/* Paithani border: gold and pink triangles. Every full-width aubergine section starts with it, and nothing else:
+   the footer on every page, and the hormone map and appointment sections on the homepage (.hx-zari). */
+.hx-zari, .site-footer::before { content: ""; display: block; height: 16px; background: conic-gradient(from 135deg at 50% 0, var(--gold) 90deg, var(--btn) 0) 0 0 / 24px 16px; }
 .site-footer { color: #dcc3de; font-size: 16px; line-height: 1.6; }
 .f-brand { font: 400 28px/1.2 var(--serif); }
 .f-h { font-size: 17px; color: #fff; }
