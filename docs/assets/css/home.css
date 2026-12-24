@@ -47,9 +47,18 @@
 @media (max-width: 900px) { .hx-creds dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 699px) {
   .hx-hero { grid-template-columns: minmax(0, 1fr); }
-  .hx-pic { min-height: 0; aspect-ratio: 1 / 1; }
+  /* The hours become one bar under the photo (label | time | link), so they never cover the face. */
+  .hx-pic { min-height: 0; }
+  .hx-pic img { position: static; height: auto; aspect-ratio: 1 / 1; }
+  .home-v2 main .hx-now { position: static; max-width: none; display: flex; align-items: center; justify-content: space-between; padding: 12px var(--gut); font-size: 15px; line-height: 1.25; }
+  .hx-now > * + * { margin-left: 10px; padding-left: 10px; border-left: 1px solid #8d5a96; }
+  .hx-now span, .hx-now b { text-wrap: balance; }
+  .hx-now span { flex: 1; }
+  .hx-now b { font-size: 19px; }
+  .hx-now a { white-space: nowrap; }
   .hx-acts .hx-btn { flex: 1 1 100%; }
 }
+@media (max-width: 480px) { .hx-now b { width: min-content; } } /* home.js lets the time break only after the day */
 
 /* Hormone map */
 .hx-map-sec { padding-bottom: 0; }

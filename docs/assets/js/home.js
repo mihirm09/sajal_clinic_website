@@ -94,7 +94,7 @@
         if (on) { li.setAttribute("aria-current", "date"); } else { li.removeAttribute("aria-current"); }
       });
       $("now").querySelector("span").textContent = n.label;
-      $("now").querySelector("b").textContent = n.time;
+      $("now").querySelector("b").textContent = n.time.replace(/([^,]) /g, "$1\u00a0");  // may break only after the day
     };
     tick();
     setInterval(tick, 60000);
