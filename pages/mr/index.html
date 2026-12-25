@@ -8,7 +8,7 @@
   "description": "डॉ. सजल कामत, पुण्यातील अंतःस्रावी ग्रंथी तज्ज्ञ (Endocrinologist): मधुमेह, थायरॉईड, PMOS (PCOS), वजन व हार्मोनचे आजार; प्रौढ, मुले व किशोरवयीन. पिंपरी व डेक्कन.",
   "h1": "पुण्यातील मधुमेह, थायरॉईड व हार्मोन तज्ज्ञ",
   "css": "home.css",
-  "script": "home.js",
+  "script": ["tools.js", "home.js"],
   "action_bar": "#book",
   "faq_open": true,
   "faq": [
@@ -34,7 +34,8 @@
     </div>
     <div class="hero-photo">
       <img src="/assets/img/dr-sajal-kamat-600.webp" srcset="/assets/img/dr-sajal-kamat-600.webp 600w, /assets/img/dr-sajal-kamat-900.webp 900w" sizes="(min-width: 700px) max(45vw, 460px), 100vw" width="600" height="600" alt="डॉ. सजल कामत" fetchpriority="high">
-      {{today_hours}}
+      <!-- home.js replaces the first two parts with open now, today's hours or the next opening (India time). -->
+      <p class="hours-bar" id="now"><span>पिंपरी क्लिनिक</span><b>क्लिनिकच्या वेळा</b><a href="#visit">सर्व वेळा</a></p>
     </div>
   </div>
 </section>
@@ -124,7 +125,7 @@
 </section>
 </div>
 
-<section class="section tint" aria-labelledby="cond-h">
+<section class="section" aria-labelledby="cond-h">
   <div class="wrap">
     <div class="sec-head">
       <p class="divider" aria-hidden="true"><span></span></p>
@@ -134,6 +135,61 @@
     {{conditions_grid}}
   </div>
 </section>
+
+<div class="hx-part">
+<section class="hx-band hx-check-sec" id="check" aria-labelledby="check-h">
+  <div class="hx-intro">
+    <h2 id="check-h">चार प्रश्नांत मधुमेहाचा धोका तपासा</h2>
+    <p>इंडियन डायबेटीस रिस्क स्कोअरवर आधारित. तुमची उत्तरे तुमच्याच उपकरणावर राहतात.</p>
+  </div>
+  <div class="hx-check">
+    <!-- Same questions and points as /mr/resources/diabetes-risk-check/ (tools/test_tools.py compares the points). -->
+    <form id="risk" autocomplete="off">
+      <fieldset>
+        <legend>तुमचे वय</legend>
+        <div class="hx-opts">
+          <label><input type="radio" name="age" value="0"><span>35 पेक्षा कमी</span></label>
+          <label><input type="radio" name="age" value="20"><span>35 ते 49</span></label>
+          <label><input type="radio" name="age" value="30"><span>50 किंवा अधिक</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>तुमच्या कंबरेचा घेर</legend>
+        <div class="hx-opts">
+          <label><input type="radio" name="waist" value="0"><span>स्त्रिया: 80 सेमी पेक्षा कमी · पुरुष: 90 सेमी पेक्षा कमी</span></label>
+          <label><input type="radio" name="waist" value="10"><span>स्त्रिया: 80 ते 89 सेमी · पुरुष: 90 ते 99 सेमी</span></label>
+          <label><input type="radio" name="waist" value="20"><span>स्त्रिया: 90 सेमी किंवा अधिक · पुरुष: 100 सेमी किंवा अधिक</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>तुमची शारीरिक हालचाल</legend>
+        <div class="hx-opts">
+          <label><input type="radio" name="activity" value="0"><span>नियमित जोरदार व्यायाम, किंवा अंगमेहनतीचे काम</span></label>
+          <label><input type="radio" name="activity" value="10"><span>नियमित मध्यम व्यायाम, किंवा मध्यम हालचालीचे काम</span></label>
+          <label><input type="radio" name="activity" value="20"><span>फक्त हलका व्यायाम किंवा हलक्या हालचालीचे काम</span></label>
+          <label><input type="radio" name="activity" value="30"><span>व्यायाम नाही, आणि बैठे काम</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>आई-वडिलांना मधुमेह</legend>
+        <div class="hx-opts">
+          <label><input type="radio" name="family" value="0"><span>दोघांनाही नाही</span></label>
+          <label><input type="radio" name="family" value="10"><span>एकाला</span></label>
+          <label><input type="radio" name="family" value="20"><span>दोघांनाही</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="hx-score" aria-live="polite">
+      <p class="hx-num" id="risk-num">–</p>
+      <div class="hx-gauge" aria-hidden="true"><div><i class="g-low"></i>कमी</div><div><i class="g-mid"></i>मध्यम</div><div><i class="g-high"></i>जास्त</div><b id="risk-pin" hidden></b></div>
+      <p class="hx-level" id="risk-level">स्कोअर पाहण्यासाठी चारही प्रश्नांची उत्तरे द्या</p>
+      <p id="risk-text">4 पैकी 0 प्रश्नांची उत्तरे दिली.</p>
+      <p class="hx-small">हा स्कोअर धोक्याचा अंदाज देतो. तो मधुमेहाचे निदान करत नाही.</p>
+    </div>
+    <p class="hx-more"><a href="/resources/bmi-waist-check/">BMI व कंबरेचा घेर</a><a href="/resources/hba1c-calculator/">HbA1c कॅल्क्युलेटर</a><a href="/resources/">रुग्णांसाठी सर्व माहिती</a></p>
+  </div>
+</section>
+</div>
 
 <section class="section paeds-band" aria-labelledby="paeds-h">
   <div class="wrap paeds-grid">
@@ -155,20 +211,34 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="tools-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="tools-h">2 मिनिटांत आरोग्य तपासा</h2>
-      <p>मोफत आणि गोपनीय आरोग्य तपासण्या. तुम्ही भरलेली माहिती कुठेही साठवली किंवा पाठवली जात नाही.</p>
+<div class="hx-part">
+<section class="hx-band hx-about" id="about" aria-labelledby="about-h">
+  <div class="hx-intro">
+    <h2 id="about-h">बेळगावी व कोलकाता येथे प्रशिक्षण, पुण्यात रुग्णसेवा</h2>
+    <p>बहुतेक हार्मोन विकार दीर्घकाळ चालणारे असतात. ते चांगले नियंत्रणात राहण्यासाठी अचूक निदान, रोजच्या दिनक्रमात बसणारा उपचार आराखडा आणि नियमित फॉलो-अप आवश्यक असतो.</p>
+  </div>
+  <div class="hx-cols">
+    <div>
+      <h3>शिक्षण व अध्यापन</h3>
+      {{home_training}}
     </div>
-    <div class="grid grid-cond res-grid">
-      <a class="card cond-card" href="/resources/diabetes-risk-check/"><span class="cond-head"><span class="cond-ic">{{icon_c_drop}}</span></span><h3>मधुमेहाचा धोका तपासा</h3><p>इंडियन डायबेटीस रिस्क स्कोअरवर आधारित चार प्रश्न.</p><span class="more">धोका तपासा {{icon_arrow}}</span></a>
-      <a class="card cond-card" href="/resources/bmi-waist-check/"><span class="cond-head"><span class="cond-ic">{{icon_c_scale}}</span></span><h3>BMI व कंबरेचा घेर</h3><p>भारतीयांसाठी शिफारस केलेल्या मर्यादांनुसार.</p><span class="more">आता तपासा {{icon_arrow}}</span></a>
-      <a class="card cond-card" href="/resources/hba1c-calculator/"><span class="cond-head"><span class="cond-ic">{{icon_c_sensor}}</span></span><h3>HbA1c कॅल्क्युलेटर</h3><p>HbA1c वरून सरासरी साखर, किंवा सरासरी साखरेवरून HbA1c.</p><span class="more">रूपांतर करा {{icon_arrow}}</span></a>
+    <div>
+      <h3>उपचारांचा दृष्टिकोन</h3>
+      <ul class="hx-how">
+        <li><b>आधी समजून घेणे.</b> प्रत्येक भेटीची सुरुवात तुमचा इतिहास, तुमचे रिपोर्ट्स आणि तुमच्यासाठी सर्वात महत्त्वाचे काय आहे, यापासून होते.</li>
+        <li><b>फक्त आवश्यक तपासण्या.</b> प्रत्येक तपासणी एखाद्या ठरावीक प्रश्नाचे उत्तर मिळवण्यासाठीच सुचवली जाते.</li>
+        <li><b>व्यवहार्य जीवनशैली सल्ला.</b> भारतीय आहार व दिनक्रमाला अनुरूप असा आहार, व्यायाम व झोपेबद्दल मार्गदर्शन.</li>
+        <li><b>तुमच्या इतर डॉक्टरांसोबत समन्वय.</b> गरजेनुसार तुमचे फॅमिली फिजिशियन, बालरोगतज्ज्ञ, स्त्रीरोगतज्ज्ञ, हृदयरोगतज्ज्ञ, सर्जन किंवा इतर तज्ज्ञांशी समन्वय.</li>
+      </ul>
     </div>
-    <p class="center mt-md"><a class="btn btn-outline" href="/resources/">रुग्णांसाठी सर्व माहिती</a></p>
+    <div class="hx-wide">
+      <details><summary>पूर्वीचा अनुभव व क्लिनिकल ट्रायल्स</summary>{{home_past_roles}}</details>
+      <details><summary>शोधनिबंध व पुस्तकांतील प्रकरणे</summary>{{about_publications}}</details>
+      <details><summary>व्यावसायिक सदस्यत्व</summary>{{about_memberships}}</details>
+    </div>
   </div>
 </section>
+</div>
 
 <div class="hx-part">
 <div class="hx-zari"></div>
@@ -233,13 +303,27 @@
 </section>
 </div>
 
-<section class="section tint" aria-labelledby="loc-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="loc-h">कुठे भेटावे</h2>
-      <p>पिंपरी-चिंचवड, पुणे आणि जवळपासच्या भागांसाठी: चिंचवड, आकुर्डी, निगडी, भोसरी, वाकड, कोथरूड आणि डेक्कन जिमखाना.</p>
+<div class="hx-part">
+<section class="hx-band" id="visit" aria-labelledby="visit-h">
+  <div class="hx-intro">
+    <h2 id="visit-h">कुठे भेटावे</h2>
+    <p>पिंपरी-चिंचवड, पुणे आणि जवळपासच्या भागांसाठी: चिंचवड, आकुर्डी, निगडी, भोसरी, वाकड, कोथरूड आणि डेक्कन जिमखाना.</p>
+  </div>
+  <div class="hx-places">
+    <div>
+      <h3>डॉ. सजल यांचे क्लिनिक, पिंपरी</h3>
+      <p>{{pimpri_address}}</p>
+      {{home_week}}
+      <p class="hx-key" aria-hidden="true"><span><i class="k-clinic"></i>क्लिनिकमध्ये</span><span><i class="k-online"></i>फक्त ऑनलाइन अपॉइंटमेंट</span></p>
+      <p>भेटीला येण्यापूर्वी कृपया WhatsApp वर संदेश पाठवा किंवा {{phone_link}} वर फोन करा.</p>
+      <p><a class="hx-btn hx-line" target="_blank" rel="noopener" href="{{pimpri_maps}}">क्लिनिकचा मार्ग पाहा</a></p>
     </div>
-    {{locations_cards}}
-    <p class="center mt-md"><a class="btn btn-outline" href="/contact/">नकाशे, वेळा व संपर्क</a></p>
+    <div>
+      <h3>सह्याद्री सुपर स्पेशालिटी हॉस्पिटल, डेक्कन जिमखाना</h3>
+      <p>{{hospital_address}}</p>
+      <p>OPD चे दिवस व वेळ: कृपया हॉस्पिटल रिसेप्शनला {{hospital_reception}} वर फोन करून निश्चित करा.</p>
+      <p><a class="hx-btn hx-line" target="_blank" rel="noopener" href="{{hospital_maps}}">हॉस्पिटलचा मार्ग पाहा</a></p>
+    </div>
   </div>
 </section>
+</div>

@@ -149,9 +149,9 @@
 .hx-wide details { border-top: 1px solid var(--blush-line); }
 .hx-wide summary { padding: 16px 0; font-weight: 600; font-size: 19px; cursor: pointer; }
 :is(.home-v2 main, .hx-part) .hx-wide details > ul { display: grid; gap: 10px; padding-bottom: 18px; }
-.home-v2 .pubs li { padding: 0; border: 0; }
-.home-v2 .pub-kind { font: 600 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
-.home-v2 .pub-venue { font-size: 16px; }
+:is(.home-v2, .hx-part) .pubs li { padding: 0; border: 0; }
+:is(.home-v2, .hx-part) .pub-kind { font: 600 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
+:is(.home-v2, .hx-part) .pub-venue { font-size: 16px; }
 @media (max-width: 760px) { .hx-cols { grid-template-columns: minmax(0, 1fr); } }
 
 /* Appointment message */

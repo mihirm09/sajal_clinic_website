@@ -62,14 +62,13 @@ LANGS = {"en": {"prefix": "", "html": "en-IN", "og": "en_IN"},
 DAY_NAMES_MR = {"Mo": "सोमवार", "Tu": "मंगळवार", "We": "बुधवार", "Th": "गुरुवार", "Fr": "शुक्रवार", "Sa": "शनिवार", "Su": "रविवार"}
 MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
 UI_EN = {
-    "see_all_hours": "See all hours",
     "appointment": "Appointment",
     "gland_map_alt": "Front view of the body showing where the hormone glands sit",
     "skip": "Skip to content", "menu": "Menu", "close": "Close", "nav_aria": "Main", "home_aria": "home",
     "wa_float_aria": "Chat with the clinic on WhatsApp", "quick_contact": "Quick contact",
     "call": "Call", "whatsapp": "WhatsApp", "directions": "Directions", "chat_on_whatsapp": "Chat on WhatsApp",
     "call_phone": "Call {phone}", "google_reviews": "Google reviews", "read_patients_say": "Read what patients say",
-    "closed": "Closed", "get_directions": "Get directions", "hospital_reception": "Hospital reception:",
+    "closed": "Closed", "hospital_reception": "Hospital reception:",
     "view_hospital_profile": "View profile on the hospital website", "call_confirm": "Please call to confirm timings.",
     "map_title": "Map: {name}", "map_of": "Map of {place}", "show_map": "Show map", "loads_maps": "Loads Google Maps.",
     "learn_more": "Learn more", "pub_chapter": "Book chapter", "pub_journal": "Journal article", "pub_book": " (book)",
@@ -371,16 +370,6 @@ def action_bar(site: Site, page: dict) -> str:
 </nav>"""
 
 
-def today_hours(site: Site) -> str:
-    """Marathi homepage: today's hours bar (label | time | link), filled in by site.js with today's Pimpri timings (calculated in India time on the visitor's device)."""
-    pim = site.d["locations"][0]
-    hours = [{"days": h["days"], "opens": h["opens"], "closes": h["closes"], "label": hours_label(site, h)} for h in pim.get("hours", [])]
-    if not hours:
-        return ""
-    return (f'<p class="today hours-bar" data-hours="{esc(json.dumps(hours, separators=(",", ":")))}" hidden>'
-            f'<span></span><b></b><a href="#loc-h">{esc(site.t("see_all_hours"))}</a></p>')
-
-
 def short_range(opens: str, closes: str) -> str:
     """'5:30 to 7 pm', or '11 am to 1 pm' when the range crosses noon."""
     a, b = fmt_time(opens), fmt_time(closes)
@@ -388,7 +377,7 @@ def short_range(opens: str, closes: str) -> str:
 
 
 def home_week(site: Site) -> str:
-    """English homepage: the Pimpri week as bars, from site.json. home.js marks today and fills the hours panel on the
+    """Homepages: the Pimpri week as bars, from site.json. home.js marks today and fills the hours panel on the
     portrait from the same data (data-hours: one entry per weekday, Sunday first, times in minutes)."""
     def mins(t):
         h, m = (int(x) for x in t.split(":"))
@@ -402,22 +391,33 @@ def home_week(site: Site) -> str:
     for day in ["Su"] + DAYS[:6]:
         h = by_day.get(day)
         data.append({"opens": mins(h["opens"]), "closes": mins(h["closes"]), "online": bool(h.get("online")),
-                     "text": short_range(h["opens"], h["closes"]), "until": fmt_time(h["closes"])} if h else None)
+                     "text": time_range(site, h["opens"], h["closes"]) if site.lang == "mr" else short_range(h["opens"], h["closes"]),
+                     "until": day_time(h["closes"]) if site.lang == "mr" else fmt_time(h["closes"])} if h else None)
     for i, day in enumerate(DAYS):
         h = data[(i + 1) % 7]
         # SVG attributes, not style="": the Content-Security-Policy blocks inline styles.
         bar = (f'<rect class="{"is-online" if h["online"] else "is-clinic"}" x="{(h["opens"] - start) / span * 100:.2f}" y="0" '
                f'width="{(h["closes"] - h["opens"]) / span * 100:.2f}" height="10"/>') if h else ""
-        online = '<span class="sr-only"> (online appointments only)</span>' if h and h["online"] else ""
-        rows += (f'<li data-day="{(i + 1) % 7}"><span>{DAY_NAMES[day]}</span>'
+        only = hours_label(site, by_day[day]) if site.lang == "mr" and h else "online appointments only"
+        online = f'<span class="sr-only"> ({esc(only)})</span>' if h and h["online"] else ""
+        name = DAY_NAMES_MR[day] if site.lang == "mr" else DAY_NAMES[day]
+        rows += (f'<li data-day="{(i + 1) % 7}"><span>{name}</span>'
                  f'<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">{bar}</svg>'
                  f'<span>{esc(h["text"]) if h else esc(site.t("closed"))}{online}</span></li>')
     return f'<ul class="hx-week" id="week" data-hours="{esc(json.dumps(data, separators=(",", ":")))}">{rows}</ul>'
 
 
 def home_training(site: Site) -> str:
-    """English homepage: training and teaching as a dated list, from about.education and about.teaching."""
+    """Homepages: training and teaching as a dated list, from about.education and about.teaching."""
     a, rows = site.d.get("about", {}), []
+    if site.lang == "mr":  # i18n/mr.json holds whole lines: "degree — place — year" and "role, department, place (2024 पासून)"
+        for e in site.about("education"):
+            deg, where, year = e.split(" — ")
+            rows.append((year, deg, where))
+        for t in site.about("teaching"):
+            role, dept, where = t.split(", ", 2)
+            rows.append((re.search(r"\d{4}", where).group(0), f"{role}, {dept}", re.sub(r" \((.*)\)$", r", \1", where)))
+        a = {}
     for e in a.get("education", []):
         deg = f'{e["degree"]} ({e["subject"]})' if e.get("subject") else e["degree"]
         rows.append((e.get("year", ""), deg, f'{e["institution"]}, {e["city"]}'))
@@ -458,15 +458,17 @@ def hours_label(site: Site, h: dict) -> str:
     return lab
 
 
+def day_time(t: str) -> str:
+    """Marathi clock time: 'संध्याकाळी 7:00'."""
+    h, m = (int(x) for x in t.split(":"))
+    period = "सकाळी" if h < 12 else "दुपारी" if h < 16 else "संध्याकाळी" if h < 20 else "रात्री"
+    return f"{period} {h % 12 or 12}:{m:02d}"
+
+
 def time_range(site: Site, opens: str, closes: str) -> str:
     if site.lang != "mr":
         return f"{fmt_time(opens)} – {fmt_time(closes)}"
-
-    def part(t):
-        h, m = (int(x) for x in t.split(":"))
-        period = "सकाळी" if h < 12 else "दुपारी" if h < 16 else "संध्याकाळी" if h < 20 else "रात्री"
-        return period, f"{h % 12 or 12}:{m:02d}"
-    (p1, t1), (p2, t2) = part(opens), part(closes)
+    (p1, t1), (p2, t2) = day_time(opens).split(" "), day_time(closes).split(" ")
     return f"{p1} {t1} – {t2}" if p1 == p2 else f"{p1} {t1} – {p2} {t2}"
 
 
@@ -506,21 +508,6 @@ def address_lines(site: Site, loc: dict, short=False) -> str:
 
 def maps_link(loc: dict) -> str:
     return loc.get("maps_url") or ("https://www.google.com/maps/search/?api=1&query=" + quote(loc["maps_query"]))
-
-
-def locations_cards(site: Site) -> str:
-    cards = ""
-    for loc in site.d["locations"]:
-        icon = ICONS["hospital"] if loc["id"] != "pimpri" else ICONS["pin"]
-        cards += f"""
-<article class="card loc-card">
-  <p class="eyebrow">{icon}{T(site.loc(loc, "kind"))}</p>
-  <h3>{T(site.loc(loc, "name"))}</h3>
-  <p class="addr">{address_lines(site, loc)}</p>
-  {hours_html(site, loc)}
-  <p class="card-links"><a href="{esc(maps_link(loc))}" target="_blank" rel="noopener">{esc(site.t("get_directions"))} {ICONS["arrow"]}</a></p>
-</article>"""
-    return f'<div class="grid grid-2">{cards}</div>'
 
 
 def locations_full(site: Site) -> str:
@@ -617,6 +604,14 @@ def exp_line(e: dict) -> str:
     return ", ".join(x for x in (e["role"], e["institution"], e.get("area", ""), e.get("city", ""), e.get("state", "")) if x)
 
 
+def past_roles(site: Site) -> list:
+    """Earlier jobs. The Marathi lines in i18n/mr.json are in the same order as about.experience in site.json."""
+    facts, shown = site.d.get("about", {}).get("experience", []), site.about("experience")
+    if len(facts) != len(shown):
+        sys.exit("ERROR: about.experience in i18n/mr.json and site.json have different lengths")
+    return [exp_line(s) if isinstance(s, dict) else s for e, s in zip(facts, shown) if not e.get("current")]
+
+
 def about_training(site: Site) -> str:
     """About intro sentence(s) built from about.education and about.experience in site.json."""
     if site.lang == "mr":
@@ -694,13 +689,12 @@ def build_tokens(site: Site, page: dict) -> dict:
         "about_publications": publications_html(site),
         "about_memberships": ul(site.about("memberships")),
         "btn_whatsapp": btn_whatsapp(site), "btn_call": btn_call(site), "cta_buttons": cta_buttons(site),
-        "conditions_grid": conditions_grid(site), "locations_cards": locations_cards(site),
-        "locations_full": locations_full(site), "reviews_block": reviews_block(site),
+        "conditions_grid": conditions_grid(site), "locations_full": locations_full(site), "reviews_block": reviews_block(site),
         "privacy_gst_app": gst_app_privacy(site), "gland_map": gland_map(site),
-        "today_hours": today_hours(site), "trust_reviews": trust_reviews(site),
+        "trust_reviews": trust_reviews(site),
         "hospital_reception": hospital_reception(site),
         "home_week": home_week(site), "home_training": home_training(site),
-        "home_past_roles": ul([exp_line(e) for e in d.get("about", {}).get("experience", []) if not e.get("current")] + d.get("about", {}).get("research", [])),
+        "home_past_roles": ul(past_roles(site) + site.about("research")),
         "pimpri_address": address_lines(site, d["locations"][0]), "pimpri_maps": esc(maps_link(d["locations"][0])),
         "hospital_address": address_lines(site, d["locations"][1]), "hospital_maps": esc(maps_link(d["locations"][1])),
         "wa_number": "91" + digits10(d["whatsapp_number"]), "google_reviews_url": esc(d["google_reviews_url"]),

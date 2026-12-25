@@ -19,8 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 TOOLS_JS = ROOT / "docs" / "assets" / "js" / "tools.js"
 HOME_JS = ROOT / "docs" / "assets" / "js" / "home.js"
 HOME_PAGE = ROOT / "docs" / "index.html"
-IDRS_PAGE = ROOT / "docs" / "resources" / "diabetes-risk-check" / "index.html"
-# Indian Diabetes Risk Score points, in the order the choices are shown. Both risk-check forms must match.
+IDRS_PAGES = [HOME_PAGE, ROOT / "docs" / "resources" / "diabetes-risk-check" / "index.html",
+              ROOT / "docs" / "mr" / "index.html", ROOT / "docs" / "mr" / "resources" / "diabetes-risk-check" / "index.html"]
+# Indian Diabetes Risk Score points, in the order the choices are shown. All four risk-check forms must match.
 IDRS = {"age": [0, 20, 30], "waist": [0, 10, 20], "activity": [0, 10, 20, 30], "family": [0, 10, 20]}
 
 # (expression on window.ClinicTools as C, expected value). Sources: IDRS (Mohan 2005), WHO Asian BMI cut-offs,
@@ -47,6 +48,12 @@ CASES = [
     ("now('2026-12-24T13:30Z')", "Pimpri clinic, next open|Friday, 5:30 to 7 pm"),  # Thu 7 pm exactly
     ("now('2026-12-26T14:00Z')", "Pimpri clinic, next open|Monday, 5:30 to 7 pm"),  # Sat 7:30 pm
     ("now('2026-12-27T06:30Z')", "Pimpri clinic, next open|Monday, 5:30 to 7 pm"),  # Sun
+    # The Marathi homepage's words for the same moments (test week times stay in English).
+    ("now('2026-12-23T12:30Z', true)", "पिंपरी क्लिनिक, आता सुरू आहे|7 pm पर्यंत"),
+    ("now('2026-12-23T04:30Z', true)", "पिंपरी क्लिनिक आज|5:30 to 7 pm"),
+    ("now('2026-12-23T19:00Z', true)", "आज: फक्त ऑनलाइन अपॉइंटमेंट|5 to 7 pm"),
+    ("now('2026-12-23T14:00Z', true)", "पुढची ऑनलाइन अपॉइंटमेंट|गुरुवार, 5 to 7 pm"),
+    ("now('2026-12-27T06:30Z', true)", "पिंपरी क्लिनिक, पुढची वेळ|सोमवार, 5:30 to 7 pm"),
     ("H.message('myself', 'diabetes', 'clinic')", "Hello Dr Sajal, I would like an appointment at the Pimpri clinic for myself, about diabetes. Please let me know the available times."),  # noqa: E501
     ("H.message('स्वतःसाठी', 'मधुमेहाबद्दल', 'clinic', true)", "नमस्कार डॉ. सजल, मला स्वतःसाठी मधुमेहाबद्दल पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा."),
     ("H.message('माझ्या मुलासाठी/मुलीसाठी', 'थायरॉईडबद्दल', 'video', true)", "नमस्कार डॉ. सजल, मला माझ्या मुलासाठी/मुलीसाठी थायरॉईडबद्दल गुरुवारी व्हिडिओ सल्ला हवा आहे. कृपया उपलब्ध वेळ कळवा."),
@@ -78,7 +85,7 @@ RISK_FORM<p id="risk-num">\u2013</p><p id="risk-level">Answer all four to see yo
 var C = window.ClinicTools, H = window.ClinicHome, out = [], fails = 0;
 function day(o, c, text, online) { return { opens: o, closes: c, online: !!online, text: text, until: "7 pm" }; }
 var wd = day(1050, 1140, "5:30 to 7 pm"), WEEK = [null, wd, wd, wd, day(1020, 1140, "5 to 7 pm", true), wd, day(990, 1140, "4:30 to 7 pm")];
-function now(iso) { var n = H.now(WEEK, Date.parse(iso)); return n.label + "|" + n.time; }
+function now(iso, mr) { var n = H.now(WEEK, Date.parse(iso), mr); return n.label + "|" + n.time; }
 function pick(name, v) {
   document.querySelector("#risk input[name=" + name + "][value='" + v + "']").click();
   return document.getElementById("risk-num").textContent + "|" + document.getElementById("risk-level").textContent;
@@ -122,7 +129,7 @@ def idrs_points(page):
 
 def main():
     import json
-    for page in (HOME_PAGE, IDRS_PAGE):
+    for page in IDRS_PAGES:
         if idrs_points(page) != IDRS:
             sys.exit("FAIL %s: risk-check points %s, expected %s" % (page.relative_to(ROOT), idrs_points(page), IDRS))
     form = re.search(r'<form id="risk".*?</form>', HOME_PAGE.read_text(encoding="utf-8"), re.S)

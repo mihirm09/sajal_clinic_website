@@ -40,7 +40,7 @@ html[lang="mr-IN"] .tool-result-title { line-height: 1.4; }
   .hero-text { padding-right: clamp(20px, 4vw, 56px); padding-left: max(var(--gut), calc((100vw - 1200px) / 2)); }
   .hero-photo { max-width: none; justify-self: stretch; min-height: clamp(460px, 48vw, 660px); }
   .hero-photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-  .hero-photo .today { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; }
+  .hero-photo .hours-bar { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; }
 }
 .trust { background: none; border-top: 0; }
 .trust ul { gap: 20px 32px; padding: 28px 0; }
@@ -48,9 +48,11 @@ html[lang="mr-IN"] .tool-result-title { line-height: 1.4; }
 .trust li strong { font-size: 19px; color: var(--plum); }
 @media (max-width: 759px) { .trust ul { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
-/* Hormone map and appointment message: the look is in home.css (.hx-part); only Marathi letter sizes here */
+/* Sections shared with the English homepage: the look is in home.css (.hx-part); only Marathi letter sizes here */
 .hx-map-sec h3 { font-size: 32px; }
 html[lang="mr-IN"] .hx-pick button { line-height: 1.4; }
+html[lang="mr-IN"] .hx-week li { grid-template-columns: 74px minmax(0, 1fr) 160px; }
+html[lang="mr-IN"] .hx-gauge { font-size: 15px; }
 
 .paeds-band .eyebrow { color: #fff; }
 .paeds-band h2 { font-size: clamp(28px, 3.2vw, 38px); }

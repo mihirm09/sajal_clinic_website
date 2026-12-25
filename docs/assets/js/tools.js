@@ -85,6 +85,8 @@
     /* HbA1c bands: below 5.7 normal, 5.7 to 6.4 prediabetes, 6.5 or more diabetes */
     a1cLevel: function (v) { return v < 5.7 ? "low" : v < 6.5 ? "medium" : "high"; }
   };
+  /* The result wording above, for the risk check on the Marathi homepage (home.js) */
+  calc.riskText = { low: [T.low, T.lowMsg], medium: [T.medium, T.medMsg], high: [T.high, T.highMsg] };
   window.ClinicTools = calc;
 
   /* 1. Indian Diabetes Risk Score (Mohan V et al., J Assoc Physicians India 2005) */

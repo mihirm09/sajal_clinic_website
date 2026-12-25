@@ -512,8 +512,6 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
 .aside-white { background: var(--surface); }
 
 /* Today's timings line in the Home hero */
-.today { display: flex; gap: 8px; align-items: center; margin: 14px 0 0; font-weight: 600; font-size: .95rem; color: var(--plum); }
-.today .ic { width: 18px; height: 18px; flex: none; }
 
 /* Google reviews inside the trust strip */
 .trust li a { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; text-decoration: none; }
@@ -544,7 +542,6 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
   .cond-card .more { display: none; }
   .cond-card:hover { transform: none; }
 }
-.today[hidden] { display: none; }
 /* About: qualifications line set apart from the introduction */
 .page-hero .lead.quals { font-weight: 600; color: var(--ink); margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 
