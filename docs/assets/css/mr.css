@@ -48,6 +48,14 @@ html[lang="mr-IN"] .tool-result-title { line-height: 1.4; }
 .trust li strong { font-size: 19px; color: var(--plum); }
 @media (max-width: 759px) { .trust ul { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
+/* Hormone map: the shared look is in home.css, whose .home-v2 rules do not reach this page */
+.hx-map-sec h2, .hx-map-sec h3 { margin: 0; color: #fff; }
+.hx-map-sec p { margin: 0; max-width: 66ch; }
+.hx-map-sec ul { margin: 0; padding: 0; list-style: none; }
+.hx-map-sec h3 { font-size: 32px; }
+html[lang="mr-IN"] .hx-pick button { line-height: 1.4; }
+@media (max-width: 820px) { .hx-map-sec .hx-map .hx-pick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; } }
+
 .paeds-band .eyebrow { color: #fff; }
 .paeds-band h2 { font-size: clamp(28px, 3.2vw, 38px); }
 .paeds-band { --focus: #fff; }

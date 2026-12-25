@@ -1,4 +1,4 @@
-/* English homepage: hormone map, diabetes risk check, WhatsApp message, clinic hours.
+/* Homepages. Marathi uses only the hormone map; English also has the diabetes risk check, WhatsApp message, clinic hours.
    Nothing is stored or sent. The risk levels come from tools.js (ClinicTools.idrsLevel), loaded before this file. */
 (function () {
   function $(id) { return document.getElementById(id); }

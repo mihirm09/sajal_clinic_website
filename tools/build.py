@@ -63,6 +63,7 @@ DAY_NAMES_MR = {"Mo": "सोमवार", "Tu": "मंगळवार", "We":
 MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
 UI_EN = {
     "see_all_hours": "See all hours",
+    "gland_map_alt": "Front view of the body showing where the hormone glands sit",
     "skip": "Skip to content", "menu": "Menu", "close": "Close", "nav_aria": "Main", "home_aria": "home",
     "wa_float_aria": "Chat with the clinic on WhatsApp", "quick_contact": "Quick contact",
     "call": "Call", "whatsapp": "WhatsApp", "directions": "Directions", "chat_on_whatsapp": "Chat on WhatsApp",
@@ -669,6 +670,12 @@ def gst_app_privacy(site: Site) -> str:
     return src.read_text(encoding="utf-8") if src.exists() else ""
 
 
+def gland_map(site: Site) -> str:
+    """The body drawing in the homepage hormone map: one file, shared by both languages."""
+    svg = (ROOT / "pages" / "_partials" / "gland_map.svg").read_text(encoding="utf-8").strip()
+    return svg.replace("{alt}", esc(site.t("gland_map_alt")))
+
+
 def build_tokens(site: Site, page: dict) -> dict:
     d, a = site.d, site.d.get("about", {})
     return {
@@ -688,7 +695,7 @@ def build_tokens(site: Site, page: dict) -> dict:
         "btn_whatsapp": btn_whatsapp(site), "btn_call": btn_call(site), "cta_buttons": cta_buttons(site),
         "conditions_grid": conditions_grid(site), "locations_cards": locations_cards(site),
         "locations_full": locations_full(site), "reviews_block": reviews_block(site),
-        "privacy_gst_app": gst_app_privacy(site),
+        "privacy_gst_app": gst_app_privacy(site), "gland_map": gland_map(site),
         "today_hours": today_hours(site), "trust_reviews": trust_reviews(site),
         "hospital_reception": hospital_reception(site),
         "home_week": home_week(site), "home_training": home_training(site),

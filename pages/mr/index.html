@@ -7,6 +7,8 @@
   "title": "डॉ. सजल कामत | पुण्यातील मधुमेह व थायरॉईड तज्ज्ञ (Endocrinologist)",
   "description": "डॉ. सजल कामत, पुण्यातील अंतःस्रावी ग्रंथी तज्ज्ञ (Endocrinologist): मधुमेह, थायरॉईड, PMOS (PCOS), वजन व हार्मोनचे आजार; प्रौढ, मुले व किशोरवयीन. पिंपरी व डेक्कन.",
   "h1": "पुण्यातील मधुमेह, थायरॉईड व हार्मोन तज्ज्ञ",
+  "css": "home.css",
+  "script": "home.js",
   "faq_open": true,
   "faq": [
     ["पहिला सल्ला ऑनलाइन घेता येतो का?", "<p>होय. गुरुवारचा व्हिडिओ सल्ला नवीन आणि फॉलो-अप, दोन्ही रुग्णांसाठी आहे. मात्र मानेवरील गाठ, मधुमेहात पायांची तपासणी किंवा मुलाची/मुलीची वाढ मोजणे अशा काही गोष्टींसाठी प्रत्यक्ष तपासणी लागते. अशा वेळी क्लिनिकला येण्यास सांगितले जाऊ शकते.</p>"],
@@ -47,27 +49,86 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">एंडोक्रिनोलॉजिस्ट म्हणजे कोण?</p>
-      <h2>शरीरातील हार्मोन यंत्रणेचे तज्ज्ञ</h2>
-      <p>हार्मोन (संप्रेरके) ही शरीरातील रासायनिक संदेशवाहक आहेत. ती थायरॉईड, स्वादुपिंड (Pancreas), पीयूषिका ग्रंथी (Pituitary), अधिवृक्क ग्रंथी (Adrenal), अंडाशय (Ovaries) आणि वृषण (Testes) अशा ग्रंथींमध्ये तयार होतात. रक्तातील साखर, चयापचय (Metabolism), वजन, वाढ, हाडांची मजबुती, प्रजननक्षमता, ऊर्जा आणि मनःस्थिती यांवर हार्मोनचे नियंत्रण असते.</p>
-      <p>अंतःस्रावी ग्रंथी तज्ज्ञ (Endocrinologist) म्हणजे या ग्रंथींच्या आजारांचे निदान व उपचार करण्याचे विशेष प्रशिक्षण घेतलेले डॉक्टर. यांपैकी मधुमेह व थायरॉईडसारखे अनेक आजार दीर्घकाळ चालणारे आहेत आणि भारतात मोठ्या प्रमाणात आढळतात. योग्य तपासण्या, स्पष्ट माहिती आणि नियमित फॉलो-अप यांमुळे ते उत्तम प्रकारे नियंत्रणात ठेवता येतात.</p>
-      <p><a href="/about/">{{doctor_name}} यांच्याविषयी →</a></p>
+<div class="hx-zari"></div>
+<section class="hx-band hx-dark hx-map-sec" id="map" aria-labelledby="map-h">
+  <div class="hx-intro">
+    <h2 id="map-h">एंडोक्रिनोलॉजिस्ट म्हणजे तुमच्या ग्रंथींचे आणि त्यांतील हार्मोनचे तज्ज्ञ</h2>
+    <p>रक्तातील साखर, चयापचय, वाढ, हाडांची मजबुती, प्रजननक्षमता, ऊर्जा आणि मनःस्थिती, या सगळ्यांवर हार्मोनचे नियंत्रण असते. खालीलपैकी एक ग्रंथी निवडा. ती काय काम करते आणि तपासणी केव्हा करून घ्यावी, हे पाहा.</p>
+  </div>
+  <div class="hx-map">
+    <ul class="hx-pick" id="pick">
+        <li><button type="button" data-g="0" aria-pressed="false">पीयूषिका</button></li>
+        <li><button type="button" data-g="1" aria-pressed="true">थायरॉईड</button></li>
+        <li><button type="button" data-g="2" aria-pressed="false">पॅराथायरॉईड</button></li>
+        <li><button type="button" data-g="3" aria-pressed="false">अधिवृक्क</button></li>
+        <li><button type="button" data-g="4" aria-pressed="false">स्वादुपिंड</button></li>
+        <li><button type="button" data-g="5" aria-pressed="false">अंडाशय</button></li>
+        <li><button type="button" data-g="6" aria-pressed="false">वृषण</button></li>
+    </ul>
+    {{gland_map}}
+    <!-- Same glands, signs and links as the English homepage. Without JavaScript all seven are shown. -->
+    <div class="hx-glands" id="glands" aria-live="polite">
+        <div class="hx-gland" data-g="0">
+          <h3>पीयूषिका ग्रंथी (Pituitary)</h3>
+          <p>मेंदूच्या तळाशी असलेली वाटाण्याएवढी ग्रंथी. ती थायरॉईड, अधिवृक्क ग्रंथी, अंडाशय व वृषण यांना काम करण्याचे संकेत देते, आणि ग्रोथ हार्मोन व प्रोलॅक्टिन तयार करते.</p>
+          <h4>तपासणी केव्हा करून घ्यावी?</h4>
+          <ul><li>पाळी बंद होणे, किंवा स्तनपान करत नसतानाही स्तनांतून दुधासारखा स्राव येणे</li><li>डोकेदुखी आणि त्यासोबत दृष्टीत बदल</li><li>मुलाची/मुलीची वाढ हळू होणे</li></ul>
+          <p class="hx-links"><a href="/conditions/pituitary-adrenal/">पीयूषिका व अधिवृक्क</a><a href="/paediatric-endocrinology/">मुले व किशोरवयीन</a></p>
+        </div>
+        <div class="hx-gland on" data-g="1">
+          <h3>थायरॉईड</h3>
+          <p>मानेच्या पुढच्या भागात असलेली, फुलपाखराच्या आकाराची ग्रंथी. शरीरातील चयापचयाचा (Metabolism) वेग ती ठरवते.</p>
+          <h4>तपासणी केव्हा करून घ्यावी?</h4>
+          <ul><li>थायरॉईडची तपासणी असामान्य येणे</li><li>मानेवर गाठ किंवा सूज</li><li>थकवा, किंवा कारण न कळता वजन वाढणे किंवा कमी होणे</li></ul>
+          <p class="hx-links"><a href="/conditions/thyroid/">थायरॉईड</a><a href="/conditions/pregnancy-hormones/">गर्भावस्था व हार्मोन</a></p>
+        </div>
+        <div class="hx-gland" data-g="2">
+          <h3>पॅराथायरॉईड</h3>
+          <p>थायरॉईडच्या मागे असलेल्या चार अगदी छोट्या ग्रंथी. हाडे, नसा आणि स्नायूंसाठी आवश्यक असलेले कॅल्शियम त्या योग्य पातळीत ठेवतात.</p>
+          <h4>तपासणी केव्हा करून घ्यावी?</h4>
+          <ul><li>किरकोळ पडण्यानंतर हाड मोडणे</li><li>व्हिटॅमिन D कमी असणे, किंवा कॅल्शियम जास्त किंवा कमी असणे</li><li>वारंवार मुतखडे होणे</li></ul>
+          <p class="hx-links"><a href="/conditions/osteoporosis-bone/">हाडे व कॅल्शियम</a></p>
+        </div>
+        <div class="hx-gland" data-g="3">
+          <h3>अधिवृक्क ग्रंथी (Adrenals)</h3>
+          <p>दोन्ही किडनींच्या वर असलेल्या दोन ग्रंथी. त्यांचे हार्मोन रक्तदाब, शरीरातील मिठाचे संतुलन आणि ताणाला प्रतिसाद सांभाळतात.</p>
+          <h4>तपासणी केव्हा करून घ्यावी?</h4>
+          <ul><li>कमी वयात उच्च रक्तदाब, किंवा औषधे घेऊनही रक्तदाब जास्त राहणे</li><li>पोटावर वजन वाढणे आणि सहज काळे-निळे डाग पडणे</li><li>कारण न कळता वजन कमी होणे आणि चक्कर येणे</li></ul>
+          <p class="hx-links"><a href="/conditions/pituitary-adrenal/">पीयूषिका व अधिवृक्क</a></p>
+        </div>
+        <div class="hx-gland" data-g="4">
+          <h3>स्वादुपिंड (Pancreas)</h3>
+          <p>जठराच्या मागे असलेली ग्रंथी. ती इन्सुलिन तयार करते, आणि इन्सुलिनमुळे रक्तातील साखर पेशींपर्यंत पोहोचते.</p>
+          <h4>तपासणी केव्हा करून घ्यावी?</h4>
+          <ul><li>उपचार घेऊनही रक्तातील साखर जास्त राहणे</li><li>नुकतेच मधुमेह किंवा प्रीडायबेटीसचे निदान होणे</li><li>खूप तहान लागणे आणि वारंवार लघवी होणे</li></ul>
+          <p class="hx-links"><a href="/conditions/diabetes/">मधुमेह</a><a href="/conditions/diabetes-technology/">मधुमेह तंत्रज्ञान</a><a href="/conditions/obesity-metabolic/">स्थूलता व चयापचय</a></p>
+        </div>
+        <div class="hx-gland" data-g="5">
+          <h3>अंडाशय (Ovaries)</h3>
+          <p>अंडाशयांत इस्ट्रोजेन व प्रोजेस्टेरॉन हे हार्मोन तयार होतात. मासिक पाळी, प्रजननक्षमता आणि हाडांची मजबुती त्यांवर अवलंबून असते.</p>
+          <h4>तपासणी केव्हा करून घ्यावी?</h4>
+          <ul><li>अनियमित मासिक पाळी</li><li>चेहऱ्यावर जास्त केस, किंवा गर्भधारणेत अडचण</li><li>गरम झळा (Hot flushes), किंवा लवकर रजोनिवृत्ती</li></ul>
+          <p class="hx-links"><a href="/conditions/pcos/">PMOS (PCOS / PCOD)</a><a href="/conditions/menopause/">रजोनिवृत्ती व मध्यवयातील हार्मोन</a><a href="/conditions/mens-womens-hormones/">पुरुष व स्त्रियांचे हार्मोन</a></p>
+        </div>
+        <div class="hx-gland" data-g="6">
+          <h3>वृषण (Testes)</h3>
+          <p>वृषणांत टेस्टोस्टेरॉन तयार होते. स्नायू, हाडे, ऊर्जा आणि प्रजननक्षमतेसाठी ते महत्त्वाचे असते.</p>
+          <h4>तपासणी केव्हा करून घ्यावी?</h4>
+          <ul><li>लैंगिक इच्छा कमी होणे आणि थकवा</li><li>पुरुषांमध्ये स्तनांची वाढ</li><li>वयात येणे खूप लवकर किंवा खूप उशिरा सुरू होणे</li></ul>
+          <p class="hx-links"><a href="/conditions/mens-womens-hormones/">पुरुष व स्त्रियांचे हार्मोन</a><a href="/paediatric-endocrinology/">मुले व किशोरवयीन</a></p>
+        </div>
     </div>
-    <aside class="aside-card">
-      <h3>एंडोक्रिनोलॉजिस्टना केव्हा भेटावे?</h3>
-      <ul class="ticks">
-        <li>उपचार घेऊनही रक्तातील साखर जास्त राहत असेल, किंवा नुकतेच मधुमेहाचे निदान झाले असेल</li>
-        <li>थायरॉईडची तपासणी असामान्य आली असेल, किंवा मानेवर गाठ किंवा सूज असेल</li>
-        <li>मासिक पाळी अनियमित असेल, चेहऱ्यावर जास्त केस असतील किंवा गर्भधारणेत अडचण येत असेल</li>
-        <li>कारण न कळता वजन वाढत किंवा कमी होत असेल, किंवा सतत थकवा जाणवत असेल</li>
-        <li>किरकोळ पडण्यानंतर हाड मोडले असेल, किंवा व्हिटॅमिन D किंवा कॅल्शियम कमी असेल</li>
-        <li>मुलाची/मुलीची वाढ हळू होत असेल, किंवा वयात येणे खूप लवकर किंवा खूप उशिरा होत असेल</li>
-        <li>तुमच्या फॅमिली डॉक्टरांनी किंवा इतर तज्ज्ञांनी पाठवले असेल</li>
-      </ul>
-    </aside>
+  </div>
+</section>
+
+<section class="section tint" aria-labelledby="cond-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="divider" aria-hidden="true"><span></span></p>
+      <h2 id="cond-h">उपचार क्षेत्रे</h2>
+      <p>हार्मोन व चयापचयाचे आजार असलेल्या प्रौढ, मुले व किशोरवयीनांसाठी निदान आणि दीर्घकालीन उपचार.</p>
+    </div>
+    {{conditions_grid}}
   </div>
 </section>
 
@@ -88,17 +149,6 @@
       <li><a href="/paediatric-endocrinology/"><span class="cond-ic">{{icon_c_scale}}</span><span><strong>वजन</strong>निरोगी वजन व चयापचय तपासण्या</span></a></li>
       <li><a href="/paediatric-endocrinology/"><span class="cond-ic">{{icon_c_female}}</span><span><strong>किशोरवयीन मुली</strong>अनियमित पाळी, PMOS (PCOS) ची लक्षणे</span></a></li>
     </ul>
-  </div>
-</section>
-
-<section class="section tint" aria-labelledby="cond-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="divider" aria-hidden="true"><span></span></p>
-      <h2 id="cond-h">उपचार क्षेत्रे</h2>
-      <p>हार्मोन व चयापचयाचे आजार असलेल्या प्रौढ, मुले व किशोरवयीनांसाठी निदान आणि दीर्घकालीन उपचार.</p>
-    </div>
-    {{conditions_grid}}
   </div>
 </section>
 

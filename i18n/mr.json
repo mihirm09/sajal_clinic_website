@@ -1,6 +1,7 @@
 {
   "_help": "Marathi text used by tools/build.py for pages under pages/mr/ (published at /mr/). 'ui' is every piece of text the build generates (menu, footer, buttons, hours, review lines). 'facts' overrides site.json facts on Marathi pages; anything not listed here is taken from site.json unchanged. Style: everyday Marathi, with the English medical term in brackets on first use, e.g. मधुमेह (Diabetes).",
   "ui": {
+    "gland_map_alt": "शरीरात हार्मोन तयार करणाऱ्या ग्रंथी कुठे असतात हे दाखवणारे चित्र",
     "skip": "मुख्य मजकुराकडे जा",
     "menu": "मेनू",
     "close": "बंद",

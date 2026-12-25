@@ -1,0 +1,15 @@
+<svg class="hx-body" id="gland-map" viewBox="20 14 320 600" role="img" aria-label="{alt}">
+<g fill="none" stroke="#6a2f75" stroke-width="42" stroke-linecap="round"><path d="M92 214C74 290 68 340 60 420L50 560"/><path d="M268 214C286 290 292 340 300 420L310 560"/></g>
+<path fill="#6a2f75" d="M160 110V148C156 168 122 176 96 190 76 202 74 226 92 244 108 290 118 320 118 352 112 392 96 420 96 466L106 640H172L180 512 188 640H254L264 466C264 420 248 392 242 352 242 320 252 290 268 244 286 226 284 202 264 190 238 176 204 168 200 148V110Z"/>
+<ellipse cx="180" cy="76" rx="41" ry="52" fill="#7d3d89"/><path d="M160 116c8 14 32 14 40 0v18c-10 10-30 10-40 0Z" fill="#4e1d58"/>
+<path d="M146 66c-2-22 16-36 34-36s36 14 34 36c-1 12-10 16-18 16h-32c-9 0-17-5-18-16ZM180 32v44M156 52c8-4 12 2 18 0M204 52c-8-4-12 2-18 0" fill="none" stroke="#b77fc0" stroke-width="2" stroke-linecap="round"/>
+<g fill="#8f4b9b"><path d="M146 298c-14 0-20 14-19 27s8 25 17 23c8-2 5-12 8-23s6-26-6-27Z"/><path d="M214 298c14 0 20 14 19 27s-8 25-17 23c-8-2-5-12-8-23s-6-26 6-27Z"/></g>
+<path d="M172 446c-8-14-10-20-18-22M188 446c8-14 10-20 18-22M170 444h20l-5 34h-10Z" fill="none" stroke="#a964b4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="g" data-g="0"><circle class="halo" cx="180" cy="88" r="24"/><path d="M180 80v5" stroke-width="3"/><circle cx="180" cy="89" r="5.500"/></g>
+<g class="g on" data-g="1"><circle class="halo" cx="180" cy="154" r="32"/><path stroke="none" d="M176 156c-2-12-8-20-14-17-6 4-6 24 2 30 7 4 10-5 12-7h8c2 2 5 11 12 7 8-6 8-26 2-30-6-3-12 5-14 17Z"/></g>
+<g class="g" data-g="2"><circle class="halo" cx="180" cy="154" r="32"/><g stroke="#3d1145" stroke-width="1.500"><circle cx="164" cy="148" r="4.500"/><circle cx="196" cy="148" r="4.500"/><circle cx="166" cy="163" r="4.500"/><circle cx="194" cy="163" r="4.500"/></g></g>
+<g class="g" data-g="3"><circle class="halo" cx="146" cy="291" r="24"/><circle class="halo" cx="214" cy="291" r="24"/><path stroke="none" d="M133 300c2-12 8-17 15-17s11 6 11 15c-7-5-17-5-26 2ZM227 300c-2-12-8-17-15-17s-11 6-11 15c7-5 17-5 26 2Z"/></g>
+<g class="g" data-g="4"><ellipse class="halo" cx="182" cy="328" rx="52" ry="30"/><path stroke="none" d="M150 336c-3-12 8-18 17-14 12 4 22-2 34-6 10-4 22-5 23 1s-12 8-22 12c-13 6-22 8-31 9-3 11-18 10-21-2Z"/></g>
+<g class="g" data-g="5"><circle class="halo" cx="152" cy="430" r="22"/><circle class="halo" cx="208" cy="430" r="22"/><g stroke="none"><ellipse cx="151" cy="430" rx="9" ry="6.500"/><ellipse cx="209" cy="430" rx="9" ry="6.500"/></g></g>
+<g class="g" data-g="6"><circle class="halo" cx="180" cy="520" r="26"/><g stroke="none"><ellipse cx="173" cy="520" rx="5.500" ry="8"/><ellipse cx="187" cy="520" rx="5.500" ry="8"/></g></g>
+</svg>
