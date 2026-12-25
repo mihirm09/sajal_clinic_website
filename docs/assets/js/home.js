@@ -34,16 +34,19 @@
       }
       return null;
     },
+    /* who: "" for the sender, which the message need not say. what: null until a topic is chosen, and then left out. */
     message: function (who, what, where, mr) {
       if (mr) {
-        return "नमस्कार डॉ. सजल, मला " + who + " " + what + (where === "video" ? " गुरुवारी व्हिडिओ सल्ला हवा आहे." : " पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे.") + " कृपया उपलब्ध वेळ कळवा.";
+        return "नमस्कार डॉ. सजल, मला" + (who ? " " + who : "") + (what ? " " + what : "") + (where === "video" ? " गुरुवारी व्हिडिओ सल्ला हवा आहे." : " पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे.") + " कृपया उपलब्ध वेळ कळवा.";
       }
       return "Hello Dr Sajal, I would like " + (where === "video" ? "a Thursday video consultation" : "an appointment at the Pimpri clinic") +
-        " for " + who + ", about " + what + ". Please let me know the available times.";
+        (who ? " for " + who : "") + (what ? (who ? "," : "") + " about " + what : "") + ". Please let me know the available times.";
     }
   };
   window.ClinicHome = home;
 
+  /* The choices are disabled in the page until this script runs: if it never loads, they do not look usable. */
+  function enable(form) { all("fieldset", form).forEach(function (f) { f.disabled = false; }); }
   function chosen(form, name) { var c = form.querySelector("input[name=" + name + "]:checked"); return c ? c.value : null; }
 
   /* Hormone map */
@@ -74,6 +77,7 @@
     };
     risk.addEventListener("change", score);
     risk.addEventListener("submit", function (e) { e.preventDefault(); });
+    enable(risk);
     score();
   }
 
@@ -81,16 +85,34 @@
   var ask = $("ask");
   if (ask) {
     var base = $("ask-go").getAttribute("href").split("?")[0];
+    /* Phone bar: Appointment leads to this section. While the section is on screen the button acts on it instead. */
+    var bar = document.querySelector(".action-bar-2"), here = false;
+    var setBar = function (hospital) {
+      if (!bar) { return; }
+      bar.querySelector(".ab-book").hidden = here;
+      $("bar-send").hidden = !here || hospital;
+      $("bar-hospital").hidden = !here || !hospital;
+      bar.classList.toggle("ab-one", here && hospital);
+    };
     var write = function () {
       var where = chosen(ask, "where"), hospital = where === "hospital";
       var msg = home.message(chosen(ask, "who"), chosen(ask, "what"), where, MR);
       $("ask-wa").hidden = hospital; $("ask-call").hidden = !hospital;
       text("ask-msg", msg);
       $("ask-go").href = base + "?text=" + encodeURIComponent(msg);
+      if (bar) { $("bar-send").href = $("ask-go").href; }
+      setBar(hospital);
     };
     ask.addEventListener("change", write);
     ask.addEventListener("submit", function (e) { e.preventDefault(); });
+    enable(ask);
     write();
+    if (bar && window.IntersectionObserver) {
+      new IntersectionObserver(function (seen) {
+        here = seen[seen.length - 1].isIntersecting;
+        setBar(chosen(ask, "where") === "hospital");
+      }, { rootMargin: "-45% 0px -45% 0px" }).observe($("book"));
+    }
   }
 
   /* Clinic hours: today's row and the panel on the portrait */

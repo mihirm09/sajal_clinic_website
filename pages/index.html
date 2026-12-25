@@ -154,7 +154,7 @@
   <div class="hx-check">
     <!-- Same questions and points as /resources/diabetes-risk-check/ (tools/test_tools.py compares the two). -->
     <form id="risk" autocomplete="off">
-      <fieldset>
+      <fieldset disabled>
         <legend>Your age</legend>
         <div class="hx-opts">
           <label><input type="radio" name="age" value="0"><span>Under 35</span></label>
@@ -162,7 +162,7 @@
           <label><input type="radio" name="age" value="30"><span>50 or over</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>Your waist size</legend>
         <div class="hx-opts">
           <label><input type="radio" name="waist" value="0"><span>Women under 80 cm, men under 90 cm</span></label>
@@ -170,7 +170,7 @@
           <label><input type="radio" name="waist" value="20"><span>Women 90 cm or more, men 100 cm or more</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>Your physical activity</legend>
         <div class="hx-opts">
           <label><input type="radio" name="activity" value="0"><span>Regular vigorous exercise, or strenuous work</span></label>
@@ -179,7 +179,7 @@
           <label><input type="radio" name="activity" value="30"><span>No exercise, and sedentary work</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>Diabetes in your parents</legend>
         <div class="hx-opts">
           <label><input type="radio" name="family" value="0"><span>Neither parent</span></label>
@@ -250,18 +250,18 @@
   </div>
   <div class="hx-book">
     <form id="ask" autocomplete="off">
-      <fieldset>
+      <fieldset disabled>
         <legend>Who is it for?</legend>
         <div class="hx-opts">
-          <label><input type="radio" name="who" value="myself" checked><span>Me</span></label>
+          <label><input type="radio" name="who" value="" checked><span>Me</span></label>
           <label><input type="radio" name="who" value="my child"><span>My child</span></label>
           <label><input type="radio" name="who" value="a family member"><span>A family member</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>What is it about?</legend>
         <div class="hx-opts">
-          <label><input type="radio" name="what" value="diabetes" checked><span>Diabetes</span></label>
+          <label><input type="radio" name="what" value="diabetes"><span>Diabetes</span></label>
           <label><input type="radio" name="what" value="thyroid"><span>Thyroid</span></label>
           <label><input type="radio" name="what" value="PMOS (PCOS)"><span>PMOS (PCOS)</span></label>
           <label><input type="radio" name="what" value="weight"><span>Weight</span></label>
@@ -271,7 +271,7 @@
           <label><input type="radio" name="what" value="another hormone concern"><span>Another hormone concern</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>Where would you like to consult?</legend>
         <div class="hx-opts">
           <label><input type="radio" name="where" value="clinic" checked><span>Pimpri clinic</span></label>
@@ -283,8 +283,8 @@
     <div class="hx-chat" aria-live="polite">
       <div id="ask-wa">
         <h3>Your message</h3>
-        <p class="hx-msg" id="ask-msg">Hello Dr Sajal, I would like an appointment at the Pimpri clinic for myself, about diabetes. Please let me know the available times.</p>
-        <a class="hx-btn" id="ask-go" target="_blank" rel="noopener" href="https://wa.me/{{wa_number}}">{{icon_whatsapp}}<span>Open in WhatsApp</span></a>
+        <p class="hx-msg" id="ask-msg">{{ask_message}}</p>
+        <a class="hx-btn" id="ask-go" target="_blank" rel="noopener" href="{{ask_href}}">{{icon_whatsapp}}<span>Open in WhatsApp</span></a>
         <p class="hx-small">Nothing is sent until you press send in WhatsApp. You can edit it first.</p>
       </div>
       <div id="ask-call" hidden>

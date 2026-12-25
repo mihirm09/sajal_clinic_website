@@ -145,7 +145,7 @@
   <div class="hx-check">
     <!-- Same questions and points as /mr/resources/diabetes-risk-check/ (tools/test_tools.py compares the points). -->
     <form id="risk" autocomplete="off">
-      <fieldset>
+      <fieldset disabled>
         <legend>तुमचे वय</legend>
         <div class="hx-opts">
           <label><input type="radio" name="age" value="0"><span>35 पेक्षा कमी</span></label>
@@ -153,7 +153,7 @@
           <label><input type="radio" name="age" value="30"><span>50 किंवा अधिक</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>तुमच्या कंबरेचा घेर</legend>
         <div class="hx-opts">
           <label><input type="radio" name="waist" value="0"><span>स्त्रिया: 80 सेमी पेक्षा कमी · पुरुष: 90 सेमी पेक्षा कमी</span></label>
@@ -161,7 +161,7 @@
           <label><input type="radio" name="waist" value="20"><span>स्त्रिया: 90 सेमी किंवा अधिक · पुरुष: 100 सेमी किंवा अधिक</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>तुमची शारीरिक हालचाल</legend>
         <div class="hx-opts">
           <label><input type="radio" name="activity" value="0"><span>नियमित जोरदार व्यायाम, किंवा अंगमेहनतीचे काम</span></label>
@@ -170,7 +170,7 @@
           <label><input type="radio" name="activity" value="30"><span>व्यायाम नाही, आणि बैठे काम</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>आई-वडिलांना मधुमेह</legend>
         <div class="hx-opts">
           <label><input type="radio" name="family" value="0"><span>दोघांनाही नाही</span></label>
@@ -248,20 +248,20 @@
     <p>खालील तीन पर्याय निवडा, तुमचा WhatsApp संदेश आपोआप तयार होईल. वेळ ठरवण्यासाठी क्लिनिकची टीम तुम्हाला उत्तर देईल. फोनवर बोलायचे असेल, तर <a href="{{tel_href}}">{{phone_display}}</a> वर कॉल करा.</p>
   </div>
   <div class="hx-book">
-    <!-- The first two answers' values are the words used in the message (home.js). -->
+    <!-- The first two answers' values are the words used in the message (home.js); empty for the sender, which it need not say. -->
     <form id="ask" autocomplete="off">
-      <fieldset>
+      <fieldset disabled>
         <legend>अपॉइंटमेंट कोणासाठी हवी आहे?</legend>
         <div class="hx-opts">
-          <label><input type="radio" name="who" value="स्वतःसाठी" checked><span>स्वतःसाठी</span></label>
+          <label><input type="radio" name="who" value="" checked><span>स्वतःसाठी</span></label>
           <label><input type="radio" name="who" value="माझ्या मुलासाठी/मुलीसाठी"><span>मुलासाठी/मुलीसाठी</span></label>
           <label><input type="radio" name="who" value="कुटुंबातील व्यक्तीसाठी"><span>कुटुंबातील व्यक्तीसाठी</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>कशाबद्दल सल्ला हवा आहे?</legend>
         <div class="hx-opts">
-          <label><input type="radio" name="what" value="मधुमेहाबद्दल" checked><span>मधुमेह</span></label>
+          <label><input type="radio" name="what" value="मधुमेहाबद्दल"><span>मधुमेह</span></label>
           <label><input type="radio" name="what" value="थायरॉईडबद्दल"><span>थायरॉईड</span></label>
           <label><input type="radio" name="what" value="PMOS (PCOS) बद्दल"><span>PMOS (PCOS)</span></label>
           <label><input type="radio" name="what" value="वजनाबद्दल"><span>वजन</span></label>
@@ -271,7 +271,7 @@
           <label><input type="radio" name="what" value="हार्मोनच्या इतर तक्रारीबद्दल"><span>हार्मोनची इतर तक्रार</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset disabled>
         <legend>सल्ला कुठे घ्यायचा आहे?</legend>
         <div class="hx-opts">
           <label><input type="radio" name="where" value="clinic" checked><span>पिंपरी क्लिनिक</span></label>
@@ -283,8 +283,8 @@
     <div class="hx-chat" aria-live="polite">
       <div id="ask-wa">
         <h3>तुमचा संदेश</h3>
-        <p class="hx-msg" id="ask-msg">नमस्कार डॉ. सजल, मला स्वतःसाठी मधुमेहाबद्दल पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा.</p>
-        <a class="hx-btn" id="ask-go" target="_blank" rel="noopener" href="https://wa.me/{{wa_number}}">{{icon_whatsapp}}<span>WhatsApp मध्ये उघडा</span></a>
+        <p class="hx-msg" id="ask-msg">{{ask_message}}</p>
+        <a class="hx-btn" id="ask-go" target="_blank" rel="noopener" href="{{ask_href}}">{{icon_whatsapp}}<span>WhatsApp मध्ये उघडा</span></a>
         <p class="hx-small">तुम्ही WhatsApp मध्ये संदेश पाठवेपर्यंत क्लिनिकला काहीही जात नाही. पाठवण्यापूर्वी त्यात बदल करता येतो.</p>
       </div>
       <div id="ask-call" hidden>

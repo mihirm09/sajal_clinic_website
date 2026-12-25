@@ -2,6 +2,13 @@
   "_help": "Marathi text used by tools/build.py for pages under pages/mr/ (published at /mr/). 'ui' is every piece of text the build generates (menu, footer, buttons, hours, review lines). 'facts' overrides site.json facts on Marathi pages; anything not listed here is taken from site.json unchanged. Style: everyday Marathi, with the English medical term in brackets on first use, e.g. मधुमेह (Diabetes).",
   "ui": {
     "appointment": "अपॉइंटमेंट",
+    "send_whatsapp": "WhatsApp वर पाठवा",
+    "call_hospital": "हॉस्पिटलला कॉल करा",
+    "ask_message": "नमस्कार डॉ. सजल, मला पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा.",
+    "visit_times": "क्लिनिकचे दिवस, वेळ आणि पत्ता",
+    "visit_video": "{day}ी व्हिडिओ सल्ला",
+    "visit_first": "पहिल्या भेटीची तयारी",
+    "f_about": "डॉ. सजल कामत यांच्याविषयी",
     "gland_map_alt": "शरीरात हार्मोन तयार करणाऱ्या ग्रंथी कुठे असतात हे दाखवणारे चित्र",
     "skip": "मुख्य मजकुराकडे जा",
     "menu": "मेनू",

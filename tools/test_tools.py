@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_JS = ROOT / "docs" / "assets" / "js" / "tools.js"
@@ -23,6 +24,10 @@ IDRS_PAGES = [HOME_PAGE, ROOT / "docs" / "resources" / "diabetes-risk-check" / "
               ROOT / "docs" / "mr" / "index.html", ROOT / "docs" / "mr" / "resources" / "diabetes-risk-check" / "index.html"]
 # Indian Diabetes Risk Score points, in the order the choices are shown. All four risk-check forms must match.
 IDRS = {"age": [0, 20, 30], "waist": [0, 10, 20], "activity": [0, 10, 20, 30], "family": [0, 10, 20]}
+
+# The message each homepage shows and links to before any choice is made. It must match what home.js writes.
+ASK = {"docs/index.html": "Hello Dr Sajal, I would like an appointment at the Pimpri clinic. Please let me know the available times.",
+       "docs/mr/index.html": "नमस्कार डॉ. सजल, मला पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा."}
 
 # (expression on window.ClinicTools as C, expected value). Sources: IDRS (Mohan 2005), WHO Asian BMI cut-offs,
 # IDF/ICMR Asian Indian waist limits, ADAG eAG formula. Edge values sit exactly on each cut-off.
@@ -54,10 +59,14 @@ CASES = [
     ("now('2026-12-23T19:00Z', true)", "आज: फक्त ऑनलाइन अपॉइंटमेंट|5 to 7 pm"),
     ("now('2026-12-23T14:00Z', true)", "पुढची ऑनलाइन अपॉइंटमेंट|गुरुवार, 5 to 7 pm"),
     ("now('2026-12-27T06:30Z', true)", "पिंपरी क्लिनिक, पुढची वेळ|सोमवार, 5:30 to 7 pm"),
-    ("H.message('myself', 'diabetes', 'clinic')", "Hello Dr Sajal, I would like an appointment at the Pimpri clinic for myself, about diabetes. Please let me know the available times."),  # noqa: E501
-    ("H.message('स्वतःसाठी', 'मधुमेहाबद्दल', 'clinic', true)", "नमस्कार डॉ. सजल, मला स्वतःसाठी मधुमेहाबद्दल पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा."),
+    ("H.message('', 'diabetes', 'clinic')", "Hello Dr Sajal, I would like an appointment at the Pimpri clinic about diabetes. Please let me know the available times."),  # noqa: E501
+    ("H.message('', 'मधुमेहाबद्दल', 'clinic', true)", "नमस्कार डॉ. सजल, मला मधुमेहाबद्दल पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा."),
     ("H.message('माझ्या मुलासाठी/मुलीसाठी', 'थायरॉईडबद्दल', 'video', true)", "नमस्कार डॉ. सजल, मला माझ्या मुलासाठी/मुलीसाठी थायरॉईडबद्दल गुरुवारी व्हिडिओ सल्ला हवा आहे. कृपया उपलब्ध वेळ कळवा."),
     ("H.message('my child', 'thyroid', 'video')", "Hello Dr Sajal, I would like a Thursday video consultation for my child, about thyroid. Please let me know the available times."),  # noqa: E501
+    # No topic chosen yet: the message leaves it out (the pages start this way, see main()).
+    ("H.message('', null, 'clinic')", ASK["docs/index.html"]), ("H.message('', null, 'clinic', true)", ASK["docs/mr/index.html"]),
+    ("H.message('', null, 'video', true)", "नमस्कार डॉ. सजल, मला गुरुवारी व्हिडिओ सल्ला हवा आहे. कृपया उपलब्ध वेळ कळवा."),
+    ("H.message('a family member', null, 'clinic')", "Hello Dr Sajal, I would like an appointment at the Pimpri clinic for a family member. Please let me know the available times."),  # noqa: E501
     # Homepage risk check, on the real form: nothing until all four are answered, then the score follows each change.
     ("pick('age', 20), pick('waist', 10), pick('activity', 20)", "\u2013|Answer all four to see your score"),
     ("pick('family', 10)", "60|High risk"), ("pick('age', 0)", "40|Moderate risk"), ("pick('activity', 0)", "20|Low risk"),
@@ -132,6 +141,11 @@ def main():
     for page in IDRS_PAGES:
         if idrs_points(page) != IDRS:
             sys.exit("FAIL %s: risk-check points %s, expected %s" % (page.relative_to(ROOT), idrs_points(page), IDRS))
+    for name, msg in ASK.items():
+        text = (ROOT / name).read_text(encoding="utf-8")
+        shown = re.sub(r"<[^>]+>", "", re.search(r'id="ask-msg">(.*?)</p>', text, re.S).group(1))
+        if shown != msg or text.count("?text=" + quote(msg)) != 2:  # the builder's button and the phone bar
+            sys.exit("FAIL %s: the message shown or linked before any choice is not: %s" % (name, msg))
     form = re.search(r'<form id="risk".*?</form>', HOME_PAGE.read_text(encoding="utf-8"), re.S)
     if not form:
         sys.exit("FAIL docs/index.html has no risk-check form")

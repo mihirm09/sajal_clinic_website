@@ -32,7 +32,7 @@
   --page: #FFFFFF;        /* page background */
   --surface: #FFFFFF;     /* cards, menus, inputs */
   --header-bg: rgba(255,255,255,.97);
-  --edge: #CDB8C8;        /* input and log-table borders */
+  --edge: #8a7288;        /* input and log-table borders: 3:1 or better on white and blush */
   --low: #16803F; --low-bg: #EEF8F1; --medium: #B26A00; --medium-bg: #FFF6E5; --high: #B8236A; --high-bg: #FDEFF5;
   --star: #E8A317;
   --wa: #16803F;          /* WhatsApp green, darkened for 5:1 contrast with white text */
@@ -65,6 +65,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* Keep what a link or the Tab key scrolls to clear of the fixed header (700px and up) and of the phone bar or floating
+   button. 16px of it shows the border strip above an aubergine section. */
+html { scroll-padding: 16px 0 calc(84px + env(safe-area-inset-bottom)); }
+@media (min-width: 700px) { html { scroll-padding-top: 97px; } }
+@media print { html { scroll-padding: 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--page); color: var(--ink);
@@ -455,7 +460,7 @@ mark.ph { background: #FFF3BF; color: #6B4E00; border: 1px dashed #D9A400; borde
 .prose th { color: var(--plum); font-weight: 600; background: var(--tint); }
 .print-head { margin-bottom: 16px; }
 .print-brand { font-size: .85rem; color: var(--muted); margin: 0 0 4px; }
-.fill { font-size: .95rem; line-height: 2.2; }
+.fill { font-size: .95rem; line-height: 2.2; overflow-wrap: anywhere; } /* the writing line wraps on narrow phones */
 table.log { width: 100%; border-collapse: collapse; min-width: 760px; font-size: .85rem; }
 table.log th, table.log td { border: 1px solid var(--edge); padding: 8px 6px; text-align: center; vertical-align: middle; }
 table.log th { background: var(--tint); color: var(--plum); font-weight: 600; line-height: 1.25; }
@@ -567,7 +572,6 @@ h1, h2, h3, .cond-card h3 { font-variant-numeric: lining-nums; font-feature-sett
 .page-hero .name-note { max-width: 760px; margin: 12px 0 0; padding: 10px 14px; border-left: 4px solid var(--plum); background: var(--surface); border-radius: 0 8px 8px 0; font-size: .92rem; color: var(--ink); }
 .page-hero .name-note + .cta-row, .page-hero .lead + .name-note + .cta-row { margin-top: 20px; }
 
-#signs { scroll-margin-top: 100px; }
 .paeds-areas .cond-card p { margin-bottom: 14px; }
 @media (max-width: 699px) { .paeds-areas .cond-card p { margin-bottom: 0; } }
 /* About: publications list */
@@ -598,14 +602,14 @@ html[lang="mr-IN"] .f-bottom, html[lang="mr-IN"] .hours em, html[lang="mr-IN"] .
 html[lang="mr-IN"] .cond-card p, html[lang="mr-IN"] .paeds-areas p { font-size: .95rem; line-height: 1.6; }
 html[lang="mr-IN"] table.log { font-size: .92rem; }
 html[lang="mr-IN"] .action-bar a { font-size: .9rem; }
-.lang-switch { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.lang-switch { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 10px; font-weight: 600; white-space: nowrap; }
 /* On English pages the switch says "मराठी": draw it with the device's own Devanagari font, so English pages never
    download the 120 KB Marathi web font for one word. */
 .notfound-mr { margin-top: 28px; font-size: 18px; }
 .lang-switch[lang="mr-IN"], .notfound-mr { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
 @media (min-width: 960px) {
   .site-nav, .site-nav.open { margin-left: auto; }
-  .lang-switch { order: 3; margin-left: 0; padding-left: 14px; border-left: 1px solid var(--line); }
+  .lang-switch { order: 3; min-height: 0; margin-left: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); }
 }
 /* Marathi menu labels are longer: use the compact desktop menu up to 1199px. */
 @media (min-width: 960px) and (max-width: 1199px) {

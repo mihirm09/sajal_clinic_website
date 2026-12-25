@@ -13,6 +13,10 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
     });
+    // Moving on with the keyboard closes it too, or it would cover the next link.
+    nav.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== btn) { setOpen(false); }
+    });
     // A tap on the dimmed page below the open menu closes it.
     document.addEventListener("click", function (e) {
       if (nav.classList.contains("open") && !nav.contains(e.target) && !btn.contains(e.target)) { setOpen(false); }

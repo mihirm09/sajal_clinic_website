@@ -62,7 +62,9 @@ LANGS = {"en": {"prefix": "", "html": "en-IN", "og": "en_IN"},
 DAY_NAMES_MR = {"Mo": "सोमवार", "Tu": "मंगळवार", "We": "बुधवार", "Th": "गुरुवार", "Fr": "शुक्रवार", "Sa": "शनिवार", "Su": "रविवार"}
 MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
 UI_EN = {
-    "appointment": "Appointment",
+    "appointment": "Appointment", "send_whatsapp": "Send on WhatsApp", "call_hospital": "Call the hospital",
+    "ask_message": "Hello Dr Sajal, I would like an appointment at the Pimpri clinic. Please let me know the available times.",
+    "visit_times": "Clinic days, times and directions", "visit_video": "Video consultation on {day}s", "visit_first": "Prepare for your first visit",
     "gland_map_alt": "Front view of the body showing where the hormone glands sit",
     "skip": "Skip to content", "menu": "Menu", "close": "Close", "nav_aria": "Main", "home_aria": "home",
     "wa_float_aria": "Chat with the clinic on WhatsApp", "quick_contact": "Quick contact",
@@ -75,7 +77,7 @@ UI_EN = {
     "read_article": "Read article", "reg_no": "Reg. No.", "email_fallback": "via WhatsApp or phone",
     "nav_home": "Home", "nav_about": "About", "nav_areas": "Areas of Care", "nav_children": "Children & Teens",
     "nav_resources": "Patient Resources", "nav_online": "Online Consultation", "nav_contact": "Contact", "crumb_home": "Home", "crumb_aria": "Breadcrumb",
-    "f_online": "Online consultation", "f_areas": "Areas of care", "f_resources": "Patient resources", "f_res_link": "Health checks &amp; guides",
+    "f_about": "About Dr Sajal Kamat", "f_online": "Online consultation", "f_areas": "Areas of care", "f_resources": "Patient resources", "f_res_link": "Health checks &amp; guides",
     "f_contact": "Contact",
     "f_disclaimer": 'This website provides general health information and is not a substitute for a consultation. In an emergency, call <a href="tel:112">112</a> or go to the nearest hospital.',
     "privacy": "Privacy", "disclaimer": "Disclaimer", "faq": "Frequently asked questions",
@@ -337,9 +339,23 @@ def reviewed_on(site: Site, page: dict) -> str:
 
 # ---------------------------------------------------------------- blocks
 
+def reception_phone(site: "Site") -> str:
+    return next((l.get("reception_phone", "") for l in site.d["locations"] if l.get("reception_phone")), "")
+
+
+def hospital_tel(site: "Site") -> str:
+    return "tel:+" + re.sub(r"[^0-9]", "", reception_phone(site))
+
+
 def hospital_reception(site: "Site") -> str:
-    rp = next((l.get("reception_phone", "") for l in site.d["locations"] if l.get("reception_phone")), "")
-    return f'<a href="tel:+{re.sub(r"[^0-9]", "", rp)}">{esc(rp)}</a>' if filled(rp) else T("[[HOSPITAL RECEPTION NUMBER]]")
+    rp = reception_phone(site)
+    return f'<a href="{hospital_tel(site)}">{esc(rp)}</a>' if filled(rp) else T("[[HOSPITAL RECEPTION NUMBER]]")
+
+
+def ask_href(site: "Site") -> str:
+    """The homepage message builder's link before any choice is made: the same words as its preview ("ask_message")."""
+    return f'https://wa.me/91{digits10(site.d["whatsapp_number"])}?text={quote(site.t("ask_message"))}'
+
 
 def wa_link(site: Site, page: dict) -> str:
     """wa.me link with a pre-filled message; pages with "wa_topic" get a topic-specific message, "wa_message" replaces it entirely."""
@@ -356,11 +372,14 @@ def wa_link(site: Site, page: dict) -> str:
 
 def action_bar(site: Site, page: dict) -> str:
     """Phone-only bar fixed to the bottom of the screen: Call, WhatsApp, Directions (Pimpri clinic).
-    A page with "action_bar": "#id" gets Call and Appointment instead, the second going to that section."""
+    A page with "action_bar": "#id" gets Call and Appointment instead, the second going to that section. While that
+    section is on screen, home.js swaps Appointment for one of the hidden links: send the message, or call the hospital."""
     if page.get("action_bar"):
         return f"""<nav class="action-bar action-bar-2" aria-label="{esc(site.t("quick_contact"))}">
   <a href="{esc(site.tel_href)}">{ICONS["phone"]}<span>{esc(site.t("call"))}</span></a>
   <a class="ab-book" href="{esc(page["action_bar"])}">{ICONS["whatsapp"]}<span>{esc(site.t("appointment"))}</span></a>
+  <a class="ab-book" id="bar-send" href="{esc(ask_href(site))}" target="_blank" rel="noopener" hidden>{ICONS["whatsapp"]}<span>{esc(site.t("send_whatsapp"))}</span></a>
+  <a class="ab-book" id="bar-hospital" href="{esc(hospital_tel(site))}" hidden>{ICONS["phone"]}<span>{esc(site.t("call_hospital"))}</span></a>
 </nav>"""
     pim = site.d["locations"][0]
     return f"""<nav class="action-bar" aria-label="{esc(site.t("quick_contact"))}">
@@ -374,6 +393,28 @@ def short_range(opens: str, closes: str) -> str:
     """'5:30 to 7 pm', or '11 am to 1 pm' when the range crosses noon."""
     a, b = fmt_time(opens), fmt_time(closes)
     return f"{a[:-3] if a[-2:] == b[-2:] else a} to {b}"
+
+
+def online_slot(site: Site) -> dict:
+    """The video consultation entry of the clinic hours in site.json."""
+    slot = next((h for h in site.d["locations"][0].get("hours", []) if h.get("online")), None)
+    if slot is None:
+        sys.exit('ERROR: site.json has no clinic hours marked "online": true; the Online Consultation page and the care pages show them')
+    return slot
+
+
+def online_hours(site: Site) -> str:
+    h = online_slot(site)
+    return time_range(site, h["opens"], h["closes"]) if site.lang == "mr" else short_range(h["opens"], h["closes"])
+
+
+def visit_links(site: Site) -> str:
+    """Care pages, end of the contact box: when and where to come, the video day, and what to bring."""
+    day = online_slot(site)["days"][0]
+    links = [("/contact/", site.t("visit_times")),
+             ("/online-consultation/", site.t("visit_video", day=(DAY_NAMES_MR if site.lang == "mr" else DAY_SCHEMA)[day])),
+             ("/resources/first-visit/", site.t("visit_first"))]
+    return '<ul class="cta-links">' + "".join(f'<li><a href="{site.link(u)}">{esc(t)}</a></li>' for u, t in links) + "</ul>"
 
 
 def home_week(site: Site) -> str:
@@ -695,13 +736,14 @@ def build_tokens(site: Site, page: dict) -> dict:
         "hospital_reception": hospital_reception(site),
         "home_week": home_week(site), "home_training": home_training(site),
         "home_past_roles": ul(past_roles(site) + site.about("research")),
+        "online_hours": esc(online_hours(site)),
+        "ask_message": esc(site.t("ask_message")), "ask_href": esc(ask_href(site)),
         "pimpri_address": address_lines(site, d["locations"][0]), "pimpri_maps": esc(maps_link(d["locations"][0])),
         "hospital_address": address_lines(site, d["locations"][1]), "hospital_maps": esc(maps_link(d["locations"][1])),
         "wa_number": "91" + digits10(d["whatsapp_number"]), "google_reviews_url": esc(d["google_reviews_url"]),
         # "updated" in the page meta: the date the page's text last changed (Privacy). Never the build date,
         # or every rebuild would re-date the policy.
         "updated_date": site.date(page["updated"]) if page.get("updated") else "",
-        "year": str(site.today.year),
         **{"icon_" + k.replace("-", "_"): v for k, v in ICONS.items()},
         "email_line": (f'<a href="mailto:{esc(d["email"])}">{esc(d["email"])}</a>' if filled(d.get("email", "")) else esc(site.t("email_fallback"))),
     }
@@ -872,13 +914,14 @@ def page_ld(site: Site, page: dict) -> list:
 # ---------------------------------------------------------------- layout
 # Content-Security-Policy (a <meta>, since GitHub Pages cannot send headers): only this site's own files, plus the
 # Google Maps frame a visitor opens on Contact. The one inline script is allowed by its hash. Adding any other
-# third-party embed (e.g. a video player) means adding its domain to frame-src here.
+# third-party embed (e.g. a video player) means adding its domain to frame-src here. No form may submit: the health
+# checks work in the page, and if their script fails to load the answers must not end up in the page address.
 JS_FLAG = 'document.documentElement.className="js"'
 CSP = ("default-src 'self'; script-src 'self' 'sha256-"
        + base64.b64encode(hashlib.sha256(JS_FLAG.encode()).digest()).decode()
        + "'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
          "frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; "
-         "form-action 'self'; upgrade-insecure-requests")
+         "form-action 'none'; upgrade-insecure-requests")
 NAV = [("nav_home", "/"), ("nav_about", "/about/"), ("nav_areas", "/conditions/"), ("nav_children", "/paediatric-endocrinology/"),
        ("nav_resources", "/resources/"), ("nav_online", "/online-consultation/"), ("nav_contact", "/contact/")]
 
@@ -922,6 +965,7 @@ def footer_html(site: Site, page: dict) -> str:
       <p class="f-brand">{T(d["brand"])}</p>
       <p>{T(site.f("doctor_name"))}, {T(site.f("doctor_title"))}<br>{T(site.f("qualifications"))}</p>
       <p class="reg">{ICONS["id"]}<span>{registration_line(site)}</span></p>
+      <ul class="f-links"><li><a href="{site.link("/about/")}">{esc(site.t("f_about"))}</a></li></ul>
     </div>
     <div>
       <p class="f-h">{esc(site.t("f_areas"))}</p>
@@ -934,13 +978,14 @@ def footer_html(site: Site, page: dict) -> str:
         <li><a href="{esc(site.tel_href)}">{ICONS["phone"]} {esc(site.phone_disp)}</a></li>
         <li><a href="{esc(site.wa_href)}" target="_blank" rel="noopener">{ICONS["whatsapp"]} {esc(site.t("whatsapp"))}</a></li>
         {online_li}
+        <li><a href="{site.link("/contact/")}">{ICONS["clock"]} {esc(site.t("visit_times"))}</a></li>
       </ul>
       <ul class="f-locs">{locs}</ul>
     </div>
   </div>
   <div class="wrap f-bottom">
     <p>{site.t("f_disclaimer")}</p>
-    <p class="f-meta"><span>© {site.today.year} {T(d["brand"])}</span>{gst}{legal}</p>
+    <p class="f-meta"><span>© {T(d["brand"])}</span>{gst}{legal}</p>
   </div>
 </footer>"""
 
@@ -956,7 +1001,8 @@ def faq_html(site: Site, page: dict) -> str:
 
 def review_line(site: Site, reviewed: str) -> str:
     if filled(reviewed):
-        return esc(site.t("reviewed_by", doctor=site.f("doctor_name"), date=site.date(reviewed)))
+        about = f'<a href="{site.link("/about/")}">{esc(site.f("doctor_name"))}</a>'
+        return esc(site.t("reviewed_by", doctor="{doctor}", date=site.date(reviewed))).replace("{doctor}", about)
     return f'<mark class="ph">{esc(site.t("review_pending"))}</mark>'
 
 
@@ -987,6 +1033,7 @@ def condition_footer(site: Site, page: dict) -> str:
       <h2>{esc(site.t("questions_about", topic=c["short"]))}</h2>
       <p>{contact_para(site)}{site.t("bring_reports")}</p>
       {cta_buttons(site)}
+      {visit_links(site)}
     </div>
     <p class="note med-note">{rev} {esc(site.t("general_info"))}</p>
   </div>
@@ -1011,6 +1058,21 @@ def resource_footer(site: Site, page: dict) -> str:
   </div>
 </section>
 {faq_html(site, page)}"""
+
+
+def closing_box(site: Site, page: dict) -> str:
+    """Contact box at the end of any other page with "cta_heading" and "cta_text" in its header ({phone} is filled in)."""
+    phone = f'<a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>'
+    return f"""
+<section class="section section-follow">
+  <div class="wrap narrow">
+    <div class="cta-box">
+      <h2>{esc(page["cta_heading"])}</h2>
+      <p>{esc(page["cta_text"]).replace("{phone}", phone)}</p>
+      {cta_buttons(site)}
+    </div>
+  </div>
+</section>"""
 
 
 def crumbs_html(site: Site, page: dict) -> str:
@@ -1063,8 +1125,10 @@ def render_page(site: Site, page: dict, css_v: str, js_v: str) -> str:
         body += condition_footer(site, page)
     elif page.get("schema") == "resource":
         body += resource_footer(site, page)
-    elif page.get("faq"):
+    else:
         body += faq_html(site, page)
+        if page.get("cta_heading"):
+            body += closing_box(site, page)
     body = localise_links(site, page, body)
     canonical = site.abs(page["path"])
     robots = '<meta name="robots" content="noindex, nofollow">' if (site.draft or page.get("noindex")) else ""

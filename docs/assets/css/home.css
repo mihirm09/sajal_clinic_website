@@ -3,7 +3,6 @@
 
 /* Base */
 .home-v2 main { font-size: 17px; line-height: 1.6; }
-.home-v2 main > *, .hx-part > * { scroll-margin-top: 80px; }
 :is(.home-v2, .hx-part) h1, :is(.home-v2, .hx-part) h2, :is(.home-v2, .hx-part) h3 { margin: 0; }
 .home-v2 h2 { font-size: clamp(32px, 4.2vw, 48px); }
 :is(.home-v2 main, .hx-part) p { margin: 0; max-width: 66ch; }
@@ -58,7 +57,7 @@
 .hx-pick button { display: block; width: 100%; padding: 9px 0; border: 0; background: none; color: #cfaed3; font: 400 clamp(22px, 2.3vw, 30px)/1.2 var(--serif); text-align: left; cursor: pointer; }
 .hx-pick button:hover { color: #fff; }
 .hx-pick button[aria-pressed="true"] { color: var(--gold); }
-.no-js .hx-pick { display: none !important; }
+.no-js .hx-pick, .no-js #check, .no-js #ask { display: none !important; } /* without JavaScript the choices would do nothing */
 .hx-body { display: block; width: 100%; max-height: 640px; }
 .hx-body .g { cursor: pointer; fill: #e58bb4; stroke: #e58bb4; transition: fill .2s; }
 .hx-body .g.on { fill: var(--gold); stroke: var(--gold); }
@@ -78,7 +77,7 @@
 @media (max-width: 820px) {
   .hx-map { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
   :is(.home-v2, .hx-part) .hx-map .hx-pick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
-  .hx-pick button { width: auto; padding: 12px 14px; border: 1.5px solid #8d5a96; border-radius: 4px; color: #f7eaf3; font: 500 17px/1.2 var(--sans); }
+  .hx-pick button { width: auto; padding: 12px 14px; border: 1.5px solid #9a68a3; border-radius: 4px; color: #f7eaf3; font: 500 17px/1.2 var(--sans); }
   .hx-pick button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #2b1230; }
 }
 @media (max-width: 560px) {
@@ -119,9 +118,17 @@
 .hx-opts label:hover > span { border-color: var(--pink-ink); }
 .hx-opts input:checked + span { background: var(--aub); border-color: var(--chosen-edge); color: #fff; font-weight: 600; }
 .hx-opts input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
-.hx-dark .hx-opts label > span { background: none; border-color: #8d5a96; }
+.hx-dark .hx-opts label > span { background: none; border-color: #9a68a3; }
 .hx-dark .hx-opts label:hover > span { border-color: #fff; }
 .hx-dark .hx-opts input:checked + span { background: var(--gold); border-color: var(--gold); color: #2b1230; }
+
+.hx-opts { transition: opacity .2s; }
+fieldset:disabled .hx-opts { opacity: .5; } /* until home.js has started */
+/* High-contrast mode replaces our colours: show what is chosen in the system's own selection colours. */
+@media (forced-colors: active) {
+  .hx-opts input:checked + span, .hx-dark .hx-opts input:checked + span, .hx-pick button[aria-pressed="true"], .hx-week .on { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .hx-gauge i, .hx-gauge b, .hx-week svg { forced-color-adjust: none; }
+}
 
 /* Risk check */
 .hx-check-sec { background: var(--blush); }
