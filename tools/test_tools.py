@@ -48,6 +48,8 @@ CASES = [
     ("now('2026-12-26T14:00Z')", "Pimpri clinic, next open|Monday, 5:30 to 7 pm"),  # Sat 7:30 pm
     ("now('2026-12-27T06:30Z')", "Pimpri clinic, next open|Monday, 5:30 to 7 pm"),  # Sun
     ("H.message('myself', 'diabetes', 'clinic')", "Hello Dr Sajal, I would like an appointment at the Pimpri clinic for myself, about diabetes. Please let me know the available times."),  # noqa: E501
+    ("H.message('स्वतःसाठी', 'मधुमेहाबद्दल', 'clinic', true)", "नमस्कार डॉ. सजल, मला स्वतःसाठी मधुमेहाबद्दल पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा."),
+    ("H.message('माझ्या मुलासाठी/मुलीसाठी', 'थायरॉईडबद्दल', 'video', true)", "नमस्कार डॉ. सजल, मला माझ्या मुलासाठी/मुलीसाठी थायरॉईडबद्दल गुरुवारी व्हिडिओ सल्ला हवा आहे. कृपया उपलब्ध वेळ कळवा."),
     ("H.message('my child', 'thyroid', 'video')", "Hello Dr Sajal, I would like a Thursday video consultation for my child, about thyroid. Please let me know the available times."),  # noqa: E501
     # Homepage risk check, on the real form: nothing until all four are answered, then the score follows each change.
     ("pick('age', 20), pick('waist', 10), pick('activity', 20)", "\u2013|Answer all four to see your score"),

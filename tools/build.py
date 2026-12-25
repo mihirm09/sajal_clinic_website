@@ -63,6 +63,7 @@ DAY_NAMES_MR = {"Mo": "सोमवार", "Tu": "मंगळवार", "We":
 MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
 UI_EN = {
     "see_all_hours": "See all hours",
+    "appointment": "Appointment",
     "gland_map_alt": "Front view of the body showing where the hormone glands sit",
     "skip": "Skip to content", "menu": "Menu", "close": "Close", "nav_aria": "Main", "home_aria": "home",
     "wa_float_aria": "Chat with the clinic on WhatsApp", "quick_contact": "Quick contact",
@@ -360,7 +361,7 @@ def action_bar(site: Site, page: dict) -> str:
     if page.get("action_bar"):
         return f"""<nav class="action-bar action-bar-2" aria-label="{esc(site.t("quick_contact"))}">
   <a href="{esc(site.tel_href)}">{ICONS["phone"]}<span>{esc(site.t("call"))}</span></a>
-  <a class="ab-book" href="{esc(page["action_bar"])}">{ICONS["whatsapp"]}<span>Appointment</span></a>
+  <a class="ab-book" href="{esc(page["action_bar"])}">{ICONS["whatsapp"]}<span>{esc(site.t("appointment"))}</span></a>
 </nav>"""
     pim = site.d["locations"][0]
     return f"""<nav class="action-bar" aria-label="{esc(site.t("quick_contact"))}">
@@ -1195,6 +1196,13 @@ _LATIN_RUN = re.compile(rf"(?<![&#\w]){_WORD}(?:(?:\s+|\s*(?:{_ENT}|[/\-–,.’
 _SKIP = {"script", "style", "svg", "title", "textarea", "option"}
 
 
+def open_conjuncts(page_html: str) -> str:
+    """Marathi headings: the heading font (Tiro) stacks a tiny, blurred sa under the ta in "reports". A zero-width
+    non-joiner after the halant keeps the letters side by side, as the text font already does."""
+    return re.sub(r"<h([1-3])\b.*?</h\1>", lambda m: m.group(0).replace("\u091f\u094d\u0938", "\u091f\u094d\u200c\u0938"),
+                  page_html, flags=re.S)
+
+
 def mark_english(page_html: str) -> str:
     """Marathi pages: wrap runs of English words in the body text in <span lang="en">, so screen readers read
     "(Diabetes)" or "WhatsApp" with an English voice. Tags, attributes, scripts, SVG and elements that already
@@ -1271,9 +1279,9 @@ def main() -> int:
         site.wa_href = wa_link(site, page)  # every WhatsApp link on this page uses its own message
         page_html = mark_new_tabs(render_page(site, page, css_v, js_v), site.t("new_tab"))
         if site.lang == "mr":
-            page_html = mark_english(page_html)
+            page_html = open_conjuncts(mark_english(page_html))
         write(out_path(page), page_html, written)
-        hashes[page["path"]] = main_hash(page_html)
+        hashes[page["path"]] = main_hash(page_html.replace("\u200c", ""))  # a display fix, not a change of wording
 
     # sitemap + robots
     urls = ""

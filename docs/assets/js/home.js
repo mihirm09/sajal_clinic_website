@@ -1,4 +1,4 @@
-/* Homepages. Marathi uses only the hormone map; English also has the diabetes risk check, WhatsApp message, clinic hours.
+/* Homepages. Both languages: hormone map, WhatsApp message. English also: diabetes risk check, clinic hours.
    Nothing is stored or sent. The risk levels come from tools.js (ClinicTools.idrsLevel), loaded before this file. */
 (function () {
   function $(id) { return document.getElementById(id); }
@@ -25,7 +25,10 @@
       }
       return null;
     },
-    message: function (who, what, where) {
+    message: function (who, what, where, mr) {
+      if (mr) {
+        return "नमस्कार डॉ. सजल, मला " + who + " " + what + (where === "video" ? " गुरुवारी व्हिडिओ सल्ला हवा आहे." : " पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे.") + " कृपया उपलब्ध वेळ कळवा.";
+      }
       return "Hello Dr Sajal, I would like " + (where === "video" ? "a Thursday video consultation" : "an appointment at the Pimpri clinic") +
         " for " + who + ", about " + what + ". Please let me know the available times.";
     }
@@ -71,7 +74,7 @@
     var base = $("ask-go").getAttribute("href").split("?")[0];
     var write = function () {
       var where = chosen(ask, "where"), hospital = where === "hospital";
-      var msg = home.message(chosen(ask, "who"), chosen(ask, "what"), where);
+      var msg = home.message(chosen(ask, "who"), chosen(ask, "what"), where, /^mr/.test(document.documentElement.lang));
       $("ask-wa").hidden = hospital; $("ask-call").hidden = !hospital;
       text("ask-msg", msg);
       $("ask-go").href = base + "?text=" + encodeURIComponent(msg);

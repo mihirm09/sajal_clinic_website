@@ -9,6 +9,7 @@
   "h1": "पुण्यातील मधुमेह, थायरॉईड व हार्मोन तज्ज्ञ",
   "css": "home.css",
   "script": "home.js",
+  "action_bar": "#book",
   "faq_open": true,
   "faq": [
     ["पहिला सल्ला ऑनलाइन घेता येतो का?", "<p>होय. गुरुवारचा व्हिडिओ सल्ला नवीन आणि फॉलो-अप, दोन्ही रुग्णांसाठी आहे. मात्र मानेवरील गाठ, मधुमेहात पायांची तपासणी किंवा मुलाची/मुलीची वाढ मोजणे अशा काही गोष्टींसाठी प्रत्यक्ष तपासणी लागते. अशा वेळी क्लिनिकला येण्यास सांगितले जाऊ शकते.</p>"],
@@ -24,7 +25,7 @@
       <p class="eyebrow">{{doctor_name}} · {{doctor_title}}</p>
       <h1>पुण्यातील मधुमेह, थायरॉईड व हार्मोन तज्ज्ञ</h1>
       <p class="lead">प्रौढ, मुले व किशोरवयीनांसाठी तज्ज्ञ उपचार. सखोल तपासणी आणि स्पष्ट उपचार आराखडा, तोही सोप्या भाषेत. पुढे काय करायचे, हे प्रत्येक भेटीनंतर तुम्हाला नेमके कळते.</p>
-      <div class="cta-row">{{btn_whatsapp}}{{btn_call}}</div>
+      <div class="cta-row"><a class="btn btn-primary" href="#book">{{icon_whatsapp}}<span>अपॉइंटमेंटसाठी संदेश पाठवा</span></a>{{btn_call}}</div>
       <ul class="hero-points">
         <li>मोरेवाडी, पिंपरी (PCMC) येथे खाजगी क्लिनिक</li>
         <li>सह्याद्री सुपर स्पेशालिटी हॉस्पिटल, डेक्कन जिमखाना येथे सल्ला</li>
@@ -49,6 +50,7 @@
   </div>
 </section>
 
+<div class="hx-part">
 <div class="hx-zari"></div>
 <section class="hx-band hx-dark hx-map-sec" id="map" aria-labelledby="map-h">
   <div class="hx-intro">
@@ -120,6 +122,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <section class="section tint" aria-labelledby="cond-h">
   <div class="wrap">
@@ -167,21 +170,68 @@
   </div>
 </section>
 
+<div class="hx-part">
 <div class="hx-zari"></div>
-<section class="section visit-dark" aria-labelledby="visit-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="visit-h">तुमची भेट</h2>
-      <p>ऑनलाइन बुकिंग नाही. फक्त संदेश पाठवा किंवा फोन करा; क्लिनिकची टीम तुमच्यासाठी वेळ ठरवेल.</p>
-    </div>
-    <ol class="steps">
-      <li><h3>संपर्क साधा</h3><p><strong class="hl">पिंपरी क्लिनिक:</strong> WhatsApp करा किंवा <a class="hl" href="{{tel_href}}">{{phone_display}}</a> वर कॉल करा.<br><span class="step-sub">सह्याद्री हॉस्पिटल, डेक्कन जिमखाना: हॉस्पिटल रिसेप्शनला {{hospital_reception}} वर कॉल करा.</span><br><span class="step-sub">प्रत्यक्ष येणे शक्य नाही? गुरुवारी WhatsApp व्हिडिओ कॉलद्वारे <a href="/online-consultation/">ऑनलाइन सल्ला</a>.</span></p></li>
-      <li><h3>तुमचे रिपोर्ट्स आणा</h3><p>जुने रिपोर्ट्स व प्रिस्क्रिप्शन, सध्याच्या औषधांची यादी, आणि घरी साखर तपासत असाल तर त्याच्या नोंदी.</p></li>
-      <li><h3>स्पष्ट उपचार आराखडा</h3><p>सविस्तर तपासणी, आवश्यक असल्यास चाचण्या, आणि उपचार व फॉलो-अपचा आराखडा, तोही सोप्या भाषेत.</p></li>
-    </ol>
-    <div class="cta-row cta-center mt-md">{{btn_whatsapp}}{{btn_call}}</div>
+<section class="hx-band hx-dark" id="book" aria-labelledby="book-h">
+  <div class="hx-intro">
+    <h2 id="book-h">अपॉइंटमेंट हवी आहे? क्लिनिकला संदेश पाठवा</h2>
+    <p>खालील तीन पर्याय निवडा, तुमचा WhatsApp संदेश आपोआप तयार होईल. वेळ ठरवण्यासाठी क्लिनिकची टीम तुम्हाला उत्तर देईल. फोनवर बोलायचे असेल, तर <a href="{{tel_href}}">{{phone_display}}</a> वर कॉल करा.</p>
   </div>
+  <div class="hx-book">
+    <!-- The first two answers' values are the words used in the message (home.js). -->
+    <form id="ask" autocomplete="off">
+      <fieldset>
+        <legend>अपॉइंटमेंट कोणासाठी हवी आहे?</legend>
+        <div class="hx-opts">
+          <label><input type="radio" name="who" value="स्वतःसाठी" checked><span>स्वतःसाठी</span></label>
+          <label><input type="radio" name="who" value="माझ्या मुलासाठी/मुलीसाठी"><span>मुलासाठी/मुलीसाठी</span></label>
+          <label><input type="radio" name="who" value="कुटुंबातील व्यक्तीसाठी"><span>कुटुंबातील व्यक्तीसाठी</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>कशाबद्दल सल्ला हवा आहे?</legend>
+        <div class="hx-opts">
+          <label><input type="radio" name="what" value="मधुमेहाबद्दल" checked><span>मधुमेह</span></label>
+          <label><input type="radio" name="what" value="थायरॉईडबद्दल"><span>थायरॉईड</span></label>
+          <label><input type="radio" name="what" value="PMOS (PCOS) बद्दल"><span>PMOS (PCOS)</span></label>
+          <label><input type="radio" name="what" value="वजनाबद्दल"><span>वजन</span></label>
+          <label><input type="radio" name="what" value="हाडे किंवा कॅल्शियमबद्दल"><span>हाडे किंवा कॅल्शियम</span></label>
+          <label><input type="radio" name="what" value="गर्भावस्थेबद्दल"><span>गर्भावस्था</span></label>
+          <label><input type="radio" name="what" value="वाढ किंवा वयात येण्याबद्दल"><span>वाढ किंवा वयात येणे</span></label>
+          <label><input type="radio" name="what" value="हार्मोनच्या इतर तक्रारीबद्दल"><span>हार्मोनची इतर तक्रार</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>सल्ला कुठे घ्यायचा आहे?</legend>
+        <div class="hx-opts">
+          <label><input type="radio" name="where" value="clinic" checked><span>पिंपरी क्लिनिक</span></label>
+          <label><input type="radio" name="where" value="video"><span>गुरुवारी व्हिडिओ कॉल</span></label>
+          <label><input type="radio" name="where" value="hospital"><span>सह्याद्री हॉस्पिटल, डेक्कन</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="hx-chat" aria-live="polite">
+      <div id="ask-wa">
+        <h3>तुमचा संदेश</h3>
+        <p class="hx-msg" id="ask-msg">नमस्कार डॉ. सजल, मला स्वतःसाठी मधुमेहाबद्दल पिंपरी क्लिनिकमध्ये अपॉइंटमेंट हवी आहे. कृपया उपलब्ध वेळ कळवा.</p>
+        <a class="hx-btn" id="ask-go" target="_blank" rel="noopener" href="https://wa.me/{{wa_number}}">{{icon_whatsapp}}<span>WhatsApp मध्ये उघडा</span></a>
+        <p class="hx-small">तुम्ही WhatsApp मध्ये संदेश पाठवेपर्यंत क्लिनिकला काहीही जात नाही. पाठवण्यापूर्वी त्यात बदल करता येतो.</p>
+      </div>
+      <div id="ask-call" hidden>
+        <h3>अपॉइंटमेंटसाठी हॉस्पिटलला कॉल करा</h3>
+        <p class="hx-msg">सह्याद्री हॉस्पिटलमधील अपॉइंटमेंट हॉस्पिटल रिसेप्शनकडून ठरवली जाते, WhatsApp वर नाही.</p>
+        <p class="hx-call">{{icon_phone}}<span>कॉल करा: {{hospital_reception}}</span></p>
+        <p class="hx-small">एंडोक्रिनोलॉजी OPD मध्ये डॉ. सजल कामत यांची अपॉइंटमेंट हवी आहे, असे सांगा.</p>
+      </div>
+    </div>
+  </div>
+  <ul class="hx-steps">
+    <li><h3>तुमचे रिपोर्ट्स आणा</h3>जुने रिपोर्ट्स व प्रिस्क्रिप्शन, सध्याच्या औषधांची यादी, आणि घरी साखर तपासत असाल तर त्याच्या नोंदी.</li>
+    <li><h3>स्पष्ट उपचार आराखडा</h3>सविस्तर तपासणी, आवश्यक असल्यास चाचण्या, आणि उपचार व फॉलो-अपचा आराखडा, तोही सोप्या भाषेत.</li>
+    <li><h3>प्रत्यक्ष येणे शक्य नाही?</h3>गुरुवारी WhatsApp व्हिडिओ कॉलद्वारे <a href="/online-consultation/">ऑनलाइन सल्ला</a> घेता येतो, भारतातून किंवा परदेशातून. नवीन रुग्णांसाठीही ही सोय आहे.</li>
+  </ul>
 </section>
+</div>
 
 <section class="section tint" aria-labelledby="loc-h">
   <div class="wrap">
