@@ -59,7 +59,7 @@ EXTRA_CSS = {"en": ["v2.css"], "mr": ["v2.css", "mr.css"]}
 # UI_EN or i18n/mr.json "ui"; translated facts (doctor title, locations, About lists...) from i18n/mr.json "facts".
 LANGS = {"en": {"prefix": "", "html": "en-IN", "og": "en_IN"},
          "mr": {"prefix": "/mr", "html": "mr-IN", "og": "mr_IN"}}
-DAY_NAMES_MR = {"Mo": "सोम", "Tu": "मंगळ", "We": "बुध", "Th": "गुरु", "Fr": "शुक्र", "Sa": "शनि", "Su": "रवि"}
+DAY_NAMES_MR = {"Mo": "सोमवार", "Tu": "मंगळवार", "We": "बुधवार", "Th": "गुरुवार", "Fr": "शुक्रवार", "Sa": "शनिवार", "Su": "रविवार"}
 MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"]
 UI_EN = {
     "see_all_hours": "See all hours",
