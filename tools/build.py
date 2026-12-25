@@ -492,10 +492,14 @@ def hours_html(site: Site, loc: dict) -> str:
     return out
 
 
-def address_lines(loc: dict) -> str:
+def address_lines(site: Site, loc: dict, short=False) -> str:
+    """Marathi pages show the address in Devanagari first, then in English for maps and taxis; the footer (short) only the first."""
     l1 = T(loc["street"])
     l2 = T(f'{loc["locality"]}, {loc["city"]} {loc["postal_code"]}'.strip())
-    return f"{l1}<br>{l2}, {T(loc['region'])}"
+    local = "<br>".join(T(x) for x in site.loc(loc, "address_lines") or [])
+    if local and short:
+        return local
+    return f"{local}{'<br>' if local else ''}{l1}<br>{l2}, {T(loc['region'])}"
 
 
 def maps_link(loc: dict) -> str:
@@ -510,7 +514,7 @@ def locations_cards(site: Site) -> str:
 <article class="card loc-card">
   <p class="eyebrow">{icon}{T(site.loc(loc, "kind"))}</p>
   <h3>{T(site.loc(loc, "name"))}</h3>
-  <p class="addr">{address_lines(loc)}</p>
+  <p class="addr">{address_lines(site, loc)}</p>
   {hours_html(site, loc)}
   <p class="card-links"><a href="{esc(maps_link(loc))}" target="_blank" rel="noopener">{esc(site.t("get_directions"))} {ICONS["arrow"]}</a></p>
 </article>"""
@@ -532,7 +536,7 @@ def locations_full(site: Site) -> str:
   <div class="loc-info">
     <p class="eyebrow">{T(site.loc(loc, "kind"))}</p>
     <h2 id="h-{esc(loc["id"])}">{T(site.loc(loc, "name"))}</h2>
-    <p class="addr">{ICONS["pin"]}<span>{address_lines(loc)}</span></p>
+    <p class="addr">{ICONS["pin"]}<span>{address_lines(site, loc)}</span></p>
     <p class="addr">{ICONS["phone"]}<span>{reception or f'<a href="tel:+91{tel}">{esc(phone_display(phone))}</a>'}</span></p>
     <div class="addr">{ICONS["clock"]}<div>{hours_html(site, loc) or f'<p class="note">{esc(site.t("call_confirm"))}</p>'}</div></div>
     {site_link}
@@ -674,7 +678,7 @@ def build_tokens(site: Site, page: dict) -> dict:
         "registration_number": T(d["registration_number"]), "registration_council": T(site.f("registration_council")),
         "registration_line": registration_line(site), "registration_line_br": registration_line(site, "<br>"),
         "phone_display": esc(site.phone_disp), "phone_link": f'<a href="{esc(site.tel_href)}">{esc(site.phone_disp)}</a>', "tel_href": esc(site.tel_href), "wa_href": esc(site.wa_href),
-        "experience_years": T(site.about("experience_years")), "languages": T(site.about("languages")),
+        "experience_years": T(site.about("experience_years")), "experience_years_of": T(site.about("experience_years_of")), "languages": T(site.about("languages")),
         "about_education": ul([edu_line(e) if isinstance(e, dict) else e for e in site.about("education")]),
         "about_experience": ul([exp_line(e) if isinstance(e, dict) else e for e in site.about("experience")]),
         "about_training": about_training(site),
@@ -689,8 +693,8 @@ def build_tokens(site: Site, page: dict) -> dict:
         "hospital_reception": hospital_reception(site),
         "home_week": home_week(site), "home_training": home_training(site),
         "home_past_roles": ul([exp_line(e) for e in d.get("about", {}).get("experience", []) if not e.get("current")] + d.get("about", {}).get("research", [])),
-        "pimpri_address": address_lines(d["locations"][0]), "pimpri_maps": esc(maps_link(d["locations"][0])),
-        "hospital_address": address_lines(d["locations"][1]), "hospital_maps": esc(maps_link(d["locations"][1])),
+        "pimpri_address": address_lines(site, d["locations"][0]), "pimpri_maps": esc(maps_link(d["locations"][0])),
+        "hospital_address": address_lines(site, d["locations"][1]), "hospital_maps": esc(maps_link(d["locations"][1])),
         "wa_number": "91" + digits10(d["whatsapp_number"]), "google_reviews_url": esc(d["google_reviews_url"]),
         # "updated" in the page meta: the date the page's text last changed (Privacy). Never the build date,
         # or every rebuild would re-date the policy.
@@ -896,7 +900,7 @@ def footer_html(site: Site, page: dict) -> str:
     d = site.d
     cond_links = "".join(f'<li><a href="{p["path"]}">{esc(p["condition"]["card_title"])}</a></li>' for p in condition_pages(site)
                          if linkable(site, p, page))
-    locs = "".join(f'<li><strong>{T(site.loc(l, "name"))}</strong><br>{address_lines(l)}</li>' for l in d["locations"])
+    locs = "".join(f'<li><strong>{T(site.loc(l, "name"))}</strong><br>{address_lines(site, l, short=True)}</li>' for l in d["locations"])
     res = page_by_path(site, site.link("/resources/"))
     res_html = (f'<p class="f-h f-h2">{esc(site.t("f_resources"))}</p><ul class="f-links"><li><a href="{site.link("/resources/")}">{site.t("f_res_link")}</a></li></ul>'
                 if linkable(site, res, page) else "")
