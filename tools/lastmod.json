@@ -32,8 +32,8 @@
   "hash": "7af345c04f847865"
  },
  "/conditions/obesity-metabolic/": {
-  "date": "2026-12-24",
-  "hash": "61054301a54ab66f"
+  "date": "2026-12-25",
+  "hash": "d83b92ddfb2d6724"
  },
  "/conditions/osteoporosis-bone/": {
   "date": "2026-12-01",
@@ -68,12 +68,12 @@
   "hash": "f30834e7d06deac0"
  },
  "/mr/": {
-  "date": "2026-12-24",
-  "hash": "1a1ca23943b9af39"
+  "date": "2026-12-25",
+  "hash": "e03cf5427c1e2157"
  },
  "/mr/about/": {
-  "date": "2026-12-24",
-  "hash": "9f99bef096adaa11"
+  "date": "2026-12-25",
+  "hash": "2454922db7190657"
  },
  "/mr/conditions/": {
   "date": "2026-12-24",
@@ -84,44 +84,44 @@
   "hash": "de62f9d0d754e6fe"
  },
  "/mr/conditions/diabetes/": {
-  "date": "2026-12-24",
-  "hash": "658895f402c1f306"
+  "date": "2026-12-25",
+  "hash": "1f0a6c6d1d338f04"
  },
  "/mr/conditions/gender-affirming-care/": {
   "date": "2026-12-11",
   "hash": "668346d5df399609"
  },
  "/mr/conditions/menopause/": {
-  "date": "2026-12-24",
-  "hash": "82c943f162570314"
+  "date": "2026-12-25",
+  "hash": "c90506aac2d5d207"
  },
  "/mr/conditions/mens-womens-hormones/": {
-  "date": "2026-12-24",
-  "hash": "d01ad25973035ee3"
+  "date": "2026-12-25",
+  "hash": "92f888508eb3f6da"
  },
  "/mr/conditions/obesity-metabolic/": {
-  "date": "2026-12-24",
-  "hash": "29fabffdebc3709c"
+  "date": "2026-12-25",
+  "hash": "f3379f3a89243e16"
  },
  "/mr/conditions/osteoporosis-bone/": {
-  "date": "2026-12-24",
-  "hash": "7b087256f91e40ef"
+  "date": "2026-12-25",
+  "hash": "cb42eb1a39b6f663"
  },
  "/mr/conditions/pcos/": {
-  "date": "2026-12-24",
-  "hash": "4875a7163b1cc5f2"
+  "date": "2026-12-25",
+  "hash": "1ad1d336dfc89c81"
  },
  "/mr/conditions/pituitary-adrenal/": {
-  "date": "2026-12-24",
-  "hash": "52e75c718d558a84"
+  "date": "2026-12-25",
+  "hash": "2eed34b8ac07bfa8"
  },
  "/mr/conditions/pregnancy-hormones/": {
   "date": "2026-12-24",
   "hash": "31b4173bbeac2bfb"
  },
  "/mr/conditions/thyroid/": {
-  "date": "2026-12-24",
-  "hash": "2c8b6368e0ce8506"
+  "date": "2026-12-25",
+  "hash": "0134d2bf13af136f"
  },
  "/mr/contact/": {
   "date": "2026-12-24",
@@ -132,12 +132,12 @@
   "hash": "f2747caa4a57ff98"
  },
  "/mr/online-consultation/": {
-  "date": "2026-12-11",
-  "hash": "0586e8e1b7c44a88"
+  "date": "2026-12-25",
+  "hash": "0a90e43de9d25650"
  },
  "/mr/paediatric-endocrinology/": {
-  "date": "2026-12-24",
-  "hash": "ea5f8d1f146eedbc"
+  "date": "2026-12-25",
+  "hash": "a1b4248c511d6a41"
  },
  "/mr/privacy/": {
   "date": "2026-12-25",
@@ -184,16 +184,16 @@
   "hash": "40babb2817d0a32b"
  },
  "/mr/resources/thyroid-report/": {
-  "date": "2026-12-24",
-  "hash": "91a46591f4c8e83b"
+  "date": "2026-12-25",
+  "hash": "ef215259b3212a02"
  },
  "/mr/resources/thyroid-tablet/": {
   "date": "2026-12-11",
   "hash": "8c90e4d2a3309721"
  },
  "/mr/resources/vitamin-d-report/": {
-  "date": "2026-12-24",
-  "hash": "3adbe81ddd39200d"
+  "date": "2026-12-25",
+  "hash": "9e78658c77825b03"
  },
  "/online-consultation/": {
   "date": "2026-12-06",

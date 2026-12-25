@@ -79,12 +79,12 @@ def resolve(href: str) -> Path | None:
 
 
 def share_card_errors(url_path: str, og_image: str, metas: dict, cards: dict) -> list:
-    """The preview picture must exist; published English pages need an up-to-date card of their own."""
+    """The preview picture must exist; published pages need an up-to-date card of their own."""
     img = urlparse(og_image).path
     if not img or not (DOCS / img.lstrip("/")).exists():
         return [f"{url_path}: link-preview image missing ({og_image or 'none'})"]
     meta = metas.get(url_path, {})
-    if url_path.startswith("/mr/") or url_path == "/404.html" or meta.get("noindex") or meta.get("hidden"):
+    if url_path == "/404.html" or meta.get("noindex") or meta.get("hidden"):
         return []
     own = img.startswith("/assets/img/share/")
     if meta.get("share_card") is False:

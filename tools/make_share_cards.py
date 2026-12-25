@@ -2,23 +2,29 @@
 
     .venv/bin/python tools/make_share_cards.py      then run tools/build.py and tools/check.py
 
-Writes docs/assets/img/share/*.jpg for every published English page, and tools/share_cards.json
+Writes docs/assets/img/share/*.jpg for every published English and Marathi page, and tools/share_cards.json
 (which heading each card shows, so check.py can spot an out-of-date card). Each title is the page's
 own h1, so a card never says anything the page does not. Re-run after adding a page or changing an h1.
 A page with "share_card": false keeps the plain logo (gender-affirming care, for privacy).
 Design (December 2026): the website's own look. Title on blush at the left; at the right the doctor's photo, or the
 emblem on white, edge to edge; the gold and pink border strip above an aubergine bar.
-Needs Pillow (dev-only, in the git-ignored .venv).
+Marathi cards (mr*.jpg) are laid out by headless Chrome, because Pillow here cannot join Devanagari letters.
+Needs Pillow (dev-only, in the git-ignored .venv) and Chrome.
 """
 from __future__ import annotations
 
+import base64
 import html
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+from test_tools import find_chrome
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "docs" / "assets" / "img"
@@ -146,9 +152,80 @@ def make(path, h1, label):
     print(f"{dest.name}: {size}px, {len(lines)} line(s), {dest.stat().st_size // 1024} KB")
 
 
+def label_mr(path, text):
+    """The page's own line above its heading; for areas of care and resources, the part after the dot."""
+    if path in ("/mr/privacy/", "/mr/disclaimer/"):
+        return "वेबसाइटविषयी माहिती"
+    if path == "/mr/":
+        return "प्रौढ, मुले व किशोरवयीन"
+    if path == "/mr/about/":
+        return LABELS["/about/"]
+    if path.startswith("/mr/conditions/") and path != "/mr/conditions/" or path == "/mr/paediatric-endocrinology/":
+        return "उपचार क्षेत्र"
+    m = re.search(r'class="eyebrow">([^<{]+)<', text)
+    if not m:
+        sys.exit(f"ERROR: no label for {path}: add it to label_mr")
+    return html.unescape(m.group(1)).replace("रुग्णांसाठी माहिती · ", "")
+
+
+def make_mr(cards):
+    """Marathi cards, same layout as make(). Ten to a page, one screenshot per page, then cut up."""
+    b64 = lambda p: base64.b64encode(p.read_bytes()).decode()
+    face = lambda fam, w, f: (f"@font-face{{font-family:{fam};font-weight:{w};"
+                              f"src:url(data:font/woff2;base64,{b64(FONTS / f)})}}")
+    rgb = lambda c: "rgb(%d,%d,%d)" % c
+    facts = json.loads((ROOT / "i18n" / "mr.json").read_text("utf-8"))["facts"]
+    name, role = facts["doctor_name"], facts["doctor_title"].split(" (")[0]
+    css = "".join([
+        face("SansL", 400, "mukta-latin-400.woff2"), face("SansL", 600, "mukta-latin-600.woff2"),
+        face("SansD", 400, "mukta-devanagari-400.woff2"), face("SansD", 600, "mukta-devanagari-600.woff2"),
+        face("SerifL", 400, "tiro-devanagari-marathi-latin.woff2"), face("SerifD", 400, "tiro-devanagari-marathi.woff2"),
+        f"*{{margin:0;box-sizing:border-box}}body{{width:{W}px}}"
+        f".c{{position:relative;width:{W}px;height:{H}px;overflow:hidden;background:{rgb(BLUSH)};font:600 34px/1.3 SansL,SansD}}"
+        f".t{{position:absolute;left:{M}px;top:0;width:{W - PANEL - 36 - M}px;height:{TOP}px;display:flex;flex-direction:column;justify-content:center}}"
+        f".l{{color:{rgb(PINK)};margin-bottom:14px;white-space:nowrap;align-self:flex-start}}"
+        f"h1{{font:400 104px/1.24 SerifL,SerifD;color:{rgb(PLUM)};text-wrap:balance}}h1 span{{white-space:nowrap}}"
+        f".p{{position:absolute;right:0;top:0;width:{PANEL}px;height:{TOP}px;background:#fff;display:grid;place-items:center}}"
+        f".p .d{{width:100%;height:100%;object-fit:cover;object-position:50% 20%}}.p .e{{width:360px}}"
+        f".b{{position:absolute;left:0;right:0;bottom:0;height:{BAR}px;padding:0 {M}px;background:{rgb(AUBERGINE)};color:#fff;"
+        f"display:flex;align-items:center;gap:18px;font-size:36px}}.b i{{font:400 29px SansL,SansD}}"
+        f".b u{{margin-left:auto;font-size:32px;text-decoration:none;color:{rgb(GOLD)}}}"])
+    pics = {k: f"data:image/webp;base64,{b64(IMG / f)}" for k, f in
+            (("d", "dr-sajal-kamat-900.webp"), ("e", "emblem-400.webp"))}
+    # Largest title that takes at most three lines, does not spill sideways, and leaves room for the label.
+    fit = ("document.fonts.ready.then(()=>{document.querySelectorAll('.c').forEach(c=>{const h=c.querySelector('h1'),l=c.querySelector('.l'),"
+           "t=c.querySelector('.t');let s=104;for(;s>40;s-=2){h.style.fontSize=s+'px';"
+           f"if(h.scrollWidth<=t.clientWidth&&h.offsetHeight<=s*1.24*3+4&&h.offsetHeight+l.offsetHeight<={TOP - 90})break}}"
+           "for(let n=34;l.offsetWidth>t.clientWidth&&n>21;n--)l.style.fontSize=n+'px'})})")
+    keep = lambda t: re.sub(r"(व्हिटॅमिन D|टाइप 1|PMOS साठी|\([^)]*\))", r"<span>\1</span>", html.escape(t))
+    with tempfile.TemporaryDirectory() as tmp:
+        for i in range(0, len(cards), 10):
+            part = cards[i:i + 10]
+            body = "".join(
+                f'<div class="c"><div class="t"><p class="l">{html.escape(label)}</p><h1>{keep(h1)}</h1></div>'
+                f'<div class="p"><img class="{k}" src="{pics[k]}"></div>'
+                f'<div class="b">{name}<i>{role}</i><u>drsajalkamat.com</u></div></div>'
+                for path, h1, label in part for k in ["d" if path[3:] in PHOTO else "e"])
+            page, shot = Path(tmp) / "cards.html", Path(tmp) / "cards.png"
+            page.write_text(f"<!doctype html><html lang=mr><meta charset=utf-8><style>{css}</style>{body}<script>{fit}</script>", "utf-8")
+            shot.unlink(missing_ok=True)
+            subprocess.run([find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                            f"--user-data-dir={tmp}/profile", "--virtual-time-budget=5000", f"--window-size={W},{H * len(part)}",
+                            f"--screenshot={shot}", page.as_uri()], check=True, capture_output=True, timeout=60)
+            im = Image.open(shot).convert("RGB")
+            if im.size != (W, H * len(part)):
+                sys.exit(f"ERROR: Chrome made a {im.size} picture")
+            for n, (path, _, _) in enumerate(part):
+                card = im.crop((0, H * n, W, H * (n + 1)))
+                strip(ImageDraw.Draw(card), TOP)
+                dest = OUT / card_name(path)
+                card.save(dest, quality=90, optimize=True)
+                print(f"{dest.name}: {dest.stat().st_size // 1024} KB")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    index = {}
+    index, marathi = {}, []
     for src in sorted((ROOT / "pages").rglob("*.html")):
         text = src.read_text("utf-8")
         m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", text, re.S)
@@ -156,11 +233,15 @@ def main():
             continue
         meta = json.loads(m.group(1))
         path = meta["path"]
-        if (path.startswith("/mr/") or path == "/404.html" or meta.get("noindex") or meta.get("hidden")
+        if (path == "/404.html" or meta.get("noindex") or meta.get("hidden")
                 or meta.get("share_card") is False):
             continue
-        make(path, meta["h1"], label_for(path, text))
+        if path.startswith("/mr/"):
+            marathi.append((path, meta["h1"], label_mr(path, text)))
+        else:
+            make(path, meta["h1"], label_for(path, text))
         index[path] = meta["h1"]
+    make_mr(marathi)
     for old in OUT.glob("*.jpg"):
         if old.name not in {card_name(p) for p in index}:
             old.unlink()
