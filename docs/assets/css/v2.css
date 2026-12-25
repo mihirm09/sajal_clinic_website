@@ -185,3 +185,5 @@ main .hours-bar a { color: #fff; }
 main .hours-bar a:hover { color: var(--gold); }
 @media (max-width: 1020px) { main .hours-bar { padding: 12px 0; font-size: 15px; } .hours-bar b { font-size: 19px; } }
 @media (max-width: 359px), (min-width: 700px) and (max-width: 819px) { main .hours-bar { font-size: 14px; } .hours-bar b { font-size: 17px; } }
+/* The "page not found" message is centred, so its narrow column is too */
+.notfound .wrap.narrow { max-width: 780px; margin-inline: auto; padding-inline: var(--gut); }
