@@ -18,6 +18,7 @@
     medMsg: "30 ते 50 स्कोअर म्हणजे मध्यम धोका. रक्तातील साखरेची तपासणी आणि वजन, आहार व व्यायामातील आरोग्यदायी बदल यांबद्दल डॉक्टरांशी चर्चा करणे उपयुक्त ठरेल.",
     lowMsg: "30 पेक्षा कमी स्कोअर म्हणजे सध्या कमी धोका. सक्रिय राहणे आणि कंबरेचा घेर निरोगी ठेवणे यांमुळे धोका कमी राहतो. वय वाढेल तसे नियमित तपासण्या तरीही आवश्यक आहेत.",
     idrsNote: "हा स्कोअर धोक्याचा अंदाज देतो. तो मधुमेहाचे निदान करत नाही.",
+    idrsAny: "स्कोअर कितीही असला, तरी तुमचे वय 30 किंवा जास्त असेल, PMOS असेल, गर्भावस्थेत मधुमेह झाला असेल, किंवा जास्त तहान, वारंवार लघवी किंवा वजन कमी होणे अशी लक्षणे असतील, तर रक्तातील साखरेची तपासणी करून घ्या.",
     bmiRange: "कृपया 100 ते 230 सेमी दरम्यान उंची आणि 25 ते 300 किलो दरम्यान वजन भरा.",
     waistRange: "कृपया कंबरेचा घेर 40 ते 200 सेमी दरम्यान भरा, किंवा तो रिकामा ठेवा.",
     under: "निरोगी मर्यादेपेक्षा कमी (कमी वजन)", healthy: "भारतीयांसाठी निरोगी मर्यादेत",
@@ -26,7 +27,7 @@
     pickSex: "कंबरेचा घेर तपासण्यासाठी स्त्री किंवा पुरुष निवडा.",
     waistHigh: function (w, l) { return "तुमच्या कंबरेचा घेर " + w + " सेमी आहे, जो " + l + " सेमी किंवा अधिक आहे. याचा अर्थ पोटाभोवती जास्त चरबी आहे. BMI सामान्य असला तरीही याचा संबंध मधुमेह व हृदयविकाराच्या जास्त धोक्याशी आहे."; },
     waistOk: function (w, l, f) { return "तुमच्या कंबरेचा घेर " + w + " सेमी आहे, जो भारतीय " + (f ? "स्त्रियांसाठी" : "पुरुषांसाठी") + " वापरल्या जाणाऱ्या " + l + " सेमी मर्यादेपेक्षा कमी आहे."; },
-    bmiNote: "BMI स्नायू व चरबी यांतील फरक सांगत नाही, आणि मुले, गर्भावस्था व वयस्कर व्यक्तींमध्ये त्याचा वापर वेगळ्या प्रकारे होतो.",
+    bmiNote: "BMI च्या मर्यादा स्त्रिया व पुरुषांसाठी सारख्याच आहेत. BMI स्नायू व चरबी यांतील फरक सांगत नाही, आणि मुले, गर्भावस्था व वयस्कर व्यक्तींमध्ये त्याचा वापर वेगळ्या प्रकारे होतो.",
     result: "तुमचा निकाल",
     a1cLow: "5.7% पेक्षा कमी HbA1c सामान्य मर्यादेत आहे.",
     a1cMid: "5.7% ते 6.4% HbA1c प्रीडायबेटीसच्या मर्यादेत आहे.",
@@ -43,6 +44,7 @@
     medMsg: "A score of 30 to 50 means a moderate risk. A blood sugar test and healthy changes to weight, food and activity are worth discussing with a doctor.",
     lowMsg: "A score below 30 means a low risk at present. Staying active and keeping a healthy waist size help keep it low. Regular check-ups are still advised as you get older.",
     idrsNote: "This score estimates risk. It does not diagnose diabetes.",
+    idrsAny: "Whatever your score, have a blood sugar test if you are 30 or over, have PMOS, had diabetes in pregnancy, or have thirst, frequent urination or weight loss.",
     bmiRange: "Please enter a height between 100 and 230 cm and a weight between 25 and 300 kg.",
     waistRange: "Please enter a waist size between 40 and 200 cm, or leave it blank.",
     under: "below the healthy range (underweight)", healthy: "in the healthy range for Asian Indians",
@@ -51,7 +53,7 @@
     pickSex: "Select female or male to check your waist size.",
     waistHigh: function (w, l) { return "Your waist of " + w + " cm is at or above " + l + " cm, which indicates excess fat around the abdomen. This is linked to a higher risk of diabetes and heart disease, even when BMI is normal."; },
     waistOk: function (w, l, f) { return "Your waist of " + w + " cm is below the " + l + " cm limit used for Asian Indian " + (f ? "women" : "men") + "."; },
-    bmiNote: "BMI does not distinguish muscle from fat and is not used in the same way for children, pregnancy or older adults.",
+    bmiNote: "The BMI ranges are the same for men and women. BMI does not distinguish muscle from fat and is not used in the same way for children, pregnancy or older adults.",
     result: "Your result",
     a1cLow: "An HbA1c below 5.7% is in the normal range.",
     a1cMid: "An HbA1c of 5.7% to 6.4% is in the prediabetes range.",
@@ -69,6 +71,8 @@
     /* IDRS total -> level: below 30 low, 30 to 50 moderate, 60 or more high */
     idrsLevel: function (total) { return total >= 60 ? "high" : total >= 30 ? "medium" : "low"; },
     bmi: function (cm, kg) { return kg / Math.pow(cm / 100, 2); },
+    /* The BMI as shown, to one decimal. The category is chosen from this number, so the two always agree. */
+    bmiShown: function (b) { return round(b, 1); },
     /* Asian Indian BMI cut-offs: 18.5, 23, 25 */
     bmiLevel: function (b) { return b < 18.5 ? "under" : b < 23 ? "healthy" : b < 25 ? "over" : "obese"; },
     /* Asian Indian waist limits: 80 cm women, 90 cm men */
@@ -102,7 +106,7 @@
       if (missing) { show(box, "info", T.allFour, ""); return; }
       var level = calc.idrsLevel(total);
       var title = T.score(total, T[level]), msg = { high: T.highMsg, medium: T.medMsg, low: T.lowMsg }[level];
-      show(box, level, title, "<p>" + msg + "</p><p class=\"note\">" + T.idrsNote + "</p>");
+      show(box, level, title, "<p>" + msg + "</p><p>" + T.idrsAny + "</p><p class=\"note\">" + T.idrsNote + "</p>");
       box.focus();
     });
   }
@@ -122,7 +126,7 @@
       if (hasWaist && !calc.waistOk(waist)) {
         show(box, "info", T.waistRange, ""); return;
       }
-      var b = calc.bmi(h, w), r = Math.round(b * 10) / 10, cat = calc.bmiLevel(b);
+      var b = calc.bmi(h, w), r = calc.bmiShown(b).toFixed(1), cat = calc.bmiLevel(calc.bmiShown(b));
       var level = { under: "medium", healthy: "low", over: "medium", obese: "high" }[cat];
       var html = "<p>" + T.bmiIs(r, T[cat]) + "</p>";
       if (hasWaist) {
@@ -161,9 +165,10 @@
     function fromGlucose() {
       var g = num(gIn);
       if (!calc.glucoseOk(g)) { show(box, "info", T.gluRange, ""); return; }
-      var v = calc.a1cFromMg(g), b = band(v);
+      /* No range here: a single fasting or after-meal reading typed by mistake has different cut-offs */
+      var v = calc.a1cFromMg(g);
       aIn.value = v;
-      show(box, b[0], T.gluTitle(g, v), "<p>" + b[1] + "</p>");
+      show(box, "info", T.gluTitle(g, v), "");
     }
     a1c.addEventListener("submit", function (e) { e.preventDefault(); fromA1c(); box.focus(); });
     $("#a1c-reverse").addEventListener("click", function () { fromGlucose(); box.focus(); });

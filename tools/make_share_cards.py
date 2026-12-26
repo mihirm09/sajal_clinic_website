@@ -160,6 +160,8 @@ def label_mr(path, text):
         return "प्रौढ, मुले व किशोरवयीन"
     if path == "/mr/about/":
         return LABELS["/about/"]
+    if path == "/mr/online-consultation/":  # its own line holds the hours, filled in by the build
+        return "गुरुवार · WhatsApp व्हिडिओ कॉल"
     if path.startswith("/mr/conditions/") and path != "/mr/conditions/" or path == "/mr/paediatric-endocrinology/":
         return "उपचार क्षेत्र"
     m = re.search(r'class="eyebrow">([^<{]+)<', text)

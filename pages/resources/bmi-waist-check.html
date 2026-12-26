@@ -4,7 +4,7 @@
   "order": 52,
   "schema": "resource",
   "script": "tools.js",
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-26",
   "wa_topic": "my weight and metabolic health",
   "crumb": "BMI & Waist Check",
   "title": "BMI & Waist Calculator for Indians (Asian Cut-offs) | Dr Sajal Kamat",
@@ -27,6 +27,7 @@
 
 <section class="section">
   <div class="wrap narrow">
+    <p class="tool-for">For adults 18 and over</p>
     <form id="bmi-form" class="tool card" novalidate>
       <div class="tool-row">
         <label class="field">Height (cm)<input id="bmi-height" type="number" inputmode="decimal" min="100" max="230" step="0.1" required></label>
@@ -35,7 +36,7 @@
       <div class="tool-row">
         <label class="field">Waist (cm), optional<input id="bmi-waist" type="number" inputmode="decimal" min="40" max="200" step="0.5"></label>
         <fieldset class="field">
-          <legend>Sex (for the waist check)</legend>
+          <legend>Sex (only if you enter your waist)</legend>
           <label class="inline"><input type="radio" name="sex" value="f"> Female</label>
           <label class="inline"><input type="radio" name="sex" value="m"> Male</label>
         </fieldset>

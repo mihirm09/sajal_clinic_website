@@ -125,6 +125,10 @@ main .btn-wa:hover { background: var(--btn-dark); }
 .pub-kind { font-size: 15px; }
 .pub-venue { font-size: 16px; }
 .alert, .aside-alert { border-radius: 4px; }
+.go-now { padding: 1px 8px; border-radius: 4px; background: var(--fill-pink); color: #fff; white-space: nowrap; }
+@media print { .go-now { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+#a1c-glucose-note { margin: -12px 0; }
+.tool-for { margin: 0 0 16px; font-weight: 600; }
 .prose table, .tool-ref table { font-size: 16px; }
 
 /* ---------------------------------------------------------------- contact box and questions */

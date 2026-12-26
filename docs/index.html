@@ -34,8 +34,8 @@
 <link rel="preload" href="/assets/fonts/mukta-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/tiro-devanagari-marathi-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=8625ade5b9">
-<link rel="stylesheet" href="/assets/css/v2.css?v=9e1f15ecb4">
-<link rel="stylesheet" href="/assets/css/home.css?v=0aee3be9bb">
+<link rel="stylesheet" href="/assets/css/v2.css?v=d06df05dd8">
+<link rel="stylesheet" href="/assets/css/home.css?v=14e4463ff1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","@id":"https://drsajalkamat.com/#physician","name":"Dr Sajal Kamat","alternateName":"Dr Sajal's Diabetes Thyroid and Hormone Care","description":"Dr Sajal Kamat, Consultant Endocrinologist in Pune. Diabetes, thyroid, PMOS (PCOS), obesity, bone and hormone disorders in adults, and growth, puberty, diabetes and thyroid care for children and teenagers. Clinic at Pimpri; consultations at Sahyadri Super Speciality Hospital, Deccan Gymkhana.","url":"https://drsajalkamat.com/","image":"https://drsajalkamat.com/assets/img/og-image.jpg","logo":"https://drsajalkamat.com/assets/img/icon-512.png","telephone":"+917249545606","medicalSpecialty":"https://schema.org/Endocrine","address":{"@type":"PostalAddress","streetAddress":"First Floor, Shop B-111, Gera's Imperium Oasis, Morewadi","addressLocality":"Pimpri Colony, Pune","postalCode":"411018","addressRegion":"Maharashtra","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday"],"opens":"17:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"17:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"16:30","closes":"19:00"}],"areaServed":[{"@type":"City","name":"Pune"},{"@type":"City","name":"Pimpri-Chinchwad"}],"hospitalAffiliation":{"@type":"Hospital","name":"Sahyadri Super Speciality Hospital, Deccan Gymkhana","address":{"@type":"PostalAddress","streetAddress":"Plot No. 30-C, Karve Road, Kachare Colony","addressLocality":"Deccan Gymkhana, Pune","postalCode":"411004","addressRegion":"Maharashtra","addressCountry":"IN"},"telephone":"+912047138766"},"knowsAbout":["Diabetes mellitus","Thyroid disease","Polyendocrine metabolic ovarian syndrome","Endocrine disorders in pregnancy","Obesity","Osteoporosis","Pituitary and adrenal disorders","Paediatric endocrine disorders","Reproductive hormone disorders","Menopause","Gender incongruence"],"employee":{"@id":"https://drsajalkamat.com/#person"},"sameAs":["https://share.google/4gRotceiG1YarifUI","https://sahyadrihospital.com/doctors/dr-sajal-kamat/","https://www.practo.com/pune/doctor/dr-sajal-kamat-endocrinologist","https://www.apollo247.com/doctors/dr-sajal-kamat-3a7ae829-3ee9-4b2c-b9d0-5b6a61c3965e","https://www.justdial.com/Pune/Dr-Sajal-Kamat-Pimpri/020PXX20-XX20-230819002730-W1H3_BZDET","https://diabetes.co.in/dr-sajal-kamat"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://drsajalkamat.com/#website","name":"Dr Sajal's Diabetes Thyroid and Hormone Care","url":"https://drsajalkamat.com/","inLanguage":"en-IN","publisher":{"@id":"https://drsajalkamat.com/#physician"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can my first consultation be online?","acceptedAnswer":{"@type":"Answer","text":"Yes. Thursday video consultations are for new and follow-up patients. Some problems need an examination, such as a neck lump, a diabetic foot check or measuring a child's growth, and you may then be asked to visit."}},{"@type":"Question","name":"How does an online consultation work?","acceptedAnswer":{"@type":"Answer","text":"Message the clinic, send your reports on WhatsApp and pay by UPI before the call. Join the WhatsApp video at the agreed time. Your prescription arrives by email."}},{"@type":"Question","name":"Does a high diabetes risk score mean I have diabetes?","acceptedAnswer":{"@type":"Answer","text":"No. The score estimates risk. A blood sugar test, such as fasting sugar or HbA1c, is needed to find out."}},{"@type":"Question","name":"What if it is an emergency?","acceptedAnswer":{"@type":"Answer","text":"Do not wait for an appointment or a WhatsApp reply. For very high or very low sugar, severe illness or any emergency, call 112 or go to the nearest hospital."}}]}</script>
 </head>
 <body class="home-v2">
@@ -197,6 +197,7 @@
   <div class="hx-intro">
     <h2 id="check-h">Check your diabetes risk in four questions</h2>
     <p>Based on the Indian Diabetes Risk Score. Your answers stay on your device.</p>
+    <p>For adults who have not been told they have diabetes. Not for use in pregnancy or under&nbsp;18.</p>
   </div>
   <div class="hx-check">
     <!-- Same questions and points as /resources/diabetes-risk-check/ (tools/test_tools.py compares the two). -->
@@ -240,6 +241,7 @@
       <div class="hx-gauge" aria-hidden="true"><div><i class="g-low"></i>Low</div><div><i class="g-mid"></i>Moderate</div><div><i class="g-high"></i>High</div><b id="risk-pin" hidden></b></div>
       <p class="hx-level" id="risk-level">Answer all four to see your score</p>
       <p id="risk-text">0 of 4 answered.</p>
+      <p class="hx-any">Whatever your score, have a blood sugar test if you are 30 or over, have PMOS, had diabetes in pregnancy, or have thirst, frequent urination or weight loss.</p>
       <p class="hx-small">This score estimates risk. It does not diagnose diabetes.</p>
     </div>
     <p class="hx-more"><a href="/resources/bmi-waist-check/">BMI and waist check</a><a href="/resources/hba1c-calculator/">HbA1c calculator</a><a href="/resources/">All patient resources</a></p>
@@ -345,7 +347,7 @@
   <ul class="hx-steps">
     <li><h3>Bring your records</h3>Previous reports and prescriptions, a list of current medicines, and home sugar readings if you check them.</li>
     <li><h3>Leave with a clear plan</h3>A detailed assessment, any tests needed, and treatment and follow-up explained in plain language.</li>
-    <li><h3>Can't travel?</h3><a href="/online-consultation/">Consult by WhatsApp video</a> on Thursdays, from anywhere in India or abroad. New patients are welcome.</li>
+    <li><h3>Can't travel?</h3><a href="/online-consultation/">Consult by WhatsApp video</a> on Thursdays, from anywhere in India or abroad. For new and follow-up patients.</li>
   </ul>
 </section>
 
@@ -411,7 +413,7 @@
   <a class="ab-book" id="bar-hospital" href="tel:+912047138766" hidden><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span>Call the hospital</span></a>
 </nav>
 <script src="/assets/js/site.js?v=aedbb0f1c1" defer></script>
-<script src="/assets/js/tools.js?v=96ccdb1ed2" defer></script>
+<script src="/assets/js/tools.js?v=ffcc9a5ef6" defer></script>
 <script src="/assets/js/home.js?v=77c3d2cb17" defer></script>
 </body>
 </html>

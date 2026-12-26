@@ -36,6 +36,8 @@ CASES = [
     ("C.idrsLevel(50)", "medium"), ("C.idrsLevel(60)", "high"), ("C.idrsLevel(100)", "high"),
     ("Math.round(C.bmi(170, 70) * 10) / 10", 24.2), ("Math.round(C.bmi(160, 50) * 10) / 10", 19.5),
     ("C.bmiLevel(18.4)", "under"), ("C.bmiLevel(18.5)", "healthy"), ("C.bmiLevel(22.9)", "healthy"),
+    ("C.bmiLevel(C.bmiShown(C.bmi(170, 66.4)))", "over"), ("C.bmiLevel(C.bmiShown(C.bmi(170, 72.2)))", "obese"),
+    ("C.bmiLevel(C.bmiShown(C.bmi(165, 50.3)))", "healthy"),
     ("C.bmiLevel(23)", "over"), ("C.bmiLevel(24.9)", "over"), ("C.bmiLevel(25)", "obese"),
     ("C.waistLimit('f')", 80), ("C.waistLimit('m')", 90),
     ("C.waistOk(8)", False), ("C.waistOk(40)", True), ("C.waistOk(200)", True), ("C.waistOk(850)", False),

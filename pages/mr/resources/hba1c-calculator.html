@@ -4,7 +4,7 @@
   "order": 53,
   "schema": "resource",
   "script": "tools.js",
-  "reviewed_on": "2026-12-11",
+  "reviewed_on": "2026-12-26",
   "wa_topic": "माझा HbA1c निकाल",
   "crumb": "HbA1c कॅल्क्युलेटर",
   "title": "HbA1c वरून सरासरी साखर कॅल्क्युलेटर | डॉ. सजल कामत",
@@ -30,8 +30,9 @@
     <form id="a1c-form" class="tool card" novalidate>
       <div class="tool-row">
         <label class="field">HbA1c (%)<input id="a1c-value" type="number" inputmode="decimal" min="4" max="18" step="0.1"></label>
-        <label class="field">सरासरी साखर (mg/dL)<input id="a1c-glucose" type="number" inputmode="decimal" min="50" max="450" step="1"></label>
+        <label class="field">सरासरी साखर (mg/dL)<input id="a1c-glucose" aria-describedby="a1c-glucose-note" type="number" inputmode="decimal" min="50" max="450" step="1"></label>
       </div>
+      <p class="note" id="a1c-glucose-note">येथे फक्त सरासरी साखर भरा, उदाहरणार्थ सेन्सर किंवा ग्लुकोमीटरवर दिसणारी सरासरी. उपाशीपोटीची किंवा जेवणानंतरची एकच नोंद भरू नका; त्यांच्या मर्यादा वेगळ्या असतात.</p>
       <div class="cta-row">
         <button class="btn btn-primary" type="submit">HbA1c → सरासरी साखर</button>
         <button class="btn btn-outline" type="button" id="a1c-reverse">सरासरी साखर → HbA1c</button>

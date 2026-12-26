@@ -823,7 +823,7 @@ def person_ld(site: Site, page: dict) -> list:
         "honorificPrefix": "Dr",
         "honorificSuffix": d.get("qualifications", ""),
         "jobTitle": d["doctor_title"],
-        "description": f'{d["doctor_name"]} is a {d["doctor_title"]} in Pune with {a.get("experience_years", "")} of experience in diabetes, thyroid and hormone care for adults, children and teenagers.',  # noqa: E501
+        "description": f'{d["doctor_name"]} is a {d["doctor_title"]} in Pune with {a.get("experience_years", "")} of clinical experience. Diabetes, thyroid and hormone care for adults, children and teenagers.',  # noqa: E501
         "image": site.abs("/assets/img/dr-sajal-kamat-900.webp"),
         "url": site.abs("/about/"),
         "worksFor": [{"@id": site.abs("/#physician")}] + [{"@type": "Hospital", "name": e["institution"],

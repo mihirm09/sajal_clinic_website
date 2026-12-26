@@ -4,7 +4,7 @@
   "order": 53,
   "schema": "resource",
   "script": "tools.js",
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-26",
   "wa_topic": "my HbA1c result",
   "crumb": "HbA1c Calculator",
   "title": "HbA1c to Average Blood Sugar Calculator | Dr Sajal Kamat",
@@ -30,8 +30,9 @@
     <form id="a1c-form" class="tool card" novalidate>
       <div class="tool-row">
         <label class="field">HbA1c (%)<input id="a1c-value" type="number" inputmode="decimal" min="4" max="18" step="0.1"></label>
-        <label class="field">Average glucose (mg/dL)<input id="a1c-glucose" type="number" inputmode="decimal" min="50" max="450" step="1"></label>
+        <label class="field">Average glucose (mg/dL)<input id="a1c-glucose" aria-describedby="a1c-glucose-note" type="number" inputmode="decimal" min="50" max="450" step="1"></label>
       </div>
+      <p class="note" id="a1c-glucose-note">Use this only for an average, such as a sensor or meter average. Do not enter one fasting or after-meal reading: those have different cut-offs.</p>
       <div class="cta-row">
         <button class="btn btn-primary" type="submit">HbA1c → average glucose</button>
         <button class="btn btn-outline" type="button" id="a1c-reverse">Average glucose → HbA1c</button>
